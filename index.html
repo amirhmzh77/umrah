@@ -71,6 +71,7 @@ body{background-image:linear-gradient(180deg,#DDF0E6 0%,#EAF3E3 45%,#FAF0D9 100%
 html[data-theme=dark] body{background-image:none}
 .card,.tile,#nav{box-shadow:0 1px 6px rgba(80,120,100,.08)}
 html[data-theme=light] .card,html[data-theme=light] .tile{background:rgba(255,255,255,.88)}
+.chips.tabs{overflow:visible;gap:6px}.chips.tabs .chip{flex:1;padding:0 4px;font-size:.8rem;min-width:0;white-space:nowrap}
 </style></head>
 <body>
 <main id="main"></main>
@@ -287,6 +288,20 @@ function obList(){var ms=S.lang==='ms',h='<div class="card gold"><b>'+(ms?'Rukun
  h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p></div>';return h}
 function obCard(id){var L=OB_STEP[id];if(!L)return '';return '<div class="card"><b>'+(S.lang==='ms'?'Dalam langkah ini':'In this step')+'</b>'+L.map(function(k){return obRow(k,false)}).join('')+'</div>'}
 function rowBadges(id){var L=OB_STEP[id]||[],seen={};return L.map(function(k){var l=OB[k].l;if(seen[l])return '';seen[l]=1;return lvChip(l)}).join('')}
+
+var HTABS=[
+{id:'ihram',n:{en:'1. Ihram',ms:'1. Ihram'},ob:['r1','w1','w2','s1'],steps:['ihram','niyyah']},
+{id:'tawaf',n:{en:'2. Tawaf',ms:'2. Tawaf'},ob:['r2','s3','s4','s5','s6'],steps:['tawaf','maqam']},
+{id:'sai',n:{en:'3. Sa\u2019i',ms:'3. Sa\u2019i'},ob:['r3'],steps:['sai']},
+{id:'tahallul',n:{en:'4. Tahallul',ms:'4. Tahallul'},ob:['r4','r5'],steps:['tahallul']}];
+function tabDone(id){var p=S.prog;return id==='ihram'?(stepDone('ihram')&&p.niyyah):id==='tawaf'?(p.tawaf>=7&&p.maqam):id==='sai'?p.sai>=7:p.tahallul}
+function startTabs(){var cur=window._ht;if(!cur){cur='tahallul';for(var i=0;i<HTABS.length;i++){if(!tabDone(HTABS[i].id)){cur=HTABS[i].id;break}}}
+ var ms=S.lang==='ms',T0=HTABS.filter(function(t){return t.id===cur})[0]||HTABS[0];
+ var h='<div class="chips tabs">'+HTABS.map(function(t){return '<button class="chip'+(t.id===T0.id?' on':'')+'" data-act="htab" data-t="'+t.id+'">'+esc(gc(t.n))+(tabDone(t.id)?' \u2713':'')+'</button>'}).join('')+'</div>';
+ h+='<div class="sm">'+(ms?'Rukun, wajib dan sunat dalam peringkat ini':'Obligations in this stage')+'</div>';
+ h+=T0.ob.map(function(k){return obRow(k,OB[k].l==='rukun'&&k!=='r5')}).join('');
+ h+=T0.steps.map(function(sid){var s=STEPS.filter(function(x){return x.id===sid})[0];return '<a class="btn" href="#guide/'+sid+'">'+esc(gc(s.t).replace(/^\d+\.\s*/,''))+' \u203A</a>'}).join('');
+ h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';return h}
 function svgKaaba(){return '<svg viewBox="0 0 240 240" class="dia" role="img" aria-label="Tawaf diagram"><circle cx="120" cy="120" r="100" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 6"/><rect x="92" y="92" width="56" height="56" rx="4" fill="#0a0a0a"/><rect x="92" y="108" width="56" height="5" fill="var(--gold)"/><path d="M120 24 a96 96 0 0 0 -96 96" fill="none" stroke="var(--gt)" stroke-width="5"/><polygon points="22,128 14,110 34,112" fill="var(--gt)" transform="rotate(-8 22 120)"/><circle cx="148" cy="148" r="9" fill="var(--gold)" stroke="#000"/><text x="162" y="168" font-size="11" fill="currentColor">Black Stone</text><text x="120" y="14" text-anchor="middle" font-size="11" fill="currentColor">Counter-clockwise</text><text x="120" y="226" text-anchor="middle" font-size="11" fill="currentColor">Kaaba on your left</text></svg>'}
 function svgSai(leg){var toM=leg%2===0;var x1=30,x2=210;return '<svg viewBox="0 0 240 90" class="dia" role="img" aria-label="Safa Marwah"><line x1="'+x1+'" y1="45" x2="'+x2+'" y2="45" stroke="var(--gt)" stroke-width="6"/><rect x="95" y="38" width="50" height="14" fill="#2ecc71" opacity=".6"/><circle cx="'+x1+'" cy="45" r="14" fill="var(--gold)"/><circle cx="'+x2+'" cy="45" r="14" fill="var(--gold)"/><text x="'+x1+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Safa</text><text x="'+x2+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Marwah</text><text x="120" y="24" text-anchor="middle" font-size="11" fill="currentColor">green lights (men jog)</text><polygon points="'+(toM?'150,45 135,36 135,54':'90,45 105,36 105,54')+'" fill="var(--gt)"/></svg>'}
 function duaCard(d,opt){opt=opt||{};var m=d.t[S.lang]||d.t.en,bk=S.bm.indexOf(d.id)>=0;
@@ -295,7 +310,7 @@ function vHome(){var np=nextPrayer(),p=pct(),cs=curStep(),st=STEPS.filter(functi
  return '<div class="hero"><div class="sm">'+tt('salam')+'</div><h1>Smart Umrah Guide</h1><div class="sm">'+esc(new Date().toDateString())+(hijri()?' · '+esc(hijri()):'')+'</div></div>'+
  '<div class="card gold"><div class="sm">'+tt('next')+' · '+esc(S.loc.name)+'</div><div class="big">'+tt(np.n)+' '+fmtH(((np.at/3600000+locTz())%24+24)%24)+'</div><div class="sm">'+tt('inLeft')+' '+cd(np.at-Date.now())+'</div></div>'+
  '<div class="card"><div class="row"><b>'+(p>0?tt('cont'):tt('start'))+'</b><span class="grow"></span><b>'+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div>'+
- (st?'<a class="btn" href="#guide/'+st.id+'">'+esc(gc(st.t))+' ›</a>':'<div class="sm">✓ '+tt('done')+'</div>')+'</div>'+obList()+
+ startTabs()+'</div>'+
  '<div class="grid">'+[['qibla','\u{1F9ED}','qibla'],['duas','\u{1F4D6}','duas'],['places','\u{1F4CD}','places'],['journal','\u{1F4D3}','journal'],['health','❤','health'],['trip','✈','trip'],['assistant','\u{1F4AC}','assistant'],['settings','⚙','settings']].map(function(x){return '<a class="tile" href="#'+x[0]+'"><span>'+x[1]+'</span>'+tt(x[2])+'</a>'}).join('')+'</div>'+
  '<p class="sm c">'+tt('offline')+' · '+tt('reviewNote')+'</p>'}
 function vGuide(){var rows=STEPS.map(function(s){var d=stepDone(s.id);return '<a class="card step" href="#guide/'+s.id+'"><span class="chk">'+(d?'✓':'')+'</span><b>'+esc(gc(s.t))+'</b><span class="grow"></span>'+rowBadges(s.id)+'›</a>'}).join('');
@@ -389,6 +404,7 @@ var wl=null;function wake(){try{navigator.wakeLock&&navigator.wakeLock.request('
 function field(id){var e=$('#'+id);return e?e.value.trim():''}
 document.addEventListener('click',function(ev){var el=ev.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,P=S.prog;
  switch(a){
+ case 'htab':window._ht=el.dataset.t;route();break;
  case 'lap':if(P[el.dataset.k]<7){P[el.dataset.k]++;buzz(P[el.dataset.k]>=7?[60,60,60]:30);save();route();wake();if(P[el.dataset.k]>=7)toast('✓ 7/7')}break;
  case 'unlap':if(P[el.dataset.k]>0){P[el.dataset.k]--;save();route()}break;
  case 'flag':P[el.dataset.k]=!P[el.dataset.k];save();route();break;
