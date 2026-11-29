@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Smart Umrah Guide</title>
+<meta name="theme-color" content="#D6EBDF">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Umrah Guide">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<style>:root{--g:#9BCDB0;--gd:#C4E4D2;--gt:#3F7A5C;--gold:#EBD38F;--bg:#FBF8F1;--card:#FFFFFF;--tx:#2b3a32;--sub:#6a7b71;--line:#ece6d8;--coral:#F5ABA3;--ctx:#5a1f1a;--btx:#22402f}
+html[data-theme=dark]{--bg:#1b2a22;--card:#263a2e;--tx:#EEF5F0;--sub:#a9bdb1;--line:#35503f;--gt:#B5DEC6;--g:#86BFA0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;line-height:1.45;min-height:100dvh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#main{max-width:560px;margin:0 auto;padding:12px 14px 24px}
+h1{margin:.1em 0;font-size:1.5rem}h2{margin:.4em 0 .6em;font-size:1.25rem;color:var(--gt)}
+a{color:inherit;text-decoration:none}
+.hero{color:#2f4a3b;border-radius:20px;padding:16px;margin-bottom:12px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 10px,transparent 10px 20px),linear-gradient(135deg,#D6EBDF,#BFE0CD 55%,#F3E6B8)}
+.hero h1{color:#2f5d45}
+.sm{font-size:.8rem;color:var(--sub)}.hero .sm{color:#47624f}.c{text-align:center}.center{text-align:center}
+.big{font-size:1.6rem;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.card.gold{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.card.warn{border-color:var(--gold);background:rgba(235,211,143,.22);font-size:.85rem}
+.row{display:flex;align-items:center;gap:8px}.grow{flex:1}
+.prow{padding:8px 0;border-bottom:1px solid var(--line)}.prow:last-child{border:0}
+.mono{font-variant-numeric:tabular-nums;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:56px;padding:10px 14px;margin:8px 0;border:0;border-radius:14px;background:var(--g);color:var(--btx);font-size:1rem;font-weight:600;font-family:inherit;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:var(--gt);border:2px solid var(--g)}
+.btn.red{background:var(--coral);color:var(--ctx)}.btn.sm2{min-height:40px;font-size:.8rem;width:auto;display:inline-flex}
+.btn.big2{min-height:64px;font-size:1.15rem}
+.btn.huge{min-height:110px;font-size:1.6rem;background:var(--gold);color:#4a3d12;border-radius:24px}
+.btn.sosbig{background:var(--coral);color:var(--ctx);min-height:64px;font-size:1.2rem}
+.btn.grow{flex:1}.row .btn{margin:6px 0}
+.ic{min-width:44px;min-height:44px;border:0;background:transparent;font-size:1.3rem;color:var(--gold);cursor:pointer}.ic.big{font-size:1.6rem}
+.in{width:100%;min-height:52px;padding:10px 12px;margin:4px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--tx);font-size:1rem;font-family:inherit}
+textarea.in{min-height:100px}
+.lbl{display:block;font-size:.8rem;color:var(--sub);margin-top:8px}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--gold));border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:92px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-weight:600;text-align:center;padding:8px}.tile span{font-size:1.8rem}
+.step{display:flex;align-items:center;gap:12px;min-height:60px}.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;color:var(--gt);font-weight:900;flex:none}
+.cb{display:flex;gap:12px;align-items:flex-start}.cb input{width:28px;height:28px;flex:none;accent-color:#6fb08c}
+.back{display:inline-block;padding:8px 0;color:var(--gt);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--g);background:transparent;color:var(--tx);font-size:.9rem;font-family:inherit;cursor:pointer}.chip.on{background:var(--g);color:var(--btx);border-color:var(--g)}
+.dua .ar{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Geeza Pro",serif;font-size:1.45rem;line-height:1.9;margin:10px 0;color:var(--tx)}
+.dua .tr{font-style:italic;color:var(--sub);font-size:.85rem}.dua .mn{margin-top:6px}.dua .src{font-size:.7rem;color:var(--sub);margin-top:6px}
+.ar{font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:1.3rem;line-height:1.8}
+.counter{text-align:center;margin:8px 0}.num{font-size:3.4rem;font-weight:800;color:var(--gt)}
+.dia{display:block;width:100%;max-width:340px;margin:8px auto;color:var(--tx)}
+.compass{position:relative;width:260px;height:260px;margin:12px auto;border-radius:50%;border:6px solid var(--gold);background:radial-gradient(circle,var(--card) 60%,var(--line))}
+.needle{position:absolute;left:50%;top:50%;width:8px;height:120px;margin-left:-4px;margin-top:-120px;background:linear-gradient(var(--g) 55%,transparent 55%);border-radius:4px;transform-origin:50% 120px;transition:transform .15s}
+.kb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2rem}
+.pre{white-space:pre-wrap}.ph{max-width:100%;border-radius:10px}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+#nav a{flex:1;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7rem;color:var(--sub)}#nav a span{font-size:1.4rem;display:flex;align-items:center;height:32px}#nav a.on{color:var(--gt);font-weight:800}#nav a.on span{filter:none}
+#sosfab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;background:var(--coral);color:var(--ctx);font-weight:800;font-size:.95rem;box-shadow:0 4px 14px rgba(120,80,70,.25);z-index:6;cursor:pointer}
+html[dir=rtl] #sosfab{right:auto;left:14px}
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.2s;z-index:20;font-size:.9rem;max-width:90%}#toast.on{opacity:1}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:30}#modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block;color:#000}body{background:#fff;padding:0}}
+</style></head>
+<body>
+<main id="main"></main>
+<button id="sosfab" aria-label="SOS">SOS</button>
+<nav id="nav"></nav>
+<div id="toast" role="status"></div><div id="modal"></div><div id="printArea"></div>
+<script>/* ===== UI strings (en complete; others fall back to en) ===== */
+var LANGS={en:'English',ar:'العربية',ur:'اردو',ms:'Bahasa Malaysia',id:'Bahasa Indonesia',tr:'Türkçe'};
+var T={
+en:{home:'Home',guide:'Guide',duas:'Duas',prayer:'Prayer',more:'More',next:'Next prayer',inLeft:'in',cont:'Continue Umrah',start:'Start Umrah',progress:'Progress',tawaf:'Tawaf',sai:'Sa’i',lap:'Lap',leg:'Leg',add:'+1',undo:'Undo',reset:'Reset',done:'Done',markDone:'Mark done',qibla:'Qibla',useLoc:'Use my location',method:'Calculation method',madhab:'Asr (madhab)',shafi:'Shafi’i / Maliki / Hanbali',hanafi:'Hanafi',sos:'SOS',settings:'Settings',language:'Language',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',large:'Large text',voice:'Read aloud',journal:'Journal',health:'Health & safety',trip:'Trip',profile:'Profile',assistant:'Ask (offline FAQ)',bookmarks:'Bookmarked',search:'Search',save:'Save',del:'Delete',export:'Export PDF',water:'Water',meds:'Medication',walk:'Walking',places:'Places & maps',fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',salam:'Assalamu alaikum',all:'All',enableCompass:'Enable compass',calibrate:'Move your phone in a figure 8 to calibrate',offline:'Works offline',cancel:'Cancel',send:'Send now',contacts:'Emergency contacts',name:'Name',phone:'Phone',docs:'Documents',notes:'Notes',today:'Today',ask:'Ask a question',noEntries:'Nothing yet',reviewNote:'Content is pending scholar review. Verify with your mutawwif or a qualified scholar.',guideLangNote:'Step-by-step text is available in English and Malay; other languages show English.'},
+ar:{home:'الرئيسية',guide:'الدليل',duas:'الأدعية',prayer:'الصلاة',more:'المزيد',next:'الصلاة القادمة',inLeft:'بعد',cont:'متابعة العمرة',start:'ابدأ العمرة',progress:'التقدم',tawaf:'الطواف',sai:'السعي',lap:'الشوط',leg:'الشوط',undo:'تراجع',reset:'إعادة',done:'تم',markDone:'تم الإنجاز',qibla:'القبلة',useLoc:'استخدم موقعي',settings:'الإعدادات',language:'اللغة',theme:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',large:'خط كبير',voice:'قراءة بصوت عال',journal:'المذكرات',health:'الصحة والسلامة',trip:'الرحلة',profile:'الملف',save:'حفظ',del:'حذف',search:'بحث',fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء',salam:'السلام عليكم',sos:'طوارئ',cancel:'إلغاء'},
+ur:{home:'ہوم',guide:'رہنما',duas:'دعائیں',prayer:'نماز',more:'مزید',next:'اگلی نماز',inLeft:'میں',cont:'عمرہ جاری رکھیں',start:'عمرہ شروع کریں',progress:'پیش رفت',tawaf:'طواف',sai:'سعی',lap:'چکر',leg:'چکر',undo:'واپس',reset:'ری سیٹ',done:'مکمل',markDone:'مکمل کریں',qibla:'قبلہ',useLoc:'میرا مقام استعمال کریں',settings:'ترتیبات',language:'زبان',theme:'تھیم',auto:'خودکار',light:'روشن',dark:'گہرا',large:'بڑا متن',voice:'بلند آواز سے پڑھیں',journal:'ڈائری',health:'صحت اور حفاظت',trip:'سفر',profile:'پروفائل',save:'محفوظ کریں',del:'حذف',search:'تلاش',fajr:'فجر',sunrise:'طلوع',dhuhr:'ظہر',asr:'عصر',maghrib:'مغرب',isha:'عشاء',salam:'السلام علیکم',sos:'ہنگامی',cancel:'منسوخ'},
+ms:{home:'Utama',guide:'Panduan',duas:'Doa',prayer:'Solat',more:'Lagi',next:'Solat seterusnya',inLeft:'dalam',cont:'Sambung Umrah',start:'Mulakan Umrah',progress:'Kemajuan',tawaf:'Tawaf',sai:'Sa’i',lap:'Pusingan',leg:'Perjalanan',add:'+1',undo:'Batal',reset:'Set semula',done:'Siap',markDone:'Tandakan siap',qibla:'Kiblat',useLoc:'Guna lokasi saya',method:'Kaedah pengiraan',madhab:'Asar (mazhab)',shafi:'Syafie / Maliki / Hanbali',hanafi:'Hanafi',sos:'SOS',settings:'Tetapan',language:'Bahasa',theme:'Tema',auto:'Auto',light:'Cerah',dark:'Gelap',large:'Teks besar',voice:'Baca dengan kuat',journal:'Jurnal',health:'Kesihatan & keselamatan',trip:'Perjalanan',profile:'Profil',assistant:'Tanya (FAQ luar talian)',bookmarks:'Ditanda',search:'Cari',save:'Simpan',del:'Padam',export:'Eksport PDF',water:'Air',meds:'Ubat',walk:'Berjalan',places:'Tempat & peta',fajr:'Subuh',sunrise:'Syuruk',dhuhr:'Zohor',asr:'Asar',maghrib:'Maghrib',isha:'Isyak',salam:'Assalamualaikum',all:'Semua',enableCompass:'Aktifkan kompas',calibrate:'Gerakkan telefon dalam bentuk angka 8 untuk kalibrasi',offline:'Berfungsi tanpa internet',cancel:'Batal',send:'Hantar sekarang',contacts:'Kenalan kecemasan',name:'Nama',phone:'Telefon',docs:'Dokumen',notes:'Nota',today:'Hari ini',ask:'Tanya soalan',noEntries:'Belum ada',reviewNote:'Kandungan menunggu semakan ulama. Sahkan dengan mutawif atau ulama yang berkelayakan.'},
+id:{home:'Beranda',guide:'Panduan',duas:'Doa',prayer:'Salat',more:'Lainnya',next:'Salat berikutnya',inLeft:'dalam',cont:'Lanjutkan Umrah',start:'Mulai Umrah',progress:'Kemajuan',tawaf:'Tawaf',sai:'Sa’i',lap:'Putaran',leg:'Perjalanan',undo:'Batal',reset:'Atur ulang',done:'Selesai',markDone:'Tandai selesai',qibla:'Kiblat',useLoc:'Gunakan lokasi saya',settings:'Pengaturan',language:'Bahasa',theme:'Tema',auto:'Otomatis',light:'Terang',dark:'Gelap',large:'Teks besar',voice:'Baca dengan suara',journal:'Jurnal',health:'Kesehatan & keselamatan',trip:'Perjalanan',profile:'Profil',save:'Simpan',del:'Hapus',search:'Cari',fajr:'Subuh',sunrise:'Terbit',dhuhr:'Zuhur',asr:'Asar',maghrib:'Magrib',isha:'Isya',salam:'Assalamualaikum',sos:'SOS',cancel:'Batal'},
+tr:{home:'Ana sayfa',guide:'Rehber',duas:'Dualar',prayer:'Namaz',more:'Daha fazla',next:'Sonraki namaz',inLeft:'kaldı:',cont:'Umreye devam',start:'Umreyi başlat',progress:'İlerleme',tawaf:'Tavaf',sai:'Sa’y',lap:'Şavt',leg:'Gidiş',undo:'Geri al',reset:'Sıfırla',done:'Tamam',markDone:'Tamamlandı',qibla:'Kıble',useLoc:'Konumumu kullan',settings:'Ayarlar',language:'Dil',theme:'Tema',auto:'Otomatik',light:'Açık',dark:'Koyu',large:'Büyük yazı',voice:'Sesli oku',journal:'Günlük',health:'Sağlık ve güvenlik',trip:'Seyahat',profile:'Profil',save:'Kaydet',del:'Sil',search:'Ara',fajr:'Sabah',sunrise:'Güneş',dhuhr:'Öğle',asr:'İkindi',maghrib:'Akşam',isha:'Yatsı',salam:'Selamün aleyküm',sos:'SOS',cancel:'İptal'}
+};
+
+/* ===== Duas (Arabic verified against common sources; PENDING scholar review) ===== */
+var DUAS=[
+{id:'talbiyah',cat:'ihram',src:'Bukhari & Muslim',
+ar:'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',
+tr:'Labbaykallahumma labbayk, labbayka la sharika laka labbayk, innal-hamda wan-ni’mata laka wal-mulk, la sharika lak.',
+t:{en:{n:'Talbiyah',m:'Here I am, O Allah, here I am. Here I am, You have no partner, here I am. Indeed all praise, favour and sovereignty are Yours. You have no partner.'},
+ms:{n:'Talbiah',m:'Aku menyahut panggilan-Mu, ya Allah, aku menyahut. Aku menyahut, tiada sekutu bagi-Mu, aku menyahut. Sesungguhnya segala pujian, nikmat dan kekuasaan milik-Mu. Tiada sekutu bagi-Mu.'},
+id:{n:'Talbiyah',m:'Aku penuhi panggilan-Mu ya Allah, aku penuhi. Aku penuhi, tiada sekutu bagi-Mu, aku penuhi. Sesungguhnya segala puji, nikmat dan kerajaan adalah milik-Mu. Tiada sekutu bagi-Mu.'},
+ur:{n:'تلبیہ',m:'میں حاضر ہوں اے اللہ، میں حاضر ہوں۔ میں حاضر ہوں، تیرا کوئی شریک نہیں، میں حاضر ہوں۔ بے شک تمام تعریف، نعمت اور بادشاہی تیری ہے۔ تیرا کوئی شریک نہیں۔'},
+tr:{n:'Telbiye',m:'Buyur Allah’ım, emrine amadeyim. Ortağın yoktur, emrine amadeyim. Hamd, nimet ve mülk Senindir. Ortağın yoktur.'}}},
+{id:'niyyah',cat:'ihram',src:'Muslim',
+ar:'لَبَّيْكَ اللَّهُمَّ عُمْرَةً',tr:'Labbaykallahumma ’umrah.',
+t:{en:{n:'Intention for Umrah',m:'Here I am, O Allah, for Umrah.'},ms:{n:'Niat Umrah',m:'Aku menyahut panggilan-Mu, ya Allah, untuk mengerjakan umrah.'},id:{n:'Niat Umrah',m:'Aku penuhi panggilan-Mu ya Allah untuk umrah.'},ur:{n:'عمرہ کی نیت',m:'اے اللہ میں عمرہ کے لیے حاضر ہوں۔'},tr:{n:'Umre niyeti',m:'Buyur Allah’ım, umre için emrine amadeyim.'}}},
+{id:'masjid',cat:'general',src:'Abu Dawud / Ibn Majah',
+ar:'بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',
+tr:'Bismillah, was-salatu was-salamu ’ala rasulillah. Allahummaf-tah li abwaba rahmatik.',
+t:{en:{n:'Entering the mosque',m:'In the name of Allah, and peace and blessings upon the Messenger of Allah. O Allah, open for me the doors of Your mercy.'},ms:{n:'Masuk masjid',m:'Dengan nama Allah, selawat dan salam ke atas Rasulullah. Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.'},id:{n:'Masuk masjid',m:'Dengan nama Allah, shalawat dan salam atas Rasulullah. Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.'},ur:{n:'مسجد میں داخلہ',m:'اللہ کے نام سے، اور اللہ کے رسول پر درود و سلام۔ اے اللہ میرے لیے اپنی رحمت کے دروازے کھول دے۔'},tr:{n:'Camiye girerken',m:'Allah’ın adıyla, salât ve selâm Allah’ın Resûlü’nün üzerine olsun. Allah’ım, bana rahmet kapılarını aç.'}}},
+{id:'istilam',cat:'tawaf',src:'Sunnah practice',
+ar:'بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ',tr:'Bismillah, wallahu akbar.',
+t:{en:{n:'At the Black Stone line',m:'In the name of Allah, and Allah is the Greatest.'},ms:{n:'Di garisan Hajar Aswad',m:'Dengan nama Allah, Allah Maha Besar.'},id:{n:'Di garis Hajar Aswad',m:'Dengan nama Allah, Allah Maha Besar.'},ur:{n:'حجرِ اسود کی سیدھ میں',m:'اللہ کے نام سے، اور اللہ سب سے بڑا ہے۔'},tr:{n:'Hacer-i Esved hizasında',m:'Allah’ın adıyla, Allah en büyüktür.'}}},
+{id:'rabbana',cat:'tawaf',src:'Quran 2:201',
+ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+tr:'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina ’adhaban-nar.',
+t:{en:{n:'Between the Yemeni Corner and the Black Stone',m:'Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.'},ms:{n:'Antara Rukun Yamani dan Hajar Aswad',m:'Wahai Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami daripada azab neraka.'},id:{n:'Antara Rukun Yamani dan Hajar Aswad',m:'Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.'},ur:{n:'رکنِ یمانی اور حجرِ اسود کے درمیان',m:'اے ہمارے رب! ہمیں دنیا میں بھلائی دے اور آخرت میں بھلائی دے اور ہمیں آگ کے عذاب سے بچا۔'},tr:{n:'Rükn-i Yemânî ile Hacer-i Esved arasında',m:'Rabbimiz, bize dünyada iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.'}}},
+{id:'maqam',cat:'tawaf',src:'Quran 2:125',
+ar:'وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',tr:'Wattakhidhu min maqami Ibrahima musalla.',
+t:{en:{n:'Approaching Maqam Ibrahim',m:'And take the standing place of Ibrahim as a place of prayer.'},ms:{n:'Menghampiri Maqam Ibrahim',m:'Dan jadikanlah sebahagian dari Maqam Ibrahim itu tempat solat.'},id:{n:'Mendekati Maqam Ibrahim',m:'Dan jadikanlah sebagian maqam Ibrahim tempat salat.'},ur:{n:'مقامِ ابراہیم کے قریب',m:'اور مقامِ ابراہیم کو نماز کی جگہ بنا لو۔'},tr:{n:'Makam-ı İbrahim’e yaklaşırken',m:'Siz de İbrahim’in makamını namaz kılınacak yer edinin.'}}},
+{id:'zamzam',cat:'general',src:'Ibn Majah / Ahmad (grading varies)',
+ar:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا وَاسِعًا وَشِفَاءً مِنْ كُلِّ دَاءٍ',
+tr:'Allahumma inni as’aluka ’ilman nafi’an, wa rizqan wasi’an, wa shifa’an min kulli da’.',
+t:{en:{n:'When drinking Zamzam',m:'O Allah, I ask You for beneficial knowledge, abundant provision and healing from every illness.'},ms:{n:'Ketika minum Zamzam',m:'Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang luas dan penyembuh daripada segala penyakit.'},id:{n:'Saat minum Zamzam',m:'Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang luas dan kesembuhan dari segala penyakit.'},ur:{n:'آبِ زمزم پیتے وقت',m:'اے اللہ! میں تجھ سے نفع بخش علم، وسیع رزق اور ہر بیماری سے شفا مانگتا ہوں۔'},tr:{n:'Zemzem içerken',m:'Allah’ım, senden faydalı ilim, geniş rızık ve her hastalıktan şifa isterim.'}}},
+{id:'safa',cat:'sai',src:'Quran 2:158 / Muslim',
+ar:'إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ، أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ',
+tr:'Innas-Safa wal-Marwata min sha’a’irillah. Abda’u bima bada’allahu bih.',
+t:{en:{n:'On approaching Safa',m:'Indeed Safa and Marwah are among the symbols of Allah. I begin with what Allah began with.'},ms:{n:'Menghampiri Safa',m:'Sesungguhnya Safa dan Marwah adalah antara syiar Allah. Aku mulakan dengan apa yang Allah mulakan.'},id:{n:'Mendekati Safa',m:'Sesungguhnya Safa dan Marwah adalah sebagian dari syiar Allah. Aku mulai dengan apa yang Allah mulai.'},ur:{n:'صفا کے قریب',m:'بے شک صفا اور مروہ اللہ کی نشانیوں میں سے ہیں۔ میں اسی سے شروع کرتا ہوں جس سے اللہ نے شروع کیا۔'},tr:{n:'Safa’ya yaklaşırken',m:'Şüphesiz Safa ile Merve Allah’ın şiarlarındandır. Allah’ın başladığı yerden başlıyorum.'}}},
+{id:'safa2',cat:'sai',src:'Muslim',
+ar:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ',
+tr:'La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ’ala kulli shay’in qadir. La ilaha illallahu wahdah, anjaza wa’dah, wa nasara ’abdah, wa hazamal-ahzaba wahdah.',
+t:{en:{n:'Atop Safa and Marwah (facing the Kaaba)',m:'None has the right to be worshipped but Allah alone, without partner. His is the dominion and His is the praise, and He is able to do all things. None has the right to be worshipped but Allah alone; He fulfilled His promise, aided His servant and defeated the confederates alone.'},ms:{n:'Di atas Safa dan Marwah (menghadap Kaabah)',m:'Tiada tuhan yang berhak disembah melainkan Allah semata-mata, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan segala pujian, dan Dia Maha Berkuasa atas segala sesuatu. Dia menunaikan janji-Nya, menolong hamba-Nya dan mengalahkan tentera bersekutu seorang diri.'},id:{n:'Di atas Safa dan Marwah (menghadap Kakbah)',m:'Tiada tuhan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan segala puji, Dia Mahakuasa atas segala sesuatu. Dia menepati janji-Nya, menolong hamba-Nya dan mengalahkan golongan-golongan yang bersekutu sendirian.'},ur:{n:'صفا اور مروہ پر (کعبہ کی طرف رخ کر کے)',m:'اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ اسی کی بادشاہی ہے اور اسی کے لیے تعریف ہے اور وہ ہر چیز پر قادر ہے۔ اس نے اپنا وعدہ پورا کیا، اپنے بندے کی مدد کی اور تنہا لشکروں کو شکست دی۔'},tr:{n:'Safa ve Merve üzerinde (Kâbe’ye dönük)',m:'Allah’tan başka ilah yoktur, tektir, ortağı yoktur. Mülk O’nundur, hamd O’nundur ve O her şeye kadirdir. Allah’tan başka ilah yoktur; vaadini yerine getirdi, kuluna yardım etti ve düşman birliklerini tek başına bozguna uğrattı.'}}},
+{id:'travel',cat:'general',src:'Quran 43:13-14',
+ar:'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ',
+tr:'Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun.',
+t:{en:{n:'Travel dua',m:'Glory be to Him who has subjected this to us, and we could not have done it ourselves. And to our Lord we will surely return.'},ms:{n:'Doa bermusafir',m:'Maha Suci Tuhan yang menundukkan kenderaan ini untuk kami, sedangkan kami tidak mampu menguasainya. Dan kepada Tuhan kami, kami akan kembali.'},id:{n:'Doa bepergian',m:'Mahasuci Allah yang telah menundukkan semua ini bagi kami, padahal kami tidak mampu menguasainya. Dan kepada Tuhan kami, kami pasti kembali.'},ur:{n:'سفر کی دعا',m:'پاک ہے وہ ذات جس نے اسے ہمارے تابع کر دیا حالانکہ ہم اسے قابو میں نہ لا سکتے تھے، اور بے شک ہم اپنے رب کی طرف لوٹنے والے ہیں۔'},tr:{n:'Yolculuk duası',m:'Bunu bizim hizmetimize veren Allah’ı tenzih ederiz; yoksa biz buna güç yetiremezdik. Şüphesiz biz Rabbimize döneceğiz.'}}},
+{id:'accept',cat:'general',src:'Quran 2:127',
+ar:'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ',
+tr:'Rabbana taqabbal minna innaka antas-Sami’ul-’Alim.',
+t:{en:{n:'Asking for acceptance',m:'Our Lord, accept this from us. You are the All-Hearing, the All-Knowing.'},ms:{n:'Memohon penerimaan amal',m:'Wahai Tuhan kami, terimalah daripada kami. Sesungguhnya Engkau Maha Mendengar lagi Maha Mengetahui.'},id:{n:'Memohon amal diterima',m:'Ya Tuhan kami, terimalah dari kami. Sesungguhnya Engkaulah Yang Maha Mendengar lagi Maha Mengetahui.'},ur:{n:'قبولیت کی دعا',m:'اے ہمارے رب! ہم سے قبول فرما، بے شک تو سننے والا جاننے والا ہے۔'},tr:{n:'Kabul duası',m:'Rabbimiz, bizden kabul buyur. Şüphesiz Sen işitirsin, bilirsin.'}}}
+];
+var DUA_CATS=['all','ihram','tawaf','sai','general'];
+
+/* ===== Guide ===== */
+var IHRAM_CHECK={
+en:['Trim nails and remove unwanted hair (before ihram)','Perform ghusl (full wash) and wudu','Apply scent to the body only, before intention (not to ihram cloth)','Men: wear two unstitched white cloths; women: modest everyday clothing','Pray two rak’ah if it is not a disliked time (as per your guide)','Check passport, visa, Nusuk/permit and hotel address are in your bag','Reach the miqat (or its alignment in flight) before making the intention'],
+ms:['Gunting kuku dan buang bulu yang perlu (sebelum ihram)','Mandi sunat ihram dan berwuduk','Pakai wangian pada badan sahaja sebelum niat (bukan pada kain ihram)','Lelaki: dua helai kain putih tidak berjahit; wanita: pakaian menutup aurat biasa','Solat dua rakaat jika bukan waktu makruh (ikut panduan mutawif)','Semak pasport, visa, Nusuk/permit dan alamat hotel ada dalam beg','Sampai miqat (atau garis sejajar di dalam penerbangan) sebelum berniat']};
+var STEPS=[
+{id:'ihram',k:'check',t:{en:'1. Ihram preparation',ms:'1. Persediaan ihram'},b:{en:'Prepare before the miqat. Once you make the intention, the ihram restrictions apply.',ms:'Bersedia sebelum miqat. Apabila berniat, larangan ihram bermula.'},
+extra:{en:'Restrictions in ihram: no perfume, no cutting hair or nails, no marital relations, no hunting, no cutting plants in the Haram. Men: no stitched clothing and no covering the head. Women: no face veil (niqab) or gloves.',ms:'Larangan ihram: tiada wangian, tiada memotong rambut atau kuku, tiada hubungan suami isteri, tiada memburu, tiada memotong tumbuhan di Tanah Haram. Lelaki: tiada pakaian berjahit dan tidak menutup kepala. Wanita: tidak memakai purdah atau sarung tangan.'}},
+{id:'niyyah',k:'text',dua:['niyyah','talbiyah'],t:{en:'2. Intention & Talbiyah',ms:'2. Niat & Talbiah'},b:{en:'At the miqat say the intention for Umrah, then recite the Talbiyah often (men aloud, women softly) until you begin Tawaf.',ms:'Di miqat lafazkan niat umrah, kemudian banyakkan talbiah (lelaki kuat, wanita perlahan) sehingga memulakan tawaf.'}},
+{id:'tawaf',k:'tawaf',dua:['istilam','rabbana'],t:{en:'3. Tawaf',ms:'3. Tawaf'},b:{en:'Be in wudu. Start at the Black Stone line with the Kaaba on your left. Make 7 counter-clockwise rounds. Men: uncover the right shoulder (idtiba’) and walk briskly in the first 3 rounds if able. Between the Yemeni Corner and the Black Stone recite the dua below. Elderly or unwell pilgrims may use a wheelchair.',ms:'Pastikan berwuduk. Mulakan di garisan Hajar Aswad dengan Kaabah di sebelah kiri. Buat 7 pusingan melawan arah jam. Lelaki: dedahkan bahu kanan (idtiba’) dan berjalan pantas 3 pusingan pertama jika mampu. Antara Rukun Yamani dan Hajar Aswad baca doa di bawah. Warga emas atau yang uzur boleh menggunakan kerusi roda.'}},
+{id:'maqam',k:'check1',dua:['maqam','zamzam'],t:{en:'4. Prayer at Maqam Ibrahim & Zamzam',ms:'4. Solat di Maqam Ibrahim & Zamzam'},b:{en:'After Tawaf pray two rak’ah behind Maqam Ibrahim if possible, otherwise anywhere in the mosque (commonly Al-Kafirun then Al-Ikhlas). Then drink Zamzam.',ms:'Selepas tawaf solat dua rakaat di belakang Maqam Ibrahim jika mampu, jika tidak di mana-mana dalam masjid (lazimnya Al-Kafirun kemudian Al-Ikhlas). Kemudian minum Zamzam.'}},
+{id:'sai',k:'sai',dua:['safa','safa2'],t:{en:'5. Sa’i',ms:'5. Sa’i'},b:{en:'Go to Safa, face the Kaaba, say takbir and the dua. Walk to Marwah (1), then back to Safa (2), and so on. 7 legs, ending at Marwah. Men jog between the green lights; women walk.',ms:'Pergi ke Safa, menghadap Kaabah, bertakbir dan baca doa. Berjalan ke Marwah (1), kembali ke Safa (2) dan seterusnya. 7 perjalanan, berakhir di Marwah. Lelaki berlari anak di antara lampu hijau; wanita berjalan.'}},
+{id:'tahallul',k:'check1',dua:['accept'],t:{en:'6. Tahallul',ms:'6. Tahallul'},b:{en:'Men: shave the whole head (halq, better) or trim evenly (taqsir). Women: trim a fingertip length from the hair ends. Your Umrah is then complete.',ms:'Lelaki: cukur seluruh kepala (halq, lebih afdal) atau gunting sekata (taqsir). Wanita: gunting sepanjang hujung jari pada hujung rambut. Umrah anda selesai.'}}
+];
+
+/* ===== Offline FAQ (general guidance, not fatwa) ===== */
+var FAQ=[
+{k:'wudu break tawaf wudhu',q:'What if I lose wudu during Tawaf?',a:'Scholars differ. Many require wudu for Tawaf, so the safer approach is to renew wudu and continue or repeat as your guide advises. Ask your mutawwif or a qualified scholar for your school of thought.'},
+{k:'lost count laps rounds tawaf',q:'I lost count of my Tawaf rounds.',a:'Scholars generally say to build on what you are sure of (the lower number) and complete from there. Your guide can confirm for your school of thought.'},
+{k:'menstruation period haid women tawaf',q:'Can a woman perform Umrah during menstruation?',a:'Tawaf is not performed during menstruation. Please speak to a qualified female scholar or your group leader quickly, as there are guidance options depending on timing and school of thought.'},
+{k:'miqat flight plane ihram',q:'Where do I make ihram when flying?',a:'You must not pass the miqat without ihram. Prepare before boarding and make the intention when the crew announces the miqat line, or as your group leader instructs. Your airline and group leader will give the time.'},
+{k:'talbiyah stop when',q:'When do I stop saying the Talbiyah?',a:'For Umrah, scholars commonly say to stop when you begin Tawaf (when you reach the Black Stone line).'},
+{k:'sai wudu start end safa marwah',q:'Where does Sa’i start and end?',a:'It starts at Safa and ends at Marwah after 7 legs (Safa to Marwah counts as one). Wudu is recommended; ask about your school of thought for the ruling.'},
+{k:'women clothing ihram dress',q:'What do women wear in ihram?',a:'Modest everyday clothing that covers the body. Face veil (niqab) and gloves are not worn in ihram; the face may be covered from men by other means such as a scarf held away from the face.'},
+{k:'men clothing ihram dress cloth',q:'What do men wear in ihram?',a:'Two unstitched white cloths (izar and rida). Sandals that leave the heel and ankle bone uncovered are used. The head is not covered.'},
+{k:'zamzam drink',q:'Is drinking Zamzam part of Umrah?',a:'Drinking Zamzam is a recommended act after Tawaf and the two rak’ah, not one of the pillars.'},
+{k:'pillars rukn wajib arkan',q:'What are the pillars of Umrah?',a:'Commonly: ihram, Tawaf and Sa’i. Tahallul and others are classed differently by different schools. Confirm with your guide.'},
+{k:'repeat umrah again',q:'Can I perform another Umrah during the same trip?',a:'Scholars differ on how often and on whether it is preferred. Follow your group leader and local regulations, and avoid crowding the Mataf.'},
+{k:'prohibitions ihram forbidden',q:'What is forbidden in ihram?',a:'Perfume, cutting hair or nails, marital relations, hunting, men wearing stitched clothing or covering the head, women wearing niqab or gloves. If broken, ask a scholar about the expiation (fidyah/dam).'},
+{k:'bring pack list luggage',q:'What should I pack?',a:'Passport and visa, permits, hotel details in Arabic, medications with prescription, unscented toiletries, ihram sets, comfortable sandals, power bank, small bag, water bottle, copy of documents.'},
+{k:'sick medication health heat',q:'I feel unwell or too hot.',a:'Stop, find shade and drink water. If you feel faint, have chest pain or confusion, press SOS and call 997 (ambulance) or 911 (emergency).'}
+];
+
+/* ===== Places (coordinates approximate) ===== */
+var PLACES=[
+{n:'Kaaba / Masjid al-Haram',lat:21.4225,lng:39.8262},
+{n:'Safa',lat:21.4231,lng:39.8276},
+{n:'Marwah',lat:21.4256,lng:39.8276},
+{n:'Masjid an-Nabawi, Madinah',lat:24.4672,lng:39.6111}
+];
+var PRESETS=[
+{name:'Makkah',lat:21.4225,lng:39.8262,tz:3},
+{name:'Madinah',lat:24.4672,lng:39.6111,tz:3},
+{name:'Kuala Lumpur',lat:3.139,lng:101.6869,tz:8},
+{name:'Jakarta',lat:-6.2088,lng:106.8456,tz:7},
+{name:'Istanbul',lat:41.0082,lng:28.9784,tz:3},
+{name:'Karachi',lat:24.8607,lng:67.0011,tz:5}
+];
+
+/* ===== helpers ===== */
+var $=function(s,r){return (r||document).querySelector(s)};
+var DEF={lang:'en',theme:'auto',large:0,loc:PRESETS[0],method:'UQU',madhab:1,
+ prog:{ihram:[],niyyah:false,tawaf:0,maqam:false,sai:0,tahallul:false},
+ bm:[],journal:[],profile:{name:'',nat:'',blood:'',mob:'normal',notes:''},contacts:[],docs:[],
+ trip:{flights:[],hotel:{name:'',addr:'',addrAr:'',phone:'',room:'',inn:'',out:''},transport:[],leader:{name:'',phone:''}},
+ meds:[],water:{},walk:{},sosHist:0};
+var S;
+function load(){try{var r=localStorage.getItem('sug_state');S=r?JSON.parse(r):{}}catch(e){S={}}
+ S=merge(JSON.parse(JSON.stringify(DEF)),S)}
+function merge(a,b){for(var k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))merge(a[k],b[k]);else a[k]=b[k]}return a}
+function save(){try{localStorage.setItem('sug_state',JSON.stringify(S))}catch(e){toast('Storage full: export a backup in Settings')}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function tt(k){return (T[S.lang]&&T[S.lang][k])||T.en[k]||k}
+function lc(o){return o[S.lang]||o.en}
+function gc(o){return o[S.lang]&&(S.lang==='ms'||S.lang==='en')?o[S.lang]:(S.lang==='id'&&o.ms?o.ms:o.en)}
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function buzz(n){try{navigator.vibrate&&navigator.vibrate(n||30)}catch(e){}}
+var tT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on')},2200)}
+function pad(n){return ('0'+n).slice(-2)}
+
+/* ===== prayer times (PrayTimes-style astronomical calc, on-device) ===== */
+var D2R=Math.PI/180,R2D=180/Math.PI;
+function dsin(d){return Math.sin(d*D2R)}function dcos(d){return Math.cos(d*D2R)}function dtan(d){return Math.tan(d*D2R)}
+function dasin(x){return Math.asin(x)*R2D}function dacos(x){return Math.acos(x)*R2D}function datan2(y,x){return Math.atan2(y,x)*R2D}
+function fixA(a){a=a-360*Math.floor(a/360);return a<0?a+360:a}
+function fixH(a){a=a-24*Math.floor(a/24);return a<0?a+24:a}
+function julian(y,m,d){if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(jd){var D=jd-2451545.0,g=fixA(357.529+0.98560028*D),q=fixA(280.459+0.98564736*D),L=fixA(q+1.915*dsin(g)+0.020*dsin(2*g)),e=23.439-0.00000036*D,RA=datan2(dcos(e)*dsin(L),dcos(L))/15;RA=fixH(RA);return {decl:dasin(dsin(e)*dsin(L)),eqt:q/15-RA}}
+var METHODS={UQU:{n:'Umm al-Qura (Makkah)',f:18.5,i:'90 min'},MWL:{n:'Muslim World League',f:18,i:17},JAKIM:{n:'JAKIM (Malaysia)',f:18,i:18},KARACHI:{n:'Karachi (Univ. of Islamic Sciences)',f:18,i:18},EGYPT:{n:'Egyptian General Authority',f:19.5,i:17.5},TURKEY:{n:'Diyanet (Turkey)',f:18,i:17},KEMENAG:{n:'Kemenag (Indonesia)',f:20,i:18}};
+function calcTimes(date,lat,lng,tz,method,asrF){
+ var jd=julian(date.getFullYear(),date.getMonth()+1,date.getDate())-lng/(15*24);var M=METHODS[method]||METHODS.UQU;
+ function midDay(t){var eq=sunPos(jd+t).eqt;return fixH(12-eq)}
+ function angleTime(a,t,ccw){var dc=sunPos(jd+t).decl,noon=midDay(t),v=(-dsin(a)-dsin(dc)*dsin(lat))/(dcos(dc)*dcos(lat));if(v>1||v<-1)return NaN;var x=dacos(v)/15;return noon+(ccw?-x:x)}
+ function asrT(f,t){var dc=sunPos(jd+t).decl,a=-Math.atan(1/(f+dtan(Math.abs(lat-dc))))*R2D;return angleTime(a,t)}
+ var T0={fajr:5,sunrise:6,dhuhr:12,asr:13,sunset:18,maghrib:18,isha:18},r={};
+ for(var k in T0)T0[k]/=24;
+ r.fajr=angleTime(M.f,T0.fajr,true);r.sunrise=angleTime(0.833,T0.sunrise,true);r.dhuhr=midDay(T0.dhuhr);r.asr=asrT(asrF||1,T0.asr);
+ r.maghrib=angleTime(0.833,T0.maghrib);
+ r.isha=(typeof M.i==='string')?r.maghrib+1.5:angleTime(M.i,T0.isha);
+ var adj=tz-lng/15;for(var n in r)r[n]=fixH(r[n]+adj);
+ r.dhuhr+=1/60; /* +1 min safety after zenith */
+ return r}
+function fmtH(h){if(isNaN(h))return '--:--';var m=Math.round(h*60);m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)}
+function qiblaBearing(lat,lng){var p1=lat*D2R,p2=21.4225*D2R,dl=(39.8262-lng)*D2R;return fixA(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl))*R2D)}
+function locTz(){return S.loc.tz!=null?S.loc.tz:-new Date().getTimezoneOffset()/60}
+var PNAMES=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
+function dayTimes(off){var d=new Date();var base=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+ /* date in location's tz */var now=new Date();var lt=new Date(now.getTime()+locTz()*3600000);var dd=new Date(lt.getUTCFullYear(),lt.getUTCMonth(),lt.getUTCDate()+(off||0));
+ var t=calcTimes(dd,S.loc.lat,S.loc.lng,locTz(),S.method,S.madhab);
+ var dayUtc=Date.UTC(dd.getFullYear(),dd.getMonth(),dd.getDate());var abs={};
+ PNAMES.forEach(function(n){abs[n]=dayUtc+(t[n]-locTz())*3600000});return {t:t,abs:abs}}
+function nextPrayer(){var now=Date.now(),a=dayTimes(0),i,list=['fajr','dhuhr','asr','maghrib','isha'];
+ for(i=0;i<list.length;i++){if(a.abs[list[i]]>now)return {n:list[i],at:a.abs[list[i]]}}
+ var b=dayTimes(1);return {n:'fajr',at:b.abs.fajr}}
+function cd(ms){var m=Math.max(0,Math.floor(ms/60000));return Math.floor(m/60)+'h '+pad(m%60)+'m'}
+function hijri(){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){return ''}}
+
+/* ===== speech ===== */
+function speak(txt,lang){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang=lang||'en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){toast('Speech not supported')}}
+var VL={en:'en-US',ar:'ar-SA',ur:'ur-PK',ms:'ms-MY',id:'id-ID',tr:'tr-TR'};
+
+/* ===== progress ===== */
+function pct(){var p=S.prog,ih=IHRAM_CHECK.en.length,c=0;for(var i=0;i<ih;i++)if(p.ihram[i])c++;
+ var parts=[c/ih,p.niyyah?1:0,p.tawaf/7,p.maqam?1:0,p.sai/7,p.tahallul?1:0];return Math.round(parts.reduce(function(a,b){return a+b},0)/6*100)}
+function curStep(){var p=S.prog;if(!(p.ihram.filter(Boolean).length>=IHRAM_CHECK.en.length))return 'ihram';if(!p.niyyah)return 'niyyah';if(p.tawaf<7)return 'tawaf';if(!p.maqam)return 'maqam';if(p.sai<7)return 'sai';if(!p.tahallul)return 'tahallul';return null}
+function stepDone(id){var p=S.prog;return id==='ihram'?p.ihram.filter(Boolean).length>=IHRAM_CHECK.en.length:id==='niyyah'?p.niyyah:id==='tawaf'?p.tawaf>=7:id==='maqam'?p.maqam:id==='sai'?p.sai>=7:p.tahallul}
+
+/* ===== views ===== */
+var NAV=[['home','\u{1F3E0}'],['guide','<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="1.8" fill="#0a0a0a"/><rect x="3.5" y="9" width="17" height="2.2" fill="#EBD38F"/></svg>'],['duas','\u{1F4D6}'],['prayer','\u{1F54C}'],['more','☰']];
+function svgKaaba(){return '<svg viewBox="0 0 240 240" class="dia" role="img" aria-label="Tawaf diagram"><circle cx="120" cy="120" r="100" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 6"/><rect x="92" y="92" width="56" height="56" rx="4" fill="#0a0a0a"/><rect x="92" y="108" width="56" height="5" fill="var(--gold)"/><path d="M120 24 a96 96 0 0 0 -96 96" fill="none" stroke="var(--gt)" stroke-width="5"/><polygon points="22,128 14,110 34,112" fill="var(--gt)" transform="rotate(-8 22 120)"/><circle cx="148" cy="148" r="9" fill="var(--gold)" stroke="#000"/><text x="162" y="168" font-size="11" fill="currentColor">Black Stone</text><text x="120" y="14" text-anchor="middle" font-size="11" fill="currentColor">Counter-clockwise</text><text x="120" y="226" text-anchor="middle" font-size="11" fill="currentColor">Kaaba on your left</text></svg>'}
+function svgSai(leg){var toM=leg%2===0;var x1=30,x2=210;return '<svg viewBox="0 0 240 90" class="dia" role="img" aria-label="Safa Marwah"><line x1="'+x1+'" y1="45" x2="'+x2+'" y2="45" stroke="var(--gt)" stroke-width="6"/><rect x="95" y="38" width="50" height="14" fill="#2ecc71" opacity=".6"/><circle cx="'+x1+'" cy="45" r="14" fill="var(--gold)"/><circle cx="'+x2+'" cy="45" r="14" fill="var(--gold)"/><text x="'+x1+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Safa</text><text x="'+x2+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Marwah</text><text x="120" y="24" text-anchor="middle" font-size="11" fill="currentColor">green lights (men jog)</text><polygon points="'+(toM?'150,45 135,36 135,54':'90,45 105,36 105,54')+'" fill="var(--gt)"/></svg>'}
+function duaCard(d,opt){opt=opt||{};var m=d.t[S.lang]||d.t.en,bk=S.bm.indexOf(d.id)>=0;
+ return '<div class="card dua"><div class="row"><b>'+esc(m.n)+'</b><span class="grow"></span><button class="ic" data-act="bm" data-id="'+d.id+'" aria-label="bookmark">'+(bk?'★':'☆')+'</button><button class="ic" data-act="say" data-id="'+d.id+'" aria-label="read aloud">\u{1F50A}</button></div><div class="ar" lang="ar" dir="rtl">'+d.ar+'</div><div class="tr">'+esc(d.tr)+'</div><div class="mn">'+esc(m.m)+'</div><div class="src">'+esc(d.src)+'</div></div>'}
+function vHome(){var np=nextPrayer(),p=pct(),cs=curStep(),st=STEPS.filter(function(s){return s.id===cs})[0];
+ return '<div class="hero"><div class="sm">'+tt('salam')+'</div><h1>Smart Umrah Guide</h1><div class="sm">'+esc(new Date().toDateString())+(hijri()?' · '+esc(hijri()):'')+'</div></div>'+
+ '<div class="card gold"><div class="sm">'+tt('next')+' · '+esc(S.loc.name)+'</div><div class="big">'+tt(np.n)+' '+fmtH(((np.at/3600000+locTz())%24+24)%24)+'</div><div class="sm">'+tt('inLeft')+' '+cd(np.at-Date.now())+'</div></div>'+
+ '<div class="card"><div class="row"><b>'+(p>0?tt('cont'):tt('start'))+'</b><span class="grow"></span><b>'+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div>'+
+ (st?'<a class="btn" href="#guide/'+st.id+'">'+esc(gc(st.t))+' ›</a>':'<div class="sm">✓ '+tt('done')+'</div>')+'</div>'+
+ '<div class="grid">'+[['qibla','\u{1F9ED}','qibla'],['duas','\u{1F4D6}','duas'],['places','\u{1F4CD}','places'],['journal','\u{1F4D3}','journal'],['health','❤','health'],['trip','✈','trip'],['assistant','\u{1F4AC}','assistant'],['settings','⚙','settings']].map(function(x){return '<a class="tile" href="#'+x[0]+'"><span>'+x[1]+'</span>'+tt(x[2])+'</a>'}).join('')+'</div>'+
+ '<p class="sm c">'+tt('offline')+' · '+tt('reviewNote')+'</p>'}
+function vGuide(){var rows=STEPS.map(function(s){var d=stepDone(s.id);return '<a class="card step" href="#guide/'+s.id+'"><span class="chk">'+(d?'✓':'')+'</span><b>'+esc(gc(s.t))+'</b><span class="grow"></span>›</a>'}).join('');
+ return '<h2>'+tt('guide')+'</h2><div class="card"><div class="row"><b>'+tt('progress')+'</b><span class="grow"></span><b>'+pct()+'%</b></div><div class="bar"><i style="width:'+pct()+'%"></i></div></div>'+rows+(S.lang!=='en'&&S.lang!=='ms'?'<p class="sm">'+esc(T.en.guideLangNote)+'</p>':'')+'<button class="btn ghost" data-act="resetProg">'+tt('reset')+'</button>'}
+function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)return vGuide();var p=S.prog,h='<a href="#guide" class="back">‹ '+tt('guide')+'</a><h2>'+esc(gc(s.t))+'</h2><p>'+esc(gc(s.b))+'</p>';
+ if(s.k==='check'){var L=gc(IHRAM_CHECK);h+=L.map(function(x,i){return '<label class="card cb"><input type="checkbox" data-act="ck" data-i="'+i+'" '+(p.ihram[i]?'checked':'')+'><span>'+esc(x)+'</span></label>'}).join('');h+='<div class="card warn">'+esc(gc(s.extra))+'</div>'}
+ if(s.k==='check1'){var key=id==='maqam'?'maqam':'tahallul';h+='<button class="btn big2" data-act="flag" data-k="'+key+'">'+(p[key]?'✓ '+tt('done'):tt('markDone'))+'</button>'}
+ if(s.k==='text'){h+='<button class="btn big2" data-act="flag" data-k="niyyah">'+(p.niyyah?'✓ '+tt('done'):tt('markDone'))+'</button>'}
+ if(s.k==='tawaf'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+p.tawaf+' / 7</div></div><button class="btn huge" data-act="lap" data-k="tawaf">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="tawaf">'+tt('undo')+'</button></div>'+(p.tawaf>=7?'<div class="card gold">✓ 7/7 – next: Maqam Ibrahim</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
+ if(s.k==='sai'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('leg')+' ('+(p.sai%2===0?'Safa → Marwah':'Marwah → Safa')+')</div><div class="num">'+p.sai+' / 7</div></div><button class="btn huge" data-act="lap" data-k="sai">'+tt('add')+' '+tt('leg')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="sai">'+tt('undo')+'</button></div>'+(p.sai>=7?'<div class="card gold">✓ 7/7 – next: Tahallul</div>':'')+svgSai(p.sai)+'<p>'+esc(gc(s.b))+'</p>'}
+ if(s.dua){h+=s.dua.map(function(did){return duaCard(DUAS.filter(function(d){return d.id===did})[0])}).join('')}
+ var txt=gc(s.b);h+='<button class="btn ghost" data-act="sayStep" data-id="'+id+'">\u{1F50A} '+tt('voice')+'</button>';
+ var idx=STEPS.indexOf(s),nx=STEPS[idx+1];if(nx)h+='<a class="btn" href="#guide/'+nx.id+'">'+esc(gc(nx.t))+' ›</a>';return h}
+function vDuas(){var q=(window._dq||'').toLowerCase(),cat=window._dc||'all',bmOnly=window._db;
+ var L=DUAS.filter(function(d){if(bmOnly&&S.bm.indexOf(d.id)<0)return false;if(cat!=='all'&&d.cat!==cat)return false;var m=d.t[S.lang]||d.t.en;return !q||(m.n+m.m+d.tr+d.ar+d.t.en.n).toLowerCase().indexOf(q)>=0});
+ return '<h2>'+tt('duas')+'</h2><input id="dq" class="in" placeholder="'+tt('search')+'" value="'+esc(window._dq||'')+'"><div class="chips">'+DUA_CATS.map(function(c){return '<button class="chip'+(cat===c?' on':'')+'" data-act="dcat" data-c="'+c+'">'+(c==='all'?tt('all'):c)+'</button>'}).join('')+'<button class="chip'+(bmOnly?' on':'')+'" data-act="dbm">★ '+tt('bookmarks')+'</button></div>'+(L.length?L.map(function(d){return duaCard(d)}).join(''):'<p class="sm">'+tt('noEntries')+'</p>')+'<p class="sm">'+tt('reviewNote')+'</p>'}
+function vPrayer(){var a=dayTimes(0),rows=PNAMES.map(function(n){return '<div class="row prow"><b>'+tt(n)+'</b><span class="grow"></span><span class="mono">'+fmtH(a.t[n])+'</span></div>'}).join('');
+ return '<h2>'+tt('prayer')+'</h2><div class="card"><div class="sm">'+esc(S.loc.name)+' ('+S.loc.lat.toFixed(3)+', '+S.loc.lng.toFixed(3)+') · UTC'+(locTz()>=0?'+':'')+locTz()+'</div>'+rows+'</div>'+
+ '<div class="card"><label class="lbl">'+tt('method')+'</label><select id="meth" class="in">'+Object.keys(METHODS).map(function(k){return '<option value="'+k+'"'+(S.method===k?' selected':'')+'>'+METHODS[k].n+'</option>'}).join('')+'</select>'+
+ '<label class="lbl">'+tt('madhab')+'</label><select id="madh" class="in"><option value="1"'+(S.madhab==1?' selected':'')+'>'+tt('shafi')+'</option><option value="2"'+(S.madhab==2?' selected':'')+'>'+tt('hanafi')+'</option></select>'+
+ '<label class="lbl">'+tt('places')+'</label><select id="preset" class="in"><option value="">—</option>'+PRESETS.map(function(p,i){return '<option value="'+i+'">'+p.name+'</option>'}).join('')+'</select>'+
+ '<button class="btn" data-act="geo">\u{1F4CD} '+tt('useLoc')+'</button></div>'+
+ '<a class="btn" href="#qibla">\u{1F9ED} '+tt('qibla')+'</a><button class="btn ghost" data-act="notif">\u{1F514} Notifications (while app is open)</button>'+
+ '<p class="sm">Times are calculated on your phone (no internet needed). Compare with your local mosque timetable and use the method your authority uses.</p>'}
+var heading=null,compOn=false;
+function vQibla(){var b=qiblaBearing(S.loc.lat,S.loc.lng);return '<a href="#prayer" class="back">‹ '+tt('prayer')+'</a><h2>'+tt('qibla')+'</h2><div class="compass" id="cmp"><div class="needle" id="ndl" style="transform:rotate('+b+'deg)"></div><div class="kb">\u{1F54B}</div></div><div class="center big" id="brg">'+Math.round(b)+'°</div><div class="center sm">From '+esc(S.loc.name)+' (true north). '+tt('calibrate')+'</div><button class="btn" data-act="compass">'+tt('enableCompass')+'</button><p class="sm" id="cmpmsg">Without the compass: face '+Math.round(b)+'° from true north.</p>'}
+function startCompass(){var b=qiblaBearing(S.loc.lat,S.loc.lng);function on(e){var h=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null);if(h==null)return;heading=h;var n=$('#ndl');if(n)n.style.transform='rotate('+(b-h)+'deg)';var g=$('#brg');if(g){var diff=Math.abs(((b-h+540)%360)-180);g.textContent=Math.round(b)+'°'+(diff<5?'  ✓':'')}if(Math.abs(((b-h+540)%360)-180)<3)buzz(10)}
+ function go(){window.addEventListener('deviceorientationabsolute',on,true);window.addEventListener('deviceorientation',on,true);compOn=true}
+ if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')go();else toast('Permission denied')}).catch(function(){toast('Compass unavailable')})}else go()}
+function vMore(){return '<h2>'+tt('more')+'</h2><div class="grid">'+[['places','\u{1F4CD}','places'],['journal','\u{1F4D3}','journal'],['health','❤','health'],['trip','✈','trip'],['profile','\u{1F464}','profile'],['assistant','\u{1F4AC}','assistant'],['qibla','\u{1F9ED}','qibla'],['settings','⚙','settings']].map(function(x){return '<a class="tile" href="#'+x[0]+'"><span>'+x[1]+'</span>'+tt(x[2])+'</a>'}).join('')+'</div>'}
+function gmap(lat,lng){return 'https://www.google.com/maps/search/?api=1&query='+lat+','+lng}
+function vPlaces(){var h='<a href="#more" class="back">‹ '+tt('more')+'</a><h2>'+tt('places')+'</h2><p class="sm">Opens Google Maps (needs internet). Coordinates are approximate; follow signs and officials inside the Haram, where GPS is unreliable.</p>';
+ h+=PLACES.map(function(p){return '<a class="card step" target="_blank" rel="noopener" href="'+gmap(p.lat,p.lng)+'"><b>'+esc(p.n)+'</b><span class="grow"></span>↗</a>'}).join('');
+ var tr=S.trip.hotel;if(tr.addr||tr.name)h+='<a class="card step" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent((tr.name+' '+tr.addr).trim())+'&travelmode=walking"><b>Hotel → route</b><span class="grow"></span>↗</a>';
+ [['Hospital near me','hospital'],['Pharmacy near me','pharmacy'],['Mosque near me','mosque'],['Water / toilets near me','public toilet']].forEach(function(x){h+='<a class="card step" target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+encodeURIComponent(x[1])+'"><b>'+x[0]+'</b><span class="grow"></span>↗</a>'});return h}
+function vAssist(){var q=(window._aq||'').toLowerCase().split(/\s+/).filter(Boolean),res=FAQ.map(function(f){var sc=0;q.forEach(function(w){if(w.length>2&&(f.k+' '+f.q).toLowerCase().indexOf(w)>=0)sc++});return {f:f,s:sc}}).filter(function(x){return q.length?x.s>0:true}).sort(function(a,b){return b.s-a.s});
+ return '<a href="#more" class="back">‹ '+tt('more')+'</a><h2>'+tt('assistant')+'</h2><div class="row"><input id="aq" class="in grow" placeholder="'+tt('ask')+'" value="'+esc(window._aq||'')+'"><button class="ic big" data-act="mic" aria-label="voice">\u{1F3A4}</button></div>'+
+ (res.length?res.map(function(x){return '<div class="card"><b>'+esc(x.f.q)+'</b><p>'+esc(x.f.a)+'</p></div>'}).join(''):'<p class="sm">No match. Ask your mutawwif or a qualified scholar.</p>')+'<p class="sm">Offline FAQ with general guidance, not fatwa. For rulings that differ between schools, ask a qualified scholar. The online AI assistant needs a server and is not part of this version.</p>'}
+function vJournal(){var h='<a href="#more" class="back">‹ '+tt('more')+'</a><h2>'+tt('journal')+'</h2><div class="card"><input id="jt" class="in" placeholder="Title"><textarea id="jb" class="in" rows="4" placeholder="Reflection..."></textarea><div class="chips" id="jm">'+['\u{1F60C}','\u{1F622}','\u{1F64F}','\u{1F60A}','\u{1F4AA}'].map(function(m,i){return '<button class="chip'+(i===2?' on':'')+'" data-act="mood" data-m="'+m+'">'+m+'</button>'}).join('')+'</div><input type="file" id="jp" accept="image/*" class="in"><button class="btn" data-act="jsave">'+tt('save')+'</button></div><button class="btn ghost" data-act="jpdf">'+tt('export')+'</button>';
+ h+=S.journal.slice().reverse().map(function(e){return '<div class="card"><div class="row"><b>'+esc(e.title||'(untitled)')+'</b><span class="grow"></span><span class="sm">'+esc(e.date)+' '+esc(e.mood||'')+'</span></div><p class="pre">'+esc(e.body)+'</p>'+(e.photo?'<img class="ph" src="'+e.photo+'" alt="">':'')+'<button class="btn ghost sm2" data-act="jdel" data-id="'+e.id+'">'+tt('del')+'</button></div>'}).join('');return h}
+function vHealth(){var k=dkey(),w=S.water[k]||0,wk=S.walk[k]||0;
+ return '<a href="#more" class="back">‹ '+tt('more')+'</a><h2>'+tt('health')+'</h2><button class="btn sosbig" data-act="sos">\u{1F198} '+tt('sos')+'</button>'+
+ '<div class="card"><div class="row"><b>\u{1F4A7} '+tt('water')+'</b><span class="grow"></span><b>'+w+' / 3000 ml</b></div><div class="bar"><i style="width:'+Math.min(100,w/30)+'%"></i></div><div class="row"><button class="btn grow" data-act="water" data-v="250">+250 ml</button><button class="btn ghost" data-act="water" data-v="-250">−</button></div></div>'+
+ '<div class="card"><div class="row"><b>\u{1F6B6} '+tt('walk')+'</b><span class="grow"></span><b>'+(wk/1000).toFixed(2)+' km</b></div><div class="bar"><i style="width:'+Math.min(100,wk/50)+'%"></i></div><button class="btn" data-act="walkTog">'+(window._wid!=null?'■ Stop tracking':'▶ Start tracking (keep screen on)')+'</button><p class="sm">Goal 5 km/day. GPS is approximate and stops when the phone sleeps.</p></div>'+
+ '<div class="card"><b>\u{1F48A} '+tt('meds')+'</b>'+S.meds.map(function(m,i){return '<div class="row prow"><span>'+esc(m.t)+' – '+esc(m.n)+'</span><span class="grow"></span><button class="ic" data-act="medDel" data-i="'+i+'">✕</button></div>'}).join('')+'<div class="row"><input id="mn" class="in grow" placeholder="Medicine"><input id="mt" type="time" class="in" value="08:00"></div><button class="btn" data-act="medAdd">'+tt('save')+'</button><p class="sm">Reminders show only while the app is open. For reliable alarms also set them in your phone’s Clock/Reminders.</p></div>'+
+ '<div class="card"><b>Emergency numbers (Saudi Arabia)</b><div class="row"><a class="btn grow" href="tel:997">997 Ambulance</a><a class="btn grow" href="tel:911">911 Emergency</a></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital">\u{1F3E5} Hospital near me</a></div>'}
+function fld(id,l,v,ty){return '<label class="lbl">'+l+'</label><input class="in" id="'+id+'" type="'+(ty||'text')+'" value="'+esc(v||'')+'">'}
+function vProfile(){var p=S.profile;
+ return '<a href="#more" class="back">‹ '+tt('more')+'</a><h2>'+tt('profile')+'</h2><div class="card">'+fld('pn',tt('name'),p.name)+fld('pnat','Nationality',p.nat)+fld('pbl','Blood type',p.blood)+'<label class="lbl">Mobility</label><select id="pmob" class="in">'+['normal','assisted','wheelchair'].map(function(m){return '<option'+(p.mob===m?' selected':'')+'>'+m+'</option>'}).join('')+'</select>'+fld('pno','Medical notes / allergies',p.notes)+'<button class="btn" data-act="psave">'+tt('save')+'</button></div>'+
+ '<div class="card"><b>'+tt('contacts')+'</b>'+S.contacts.map(function(c,i){return '<div class="row prow"><span>'+esc(c.n)+' · '+esc(c.p)+'</span><span class="grow"></span><button class="ic" data-act="cDel" data-i="'+i+'">✕</button></div>'}).join('')+fld('cn',tt('name'),'')+fld('cp',tt('phone')+' (+60...)','','tel')+'<button class="btn" data-act="cAdd">'+tt('save')+'</button></div>'+
+ '<div class="card"><b>'+tt('docs')+'</b>'+S.docs.map(function(c,i){return '<div class="row prow"><span>'+esc(c.type)+' '+esc(c.no)+' · exp '+esc(c.exp)+(c.exp&&c.exp<dkey(new Date(Date.now()+180*864e5))?' ⚠':'')+'</span><span class="grow"></span><button class="ic" data-act="dDel" data-i="'+i+'">✕</button></div>'}).join('')+'<select id="dty" class="in"><option>Passport</option><option>Visa</option><option>Vaccine</option><option>Insurance</option></select>'+fld('dno','Number / reference','')+fld('dex','Expiry','','date')+'<button class="btn" data-act="dAdd">'+tt('save')+'</button><p class="sm">Stored only on this phone (not encrypted). Do not store numbers you are not comfortable keeping on the device; a lock-screen passcode is strongly recommended.</p></div>'}
+function vTrip(){var t=S.trip,h=t.hotel,l=t.leader;
+ return '<a href="#more" class="back">‹ '+tt('more')+'</a><h2>'+tt('trip')+'</h2>'+
+ '<div class="card"><b>✈ Flights</b>'+t.flights.map(function(f,i){return '<div class="row prow"><span>'+esc(f.no)+' · '+esc(f.date)+' '+esc(f.from)+'→'+esc(f.to)+'</span><span class="grow"></span><a class="ic" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent('flight status '+f.no)+'">\u{1F50D}</a><button class="ic" data-act="fDel" data-i="'+i+'">✕</button></div>'}).join('')+fld('fno','Flight no. (e.g. SV802)','')+fld('fdt','Date','','date')+fld('ffr','From','')+fld('fto','To','')+'<button class="btn" data-act="fAdd">'+tt('save')+'</button><p class="sm">The search icon opens live status. In-app live tracking needs a server.</p></div>'+
+ '<div class="card"><b>\u{1F3E8} Hotel</b>'+fld('hn','Hotel name',h.name)+fld('ha','Address',h.addr)+fld('har','Address in Arabic (show to taxi)',h.addrAr)+fld('hp','Phone',h.phone,'tel')+fld('hr','Room',h.room)+fld('hi','Check-in',h.inn,'date')+fld('ho','Check-out',h.out,'date')+'<button class="btn" data-act="hSave">'+tt('save')+'</button>'+(h.addrAr?'<div class="ar" lang="ar" dir="rtl">'+esc(h.addrAr)+'</div>':'')+(h.phone?'<a class="btn ghost" href="tel:'+esc(h.phone)+'">☎ '+esc(h.phone)+'</a>':'')+'</div>'+
+ '<div class="card"><b>\u{1F68C} Transport</b>'+t.transport.map(function(f,i){return '<div class="row prow"><span>'+esc(f.at)+' · '+esc(f.note)+'</span><span class="grow"></span><button class="ic" data-act="tDel" data-i="'+i+'">✕</button></div>'}).join('')+fld('tat','When','','datetime-local')+fld('tnt','Details (bus, pickup point)','')+'<button class="btn" data-act="tAdd">'+tt('save')+'</button></div>'+
+ '<div class="card"><b>\u{1F9D1}‍\u{1F91D}‍\u{1F9D1} Group leader</b>'+fld('ln',tt('name'),l.name)+fld('lp',tt('phone')+' (+60...)',l.phone,'tel')+'<button class="btn" data-act="lSave">'+tt('save')+'</button>'+(l.phone?'<div class="row"><a class="btn grow" href="tel:'+esc(l.phone)+'">☎ Call</a><a class="btn grow" target="_blank" rel="noopener" href="https://wa.me/'+esc(l.phone.replace(/[^0-9]/g,''))+'">WhatsApp</a></div>':'')+'</div>'}
+function vSettings(){return '<a href="#more" class="back">‹ '+tt('more')+'</a><h2>'+tt('settings')+'</h2><div class="card"><label class="lbl">'+tt('language')+'</label><select id="lang" class="in">'+Object.keys(LANGS).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LANGS[k]+'</option>'}).join('')+'</select>'+
+ '<label class="lbl">'+tt('theme')+'</label><select id="theme" class="in">'+['auto','light','dark'].map(function(k){return '<option value="'+k+'"'+(S.theme===k?' selected':'')+'>'+tt(k)+'</option>'}).join('')+'</select>'+
+ '<label class="lbl">'+tt('large')+'</label><select id="large" class="in">'+['Normal','Large','Extra large'].map(function(k,i){return '<option value="'+i+'"'+(S.large==i?' selected':'')+'>'+k+'</option>'}).join('')+'</select></div>'+
+ '<div class="card"><b>Backup</b><button class="btn" data-act="bexp">Export backup (JSON)</button><label class="lbl">Import backup</label><input type="file" id="bimp" accept="application/json" class="in"><button class="btn ghost" data-act="wipe">Erase all data on this phone</button></div>'+
+ '<div class="card"><b>Not in this version</b><p class="sm">Needs a backend (planned in the full Flutter + Firebase build): accounts and cloud sync, group live tracking, meeting points and group alerts, online AI assistant, flight push alerts, admin dashboard, indoor positioning.</p></div><p class="sm c">Smart Umrah Guide PWA v1</p>'}
+
+/* ===== router & render ===== */
+var lastH=null;
+function route(){var h=location.hash.replace('#','')||'home',p=h.split('/'),r=p[0],c,keep=(h===lastH),sy=window.scrollY;lastH=h;
+ switch(r){case 'home':c=vHome();break;case 'guide':c=p[1]?vStep(p[1]):vGuide();break;case 'duas':c=vDuas();break;case 'prayer':c=vPrayer();break;case 'more':c=vMore();break;case 'qibla':c=vQibla();break;case 'places':c=vPlaces();break;case 'assistant':c=vAssist();break;case 'journal':c=vJournal();break;case 'health':c=vHealth();break;case 'profile':c=vProfile();break;case 'trip':c=vTrip();break;case 'settings':c=vSettings();break;default:c=vHome()}
+ $('#main').innerHTML=c;
+ var act={home:'home',guide:'guide',duas:'duas',prayer:'prayer'}[r]||(['qibla'].indexOf(r)>=0?'prayer':'more');
+ $('#nav').innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'" class="'+(n[0]===act?'on':'')+'"><span>'+n[1]+'</span>'+tt(n[0])+'</a>'}).join('');
+
+ window.scrollTo(0,keep?sy:0)}
+function applyPrefs(){var d=document.documentElement;d.lang=S.lang;d.dir=(S.lang==='ar'||S.lang==='ur')?'rtl':'ltr';
+ var dark=S.theme==='dark'||(S.theme==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=dark?'dark':'light';d.style.fontSize=[18,22,27][S.large]+'px';
+ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#1b2a22':'#D6EBDF'}
+
+/* ===== actions ===== */
+var sosT=null;
+function sosOpen(){var m=$('#modal');var n=10;m.innerHTML='<div class="sheet"><h2>\u{1F198} '+tt('sos')+'</h2><p>Sending your location to your contacts in <b id="cdn">10</b>s</p><button class="btn ghost" data-act="sosCancel">'+tt('cancel')+'</button><button class="btn red" data-act="sosNow">'+tt('send')+'</button></div>';m.classList.add('on');
+ clearInterval(sosT);sosT=setInterval(function(){n--;var e=$('#cdn');if(e)e.textContent=n;if(n<=0){clearInterval(sosT);sosShow()}},1000)}
+function sosShow(){clearInterval(sosT);var m=$('#modal');var pr=S.profile,h=S.trip.hotel;
+ m.innerHTML='<div class="sheet"><h2>\u{1F198} '+tt('sos')+'</h2><div class="row"><a class="btn red grow" href="tel:997">997 Ambulance</a><a class="btn red grow" href="tel:911">911 Emergency</a></div><p class="sm" id="sosloc">Getting location...</p><div id="sosc"></div><button class="btn" data-act="sosShare">Share my location</button>'+(h.addrAr?'<div class="ar" lang="ar" dir="rtl">'+esc(h.addrAr)+'</div>':'')+'<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital">\u{1F3E5} Hospital near me</a><button class="btn ghost" data-act="sosCancel">'+tt('cancel')+'</button></div>';
+ getPos(function(p){window._sp=p;var link=p?'https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude:'(location unavailable)';window._slink=link;$('#sosloc').textContent=p?'Location ready (accuracy ~'+Math.round(p.coords.accuracy)+' m)':'Could not get GPS. Tell people your hotel name.';
+  var body=encodeURIComponent('EMERGENCY: '+(pr.name||'I')+' need help. Location: '+link+(pr.blood?' Blood: '+pr.blood:'')+(pr.notes?' Notes: '+pr.notes:''));
+  var el=$('#sosc');if(el)el.innerHTML=S.contacts.map(function(c){return '<div class="row"><a class="btn grow" href="tel:'+esc(c.p)+'">☎ '+esc(c.n)+'</a><a class="btn grow" href="sms:'+esc(c.p)+'?&body='+body+'">SMS</a></div>'}).join('')||'<p class="sm">Add emergency contacts in Profile.</p>'})}
+function getPos(cb){if(!navigator.geolocation){cb(null);return}navigator.geolocation.getCurrentPosition(function(p){cb(p)},function(){cb(null)},{enableHighAccuracy:true,timeout:12000,maximumAge:30000})}
+function hav(a,b,c,d){var R=6371000,x=(c-a)*D2R,y=(d-b)*D2R,s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*D2R)*Math.cos(c*D2R)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(s))}
+var lastP=null;window._wid=null;
+var wl=null;function wake(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}catch(e){}}
+function field(id){var e=$('#'+id);return e?e.value.trim():''}
+document.addEventListener('click',function(ev){var el=ev.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,P=S.prog;
+ switch(a){
+ case 'lap':if(P[el.dataset.k]<7){P[el.dataset.k]++;buzz(P[el.dataset.k]>=7?[60,60,60]:30);save();route();wake();if(P[el.dataset.k]>=7)toast('✓ 7/7')}break;
+ case 'unlap':if(P[el.dataset.k]>0){P[el.dataset.k]--;save();route()}break;
+ case 'flag':P[el.dataset.k]=!P[el.dataset.k];save();route();break;
+ case 'resetProg':if(confirm('Reset all Umrah progress?')){S.prog=JSON.parse(JSON.stringify(DEF.prog));save();route()}break;
+ case 'bm':var i=S.bm.indexOf(el.dataset.id);if(i>=0)S.bm.splice(i,1);else S.bm.push(el.dataset.id);save();var y=window.scrollY;route();window.scrollTo(0,y);break;
+ case 'say':var d=DUAS.filter(function(x){return x.id===el.dataset.id})[0];speak(d.ar,'ar-SA');break;
+ case 'sayStep':var s=STEPS.filter(function(x){return x.id===el.dataset.id})[0];speak(gc(s.t)+'. '+gc(s.b),VL[S.lang==='id'||S.lang==='ms'?S.lang:'en']);break;
+ case 'dcat':window._dc=el.dataset.c;route();break;case 'dbm':window._db=!window._db;route();break;
+ case 'geo':getPos(function(p){if(!p){toast('Location unavailable');return}S.loc={name:'My location',lat:p.coords.latitude,lng:p.coords.longitude,tz:null};save();route();toast('Location set')});break;
+ case 'compass':startCompass();break;
+ case 'notif':if('Notification' in window)Notification.requestPermission().then(function(r){toast(r==='granted'?'Notifications on (while app is open)':'Not allowed')});else toast('Not supported on this browser');break;
+ case 'mood':document.querySelectorAll('#jm .chip').forEach(function(c){c.classList.remove('on')});el.classList.add('on');window._mood=el.dataset.m;break;
+ case 'jsave':var t=field('jt'),b=field('jb');if(!t&&!b){toast('Write something first');break}var ph=window._jph||null;S.journal.push({id:Date.now(),date:dkey(),title:t,body:b,mood:window._mood||'\u{1F64F}',photo:ph});window._jph=null;save();route();toast('Saved');break;
+ case 'jdel':S.journal=S.journal.filter(function(e){return e.id!=el.dataset.id});save();route();break;
+ case 'jpdf':printJournal();break;
+ case 'water':var k=dkey();S.water[k]=Math.max(0,(S.water[k]||0)+parseInt(el.dataset.v));save();route();buzz(20);break;
+ case 'walkTog':walkToggle();break;
+ case 'medAdd':var n=field('mn'),tm=field('mt');if(n){S.meds.push({n:n,t:tm});save();route()}break;
+ case 'medDel':S.meds.splice(+el.dataset.i,1);save();route();break;
+ case 'psave':S.profile={name:field('pn'),nat:field('pnat'),blood:field('pbl'),mob:$('#pmob').value,notes:field('pno')};save();toast('Saved');break;
+ case 'cAdd':if(field('cn')&&field('cp')&&S.contacts.length<5){S.contacts.push({n:field('cn'),p:field('cp')});save();route()}break;
+ case 'cDel':S.contacts.splice(+el.dataset.i,1);save();route();break;
+ case 'dAdd':if(field('dno')){S.docs.push({type:$('#dty').value,no:field('dno'),exp:field('dex')});save();route()}break;
+ case 'dDel':S.docs.splice(+el.dataset.i,1);save();route();break;
+ case 'fAdd':if(field('fno')){S.trip.flights.push({no:field('fno').toUpperCase(),date:field('fdt'),from:field('ffr'),to:field('fto')});save();route()}break;
+ case 'fDel':S.trip.flights.splice(+el.dataset.i,1);save();route();break;
+ case 'hSave':S.trip.hotel={name:field('hn'),addr:field('ha'),addrAr:field('har'),phone:field('hp'),room:field('hr'),inn:field('hi'),out:field('ho')};save();route();toast('Saved');break;
+ case 'tAdd':if(field('tat')||field('tnt')){S.trip.transport.push({at:field('tat').replace('T',' '),note:field('tnt')});save();route()}break;
+ case 'tDel':S.trip.transport.splice(+el.dataset.i,1);save();route();break;
+ case 'lSave':S.trip.leader={name:field('ln'),phone:field('lp')};save();route();toast('Saved');break;
+ case 'mic':voiceAsk();break;
+ case 'sos':sosOpen();break;case 'sosNow':sosShow();break;case 'sosCancel':clearInterval(sosT);$('#modal').classList.remove('on');break;
+ case 'sosShare':var txt='EMERGENCY: '+(S.profile.name||'I')+' need help. Location: '+(window._slink||'unknown');if(navigator.share)navigator.share({text:txt}).catch(function(){});else{try{navigator.clipboard.writeText(txt);toast('Copied')}catch(e){}}break;
+ case 'bexp':var bl=new Blob([JSON.stringify(S)],{type:'application/json'}),u=URL.createObjectURL(bl),an=document.createElement('a');an.href=u;an.download='smart-umrah-backup-'+dkey()+'.json';an.click();break;
+ case 'wipe':if(confirm('Erase everything on this phone?')){localStorage.removeItem('sug_state');load();applyPrefs();route()}break}
+});
+document.addEventListener('change',function(ev){var e=ev.target;
+ if(e.dataset.act==='ck'){S.prog.ihram[+e.dataset.i]=e.checked;save();return}
+ switch(e.id){case 'meth':S.method=e.value;save();route();break;case 'madh':S.madhab=+e.value;save();route();break;
+ case 'preset':if(e.value!==''){S.loc=PRESETS[+e.value];save();route()}break;
+ case 'lang':S.lang=e.value;save();applyPrefs();route();break;case 'theme':S.theme=e.value;save();applyPrefs();route();break;case 'large':S.large=+e.value;save();applyPrefs();route();break;
+ case 'jp':resizeImg(e.files[0],function(d){window._jph=d;toast('Photo attached')});break;
+ case 'bimp':var f=e.files[0];if(f){var r=new FileReader();r.onload=function(){try{S=merge(JSON.parse(JSON.stringify(DEF)),JSON.parse(r.result));save();applyPrefs();route();toast('Imported')}catch(x){toast('Invalid file')}};r.readAsText(f)}break}});
+document.addEventListener('input',function(ev){var e=ev.target;if(e.id==='dq'){window._dq=e.value;var p=e.selectionStart;route();var n=$('#dq');n.focus();n.setSelectionRange(p,p)}if(e.id==='aq'){window._aq=e.value;var p2=e.selectionStart;route();var n2=$('#aq');n2.focus();n2.setSelectionRange(p2,p2)}});
+function resizeImg(f,cb){if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.6))};im.src=r.result};r.readAsDataURL(f)}
+function walkToggle(){if(window._wid!=null){navigator.geolocation.clearWatch(window._wid);window._wid=null;lastP=null;route();return}
+ if(!navigator.geolocation){toast('GPS not supported');return}wake();lastP=null;window._wid=navigator.geolocation.watchPosition(function(p){if(p.coords.accuracy>30)return;if(lastP){var d=hav(lastP.lat,lastP.lng,p.coords.latitude,p.coords.longitude);if(d>3&&d<100){var k=dkey();S.walk[k]=(S.walk[k]||0)+d;save()}}lastP={lat:p.coords.latitude,lng:p.coords.longitude};if(location.hash==='#health')route()},function(){toast('GPS error')},{enableHighAccuracy:true,maximumAge:5000});route()}
+function voiceAsk(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice input not supported here');return}var r=new SR();r.lang=VL[S.lang]||'en-US';r.onresult=function(e){window._aq=e.results[0][0].transcript;route()};r.onerror=function(){toast('Mic error')};r.start()}
+function printJournal(){var h='<h1>Umrah Journal</h1><p>'+esc(S.profile.name||'')+'</p>'+S.journal.map(function(e){return '<h3>'+esc(e.date)+' – '+esc(e.title)+' '+esc(e.mood||'')+'</h3><p style="white-space:pre-wrap">'+esc(e.body)+'</p>'+(e.photo?'<img src="'+e.photo+'" style="max-width:60%">':'')}).join('');
+ $('#printArea').innerHTML=h;setTimeout(function(){window.print()},100)}
+
+/* ===== timers: med reminders & prayer notifications (while app open) ===== */
+var fired={};
+setInterval(function(){var n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),k=dkey()+hm;
+ S.meds.forEach(function(m){if(m.t===hm&&!fired['m'+k+m.n]){fired['m'+k+m.n]=1;notify('Medication',m.n);toast('\u{1F48A} '+m.n);buzz([100,50,100])}});
+ var np=nextPrayer();if(np.at-Date.now()<30000&&np.at-Date.now()>-30000&&!fired['p'+np.at]){fired['p'+np.at]=1;notify(tt(np.n),'It is time for '+tt(np.n));buzz([200,100,200])}
+ if(location.hash===''||location.hash==='#home'){var bg=$('.big');if(bg&&!$('#modal.on')){/* keep countdown fresh */}}},20000);
+function notify(t,b){try{if('Notification' in window&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,icon:'icon-192.png'})});else new Notification(t,{body:b})}}catch(e){}}
+
+/* ===== boot ===== */
+window.addEventListener('hashchange',route);
+load();applyPrefs();
+if(typeof document!=='undefined'&&document.getElementById('main')){
+ $('#sosfab').addEventListener('click',sosOpen);route();
+ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(function(){});
+ var cdt=setInterval(function(){if((location.hash===''||location.hash==='#home')&&!document.activeElement.matches('input,textarea'))route()},60000)}
+</script>
+</body></html>
