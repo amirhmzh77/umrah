@@ -60,6 +60,17 @@ html[dir=rtl] #sosfab{right:auto;left:14px}
 .sheet{background:var(--card);width:100%;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
 #printArea{display:none}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block;color:#000}body{background:#fff;padding:0}}
+
+.ob{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}.ob:last-of-type{border:0}
+.lv{flex:none;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:10px;letter-spacing:.3px;text-transform:uppercase}
+.lv-rukun{background:var(--coral);color:var(--ctx)}.lv-wajib{background:var(--gold);color:#4a3d12}.lv-sunnah{background:var(--g);color:var(--btx)}
+.chk.sm{width:24px;height:24px;font-size:.8rem}
+/* pastel page background */
+:root{--bg:#E4F2EA}
+body{background-image:linear-gradient(180deg,#DDF0E6 0%,#EAF3E3 45%,#FAF0D9 100%);background-attachment:fixed}
+html[data-theme=dark] body{background-image:none}
+.card,.tile,#nav{box-shadow:0 1px 6px rgba(80,120,100,.08)}
+html[data-theme=light] .card,html[data-theme=light] .tile{background:rgba(255,255,255,.88)}
 </style></head>
 <body>
 <main id="main"></main>
@@ -175,6 +186,25 @@ var PRESETS=[
 {name:'Karachi',lat:24.8607,lng:67.0011,tz:5}
 ];
 
+/* ===== Obligations of Umrah (Shafi'i classification, common in Malaysia) ===== */
+var OB={
+r1:{l:'rukun',t:{en:'Ihram: make the intention for Umrah',ms:'Ihram: berniat umrah'}},
+r2:{l:'rukun',t:{en:'Tawaf: 7 rounds, Kaaba on your left, start and end at the Black Stone line, inside Masjid al-Haram, in wudu, body and clothes clean, awrah covered',ms:'Tawaf: 7 pusingan, Kaabah di sebelah kiri, mula dan tamat di garisan Hajar Aswad, di dalam Masjidil Haram, berwuduk, badan dan pakaian bersih, menutup aurat'}},
+r3:{l:'rukun',t:{en:'Sa\u2019i: 7 legs from Safa to Marwah, after a valid Tawaf',ms:'Sa\u2019i: 7 kali perjalanan dari Safa ke Marwah, selepas tawaf yang sah'}},
+r4:{l:'rukun',t:{en:'Halq or Taqsir: shave or trim the hair (at least 3 hairs; women trim)',ms:'Bercukur atau bergunting rambut (sekurang-kurangnya 3 helai; wanita bergunting)'}},
+r5:{l:'rukun',t:{en:'Tertib: keep the order: Ihram, Tawaf, Sa\u2019i, Tahallul',ms:'Tertib: ikut turutan: Ihram, Tawaf, Sa\u2019i, Tahallul'}},
+w1:{l:'wajib',t:{en:'Enter ihram from the miqat (not after passing it)',ms:'Berihram dari miqat (bukan selepas melepasinya)'}},
+w2:{l:'wajib',t:{en:'Avoid the ihram prohibitions (a penalty, dam, applies if broken)',ms:'Menjauhi larangan ihram (dikenakan dam jika dilanggar)'}},
+s1:{l:'sunnah',t:{en:'Say the Talbiyah often until Tawaf begins',ms:'Banyakkan talbiah sehingga memulakan tawaf'}},
+s3:{l:'sunnah',t:{en:'Istilam of the Black Stone; men: idtiba\u2019 and ramal in the first 3 rounds',ms:'Istilam Hajar Aswad; lelaki: idtiba\u2019 dan ramal 3 pusingan pertama'}},
+s4:{l:'sunnah',t:{en:'Dua during Tawaf, e.g. between the Yemeni Corner and the Black Stone',ms:'Berdoa ketika tawaf, contohnya antara Rukun Yamani dan Hajar Aswad'}},
+s5:{l:'sunnah',t:{en:'Two rak\u2019ah behind Maqam Ibrahim after Tawaf',ms:'Solat sunat dua rakaat di belakang Maqam Ibrahim selepas tawaf'}},
+s6:{l:'sunnah',t:{en:'Drink Zamzam',ms:'Minum air Zamzam'}}
+};
+var OB_STEP={ihram:['r1','w1','w2'],niyyah:['r1','s1'],tawaf:['r2','s3','s4'],maqam:['s5','s6'],sai:['r3'],tahallul:['r4','r5']};
+var OB_LV={rukun:{en:'Rukun',ms:'Rukun'},wajib:{en:'Wajib',ms:'Wajib'},sunnah:{en:'Sunnah',ms:'Sunat'}};
+var OB_NOTE={en:'Classification follows the Shafi\u2019i school (common in Malaysia). Other schools classify some acts differently (for example, Hanafi treats only Ihram and most of Tawaf as pillars). Confirm with your mutawwif or a qualified scholar.',ms:'Pengelasan mengikut mazhab Syafie (lazim di Malaysia). Mazhab lain mengelaskan sebahagian amalan secara berbeza (contohnya Hanafi hanya menjadikan Ihram dan kebanyakan Tawaf sebagai rukun). Sahkan dengan mutawif atau ulama yang berkelayakan.'};
+
 /* ===== helpers ===== */
 var $=function(s,r){return (r||document).querySelector(s)};
 var DEF={lang:'en',theme:'auto',large:0,loc:PRESETS[0],method:'UQU',madhab:1,
@@ -245,6 +275,18 @@ function stepDone(id){var p=S.prog;return id==='ihram'?p.ihram.filter(Boolean).l
 
 /* ===== views ===== */
 var NAV=[['home','\u{1F3E0}'],['guide','<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="1.8" fill="#0a0a0a"/><rect x="3.5" y="9" width="17" height="2.2" fill="#EBD38F"/></svg>'],['duas','\u{1F4D6}'],['prayer','\u{1F54C}'],['more','☰']];
+
+function lvChip(l){return '<span class="lv lv-'+l+'">'+esc(gc(OB_LV[l]))+'</span>'}
+function obDone(id){var p=S.prog;return id==='r1'?p.niyyah:id==='r2'?p.tawaf>=7:id==='r3'?p.sai>=7:id==='r4'?p.tahallul:id==='r5'?(p.niyyah&&p.tawaf>=7&&p.sai>=7&&p.tahallul):false}
+function obRow(k,showCk){var o=OB[k];return '<div class="ob">'+(showCk?'<span class="chk sm">'+(obDone(k)?'\u2713':'')+'</span>':'')+lvChip(o.l)+'<span>'+esc(gc(o.t))+'</span></div>'}
+function obList(){var ms=S.lang==='ms',h='<div class="card gold"><b>'+(ms?'Rukun & Wajib Umrah':'Obligations of Umrah')+'</b>';
+ h+='<div class="sm">'+(ms?'5 Rukun (semuanya wajib ada, tanpa salah satu umrah tidak sah)':'5 Pillars (all required, Umrah is not valid without them)')+'</div>';
+ ['r1','r2','r3','r4','r5'].forEach(function(k){h+=obRow(k,true)});
+ h+='<div class="sm" style="margin-top:8px">'+(ms?'Wajib (jika ditinggalkan dikenakan dam)':'Wajib (a penalty applies if missed)')+'</div>';
+ ['w1','w2'].forEach(function(k){h+=obRow(k,false)});
+ h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p></div>';return h}
+function obCard(id){var L=OB_STEP[id];if(!L)return '';return '<div class="card"><b>'+(S.lang==='ms'?'Dalam langkah ini':'In this step')+'</b>'+L.map(function(k){return obRow(k,false)}).join('')+'</div>'}
+function rowBadges(id){var L=OB_STEP[id]||[],seen={};return L.map(function(k){var l=OB[k].l;if(seen[l])return '';seen[l]=1;return lvChip(l)}).join('')}
 function svgKaaba(){return '<svg viewBox="0 0 240 240" class="dia" role="img" aria-label="Tawaf diagram"><circle cx="120" cy="120" r="100" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 6"/><rect x="92" y="92" width="56" height="56" rx="4" fill="#0a0a0a"/><rect x="92" y="108" width="56" height="5" fill="var(--gold)"/><path d="M120 24 a96 96 0 0 0 -96 96" fill="none" stroke="var(--gt)" stroke-width="5"/><polygon points="22,128 14,110 34,112" fill="var(--gt)" transform="rotate(-8 22 120)"/><circle cx="148" cy="148" r="9" fill="var(--gold)" stroke="#000"/><text x="162" y="168" font-size="11" fill="currentColor">Black Stone</text><text x="120" y="14" text-anchor="middle" font-size="11" fill="currentColor">Counter-clockwise</text><text x="120" y="226" text-anchor="middle" font-size="11" fill="currentColor">Kaaba on your left</text></svg>'}
 function svgSai(leg){var toM=leg%2===0;var x1=30,x2=210;return '<svg viewBox="0 0 240 90" class="dia" role="img" aria-label="Safa Marwah"><line x1="'+x1+'" y1="45" x2="'+x2+'" y2="45" stroke="var(--gt)" stroke-width="6"/><rect x="95" y="38" width="50" height="14" fill="#2ecc71" opacity=".6"/><circle cx="'+x1+'" cy="45" r="14" fill="var(--gold)"/><circle cx="'+x2+'" cy="45" r="14" fill="var(--gold)"/><text x="'+x1+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Safa</text><text x="'+x2+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Marwah</text><text x="120" y="24" text-anchor="middle" font-size="11" fill="currentColor">green lights (men jog)</text><polygon points="'+(toM?'150,45 135,36 135,54':'90,45 105,36 105,54')+'" fill="var(--gt)"/></svg>'}
 function duaCard(d,opt){opt=opt||{};var m=d.t[S.lang]||d.t.en,bk=S.bm.indexOf(d.id)>=0;
@@ -256,14 +298,15 @@ function vHome(){var np=nextPrayer(),p=pct(),cs=curStep(),st=STEPS.filter(functi
  (st?'<a class="btn" href="#guide/'+st.id+'">'+esc(gc(st.t))+' ›</a>':'<div class="sm">✓ '+tt('done')+'</div>')+'</div>'+
  '<div class="grid">'+[['qibla','\u{1F9ED}','qibla'],['duas','\u{1F4D6}','duas'],['places','\u{1F4CD}','places'],['journal','\u{1F4D3}','journal'],['health','❤','health'],['trip','✈','trip'],['assistant','\u{1F4AC}','assistant'],['settings','⚙','settings']].map(function(x){return '<a class="tile" href="#'+x[0]+'"><span>'+x[1]+'</span>'+tt(x[2])+'</a>'}).join('')+'</div>'+
  '<p class="sm c">'+tt('offline')+' · '+tt('reviewNote')+'</p>'}
-function vGuide(){var rows=STEPS.map(function(s){var d=stepDone(s.id);return '<a class="card step" href="#guide/'+s.id+'"><span class="chk">'+(d?'✓':'')+'</span><b>'+esc(gc(s.t))+'</b><span class="grow"></span>›</a>'}).join('');
- return '<h2>'+tt('guide')+'</h2><div class="card"><div class="row"><b>'+tt('progress')+'</b><span class="grow"></span><b>'+pct()+'%</b></div><div class="bar"><i style="width:'+pct()+'%"></i></div></div>'+rows+(S.lang!=='en'&&S.lang!=='ms'?'<p class="sm">'+esc(T.en.guideLangNote)+'</p>':'')+'<button class="btn ghost" data-act="resetProg">'+tt('reset')+'</button>'}
+function vGuide(){var rows=STEPS.map(function(s){var d=stepDone(s.id);return '<a class="card step" href="#guide/'+s.id+'"><span class="chk">'+(d?'✓':'')+'</span><b>'+esc(gc(s.t))+'</b><span class="grow"></span>'+rowBadges(s.id)+'›</a>'}).join('');
+ return '<h2>'+tt('guide')+'</h2><div class="card"><div class="row"><b>'+tt('progress')+'</b><span class="grow"></span><b>'+pct()+'%</b></div><div class="bar"><i style="width:'+pct()+'%"></i></div></div>'+obList()+rows+(S.lang!=='en'&&S.lang!=='ms'?'<p class="sm">'+esc(T.en.guideLangNote)+'</p>':'')+'<button class="btn ghost" data-act="resetProg">'+tt('reset')+'</button>'}
 function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)return vGuide();var p=S.prog,h='<a href="#guide" class="back">‹ '+tt('guide')+'</a><h2>'+esc(gc(s.t))+'</h2><p>'+esc(gc(s.b))+'</p>';
  if(s.k==='check'){var L=gc(IHRAM_CHECK);h+=L.map(function(x,i){return '<label class="card cb"><input type="checkbox" data-act="ck" data-i="'+i+'" '+(p.ihram[i]?'checked':'')+'><span>'+esc(x)+'</span></label>'}).join('');h+='<div class="card warn">'+esc(gc(s.extra))+'</div>'}
  if(s.k==='check1'){var key=id==='maqam'?'maqam':'tahallul';h+='<button class="btn big2" data-act="flag" data-k="'+key+'">'+(p[key]?'✓ '+tt('done'):tt('markDone'))+'</button>'}
  if(s.k==='text'){h+='<button class="btn big2" data-act="flag" data-k="niyyah">'+(p.niyyah?'✓ '+tt('done'):tt('markDone'))+'</button>'}
  if(s.k==='tawaf'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+p.tawaf+' / 7</div></div><button class="btn huge" data-act="lap" data-k="tawaf">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="tawaf">'+tt('undo')+'</button></div>'+(p.tawaf>=7?'<div class="card gold">✓ 7/7 – next: Maqam Ibrahim</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
  if(s.k==='sai'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('leg')+' ('+(p.sai%2===0?'Safa → Marwah':'Marwah → Safa')+')</div><div class="num">'+p.sai+' / 7</div></div><button class="btn huge" data-act="lap" data-k="sai">'+tt('add')+' '+tt('leg')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="sai">'+tt('undo')+'</button></div>'+(p.sai>=7?'<div class="card gold">✓ 7/7 – next: Tahallul</div>':'')+svgSai(p.sai)+'<p>'+esc(gc(s.b))+'</p>'}
+ h+=obCard(id);
  if(s.dua){h+=s.dua.map(function(did){return duaCard(DUAS.filter(function(d){return d.id===did})[0])}).join('')}
  var txt=gc(s.b);h+='<button class="btn ghost" data-act="sayStep" data-id="'+id+'">\u{1F50A} '+tt('voice')+'</button>';
  var idx=STEPS.indexOf(s),nx=STEPS[idx+1];if(nx)h+='<a class="btn" href="#guide/'+nx.id+'">'+esc(gc(nx.t))+' ›</a>';return h}
