@@ -72,6 +72,10 @@ html[data-theme=dark] body{background-image:none}
 .card,.tile,#nav{box-shadow:0 1px 6px rgba(80,120,100,.08)}
 html[data-theme=light] .card,html[data-theme=light] .tile{background:rgba(255,255,255,.88)}
 .chips.tabs{overflow:visible;gap:6px}.chips.tabs .chip{flex:1;padding:0 4px;font-size:.8rem;min-width:0;white-space:nowrap}
+
+.lb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.lb button{flex:1;min-width:44px;min-height:42px;padding:0 6px;border-radius:21px;border:1.5px solid rgba(47,93,69,.35);background:rgba(255,255,255,.6);color:#2f5d45;font-weight:800;font-size:.8rem;font-family:inherit;cursor:pointer}
+.lb button.on{background:#2f5d45;color:#fff;border-color:#2f5d45}
 </style></head>
 <body>
 <main id="main"></main>
@@ -297,17 +301,20 @@ var HTABS=[
 function tabDone(id){var p=S.prog;return id==='ihram'?(stepDone('ihram')&&p.niyyah):id==='tawaf'?(p.tawaf>=7&&p.maqam):id==='sai'?p.sai>=7:p.tahallul}
 function startTabs(){var cur=window._ht;if(!cur){cur='tahallul';for(var i=0;i<HTABS.length;i++){if(!tabDone(HTABS[i].id)){cur=HTABS[i].id;break}}}
  var ms=S.lang==='ms',T0=HTABS.filter(function(t){return t.id===cur})[0]||HTABS[0];
- var h='<div class="chips tabs">'+HTABS.map(function(t){return '<button class="chip'+(t.id===T0.id?' on':'')+'" data-act="htab" data-t="'+t.id+'">'+esc(gc(t.n))+(tabDone(t.id)?' \u2713':'')+'</button>'}).join('')+'</div>';
+ var h='<div class="chips tabs" dir="ltr">'+HTABS.map(function(t){return '<button class="chip'+(t.id===T0.id?' on':'')+'" data-act="htab" data-t="'+t.id+'">'+esc(gc(t.n))+(tabDone(t.id)?' \u2713':'')+'</button>'}).join('')+'</div>';
  h+='<div class="sm">'+(ms?'Rukun, wajib dan sunat dalam peringkat ini':'Obligations in this stage')+'</div>';
  h+=T0.ob.map(function(k){return obRow(k,OB[k].l==='rukun'&&k!=='r5')}).join('');
  h+=T0.steps.map(function(sid){var s=STEPS.filter(function(x){return x.id===sid})[0];return '<a class="btn" href="#guide/'+sid+'">'+esc(gc(s.t).replace(/^\d+\.\s*/,''))+' \u203A</a>'}).join('');
  h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';return h}
+
+var LBL={en:'EN',ar:'\u0639\u0631\u0628\u064A',ur:'\u0627\u0631\u062F\u0648',ms:'BM',id:'ID',tr:'TR'};
+function langBar(){return '<div class="lb" dir="ltr" role="group" aria-label="Language">'+Object.keys(LANGS).map(function(k){return '<button data-act="setlang" data-l="'+k+'" title="'+esc(LANGS[k])+'" class="'+(S.lang===k?'on':'')+'">'+LBL[k]+'</button>'}).join('')+'</div>'}
 function svgKaaba(){return '<svg viewBox="0 0 240 240" class="dia" role="img" aria-label="Tawaf diagram"><circle cx="120" cy="120" r="100" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 6"/><rect x="92" y="92" width="56" height="56" rx="4" fill="#0a0a0a"/><rect x="92" y="108" width="56" height="5" fill="var(--gold)"/><path d="M120 24 a96 96 0 0 0 -96 96" fill="none" stroke="var(--gt)" stroke-width="5"/><polygon points="22,128 14,110 34,112" fill="var(--gt)" transform="rotate(-8 22 120)"/><circle cx="148" cy="148" r="9" fill="var(--gold)" stroke="#000"/><text x="162" y="168" font-size="11" fill="currentColor">Black Stone</text><text x="120" y="14" text-anchor="middle" font-size="11" fill="currentColor">Counter-clockwise</text><text x="120" y="226" text-anchor="middle" font-size="11" fill="currentColor">Kaaba on your left</text></svg>'}
 function svgSai(leg){var toM=leg%2===0;var x1=30,x2=210;return '<svg viewBox="0 0 240 90" class="dia" role="img" aria-label="Safa Marwah"><line x1="'+x1+'" y1="45" x2="'+x2+'" y2="45" stroke="var(--gt)" stroke-width="6"/><rect x="95" y="38" width="50" height="14" fill="#2ecc71" opacity=".6"/><circle cx="'+x1+'" cy="45" r="14" fill="var(--gold)"/><circle cx="'+x2+'" cy="45" r="14" fill="var(--gold)"/><text x="'+x1+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Safa</text><text x="'+x2+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Marwah</text><text x="120" y="24" text-anchor="middle" font-size="11" fill="currentColor">green lights (men jog)</text><polygon points="'+(toM?'150,45 135,36 135,54':'90,45 105,36 105,54')+'" fill="var(--gt)"/></svg>'}
 function duaCard(d,opt){opt=opt||{};var m=d.t[S.lang]||d.t.en,bk=S.bm.indexOf(d.id)>=0;
  return '<div class="card dua"><div class="row"><b>'+esc(m.n)+'</b><span class="grow"></span><button class="ic" data-act="bm" data-id="'+d.id+'" aria-label="bookmark">'+(bk?'★':'☆')+'</button><button class="ic" data-act="say" data-id="'+d.id+'" aria-label="read aloud">\u{1F50A}</button></div><div class="ar" lang="ar" dir="rtl">'+d.ar+'</div><div class="tr">'+esc(d.tr)+'</div><div class="mn">'+esc(m.m)+'</div><div class="src">'+esc(d.src)+'</div></div>'}
 function vHome(){var np=nextPrayer(),p=pct(),cs=curStep(),st=STEPS.filter(function(s){return s.id===cs})[0];
- return '<div class="hero"><div class="sm">'+tt('salam')+'</div><h1>Smart Umrah Guide</h1><div class="sm">'+esc(new Date().toDateString())+(hijri()?' · '+esc(hijri()):'')+'</div></div>'+
+ return '<div class="hero">'+langBar()+'<div class="sm">'+tt('salam')+'</div><h1>Smart Umrah Guide</h1><div class="sm">'+esc(new Date().toDateString())+(hijri()?' · '+esc(hijri()):'')+'</div></div>'+
  '<div class="card gold"><div class="sm">'+tt('next')+' · '+esc(S.loc.name)+'</div><div class="big">'+tt(np.n)+' '+fmtH(((np.at/3600000+locTz())%24+24)%24)+'</div><div class="sm">'+tt('inLeft')+' '+cd(np.at-Date.now())+'</div></div>'+
  '<div class="card"><div class="row"><b>'+(p>0?tt('cont'):tt('start'))+'</b><span class="grow"></span><b>'+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div>'+
  startTabs()+'</div>'+
@@ -404,6 +411,7 @@ var wl=null;function wake(){try{navigator.wakeLock&&navigator.wakeLock.request('
 function field(id){var e=$('#'+id);return e?e.value.trim():''}
 document.addEventListener('click',function(ev){var el=ev.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,P=S.prog;
  switch(a){
+ case 'setlang':S.lang=el.dataset.l;save();applyPrefs();route();break;
  case 'htab':window._ht=el.dataset.t;route();break;
  case 'lap':if(P[el.dataset.k]<7){P[el.dataset.k]++;buzz(P[el.dataset.k]>=7?[60,60,60]:30);save();route();wake();if(P[el.dataset.k]>=7)toast('✓ 7/7')}break;
  case 'unlap':if(P[el.dataset.k]>0){P[el.dataset.k]--;save();route()}break;
