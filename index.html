@@ -170,7 +170,7 @@ var FAQ=[
 {k:'zamzam drink',q:'Is drinking Zamzam part of Umrah?',a:'Drinking Zamzam is a recommended act after Tawaf and the two rak’ah, not one of the pillars.'},
 {k:'pillars rukn wajib arkan',q:'What are the pillars of Umrah?',a:'Commonly: ihram, Tawaf and Sa’i. Tahallul and others are classed differently by different schools. Confirm with your guide.'},
 {k:'repeat umrah again',q:'Can I perform another Umrah during the same trip?',a:'Scholars differ on how often and on whether it is preferred. Follow your group leader and local regulations, and avoid crowding the Mataf.'},
-{k:'prohibitions ihram forbidden',q:'What is forbidden in ihram?',a:'Perfume, cutting hair or nails, marital relations, hunting, men wearing stitched clothing or covering the head, women wearing niqab or gloves. If broken, ask a scholar about the expiation (fidyah/dam).'},
+{k:'prohibitions ihram forbidden',q:'What is forbidden in ihram?',a:'Perfume, cutting hair or nails, marital relations, hunting, men wearing stitched clothing or covering the head, women wearing niqab or gloves.'},
 {k:'bring pack list luggage',q:'What should I pack?',a:'Passport and visa, permits, hotel details in Arabic, medications with prescription, unscented toiletries, ihram sets, comfortable sandals, power bank, small bag, water bottle, copy of documents.'},
 {k:'sick medication health heat',q:'I feel unwell or too hot.',a:'Stop, find shade and drink water. If you feel faint, have chest pain or confusion, press SOS and call 997 (ambulance) or 911 (emergency).'}
 ];
@@ -199,7 +199,7 @@ r3:{l:'rukun',t:{en:'Sa\u2019i: 7 legs from Safa to Marwah, after a valid Tawaf'
 r4:{l:'rukun',t:{en:'Halq or Taqsir: shave or trim the hair (at least 3 hairs; women trim)',ms:'Bercukur atau bergunting rambut (sekurang-kurangnya 3 helai; wanita bergunting)'}},
 r5:{l:'rukun',t:{en:'Tertib: keep the order: Ihram, Tawaf, Sa\u2019i, Tahallul',ms:'Tertib: ikut turutan: Ihram, Tawaf, Sa\u2019i, Tahallul'}},
 w1:{l:'wajib',t:{en:'Enter ihram from the miqat (not after passing it)',ms:'Berihram dari miqat (bukan selepas melepasinya)'}},
-w2:{l:'wajib',t:{en:'Avoid the ihram prohibitions (a penalty, dam, applies if broken)',ms:'Menjauhi larangan ihram (dikenakan dam jika dilanggar)'}},
+w2:{l:'wajib',t:{en:'Avoid the ihram prohibitions',ms:'Menjauhi larangan ihram'}},
 s1:{l:'sunnah',t:{en:'Say the Talbiyah often until Tawaf begins',ms:'Banyakkan talbiah sehingga memulakan tawaf'}},
 s3:{l:'sunnah',t:{en:'Istilam of the Black Stone; men: idtiba\u2019 and ramal in the first 3 rounds',ms:'Istilam Hajar Aswad; lelaki: idtiba\u2019 dan ramal 3 pusingan pertama'}},
 s4:{l:'sunnah',t:{en:'Dua during Tawaf, e.g. between the Yemeni Corner and the Black Stone',ms:'Berdoa ketika tawaf, contohnya antara Rukun Yamani dan Hajar Aswad'}},
@@ -287,7 +287,7 @@ function obRow(k,showCk){var o=OB[k];return '<div class="ob">'+(showCk?'<span cl
 function obList(){var ms=S.lang==='ms',h='<div class="card gold"><b>'+(ms?'Rukun & Wajib Umrah':'Obligations of Umrah')+'</b>';
  h+='<div class="sm">'+(ms?'5 Rukun (semuanya wajib ada, tanpa salah satu umrah tidak sah)':'5 Pillars (all required, Umrah is not valid without them)')+'</div>';
  ['r1','r2','r3','r4','r5'].forEach(function(k){h+=obRow(k,true)});
- h+='<div class="sm" style="margin-top:8px">'+(ms?'Wajib (jika ditinggalkan dikenakan dam)':'Wajib (a penalty applies if missed)')+'</div>';
+ h+='<div class="sm" style="margin-top:8px">'+(ms?'Wajib':'Wajib')+'</div>';
  ['w1','w2'].forEach(function(k){h+=obRow(k,false)});
  h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p></div>';return h}
 function obCard(id){var L=OB_STEP[id];if(!L)return '';return '<div class="card"><b>'+(S.lang==='ms'?'Dalam langkah ini':'In this step')+'</b>'+L.map(function(k){return obRow(k,false)}).join('')+'</div>'}
