@@ -170,7 +170,7 @@ var FAQ=[
 {k:'zamzam drink',q:'Is drinking Zamzam part of Umrah?',a:'Drinking Zamzam is a recommended act after Tawaf and the two rak’ah, not one of the pillars.'},
 {k:'pillars rukn wajib arkan',q:'What are the pillars of Umrah?',a:'Commonly: ihram, Tawaf and Sa’i. Tahallul and others are classed differently by different schools. Confirm with your guide.'},
 {k:'repeat umrah again',q:'Can I perform another Umrah during the same trip?',a:'Scholars differ on how often and on whether it is preferred. Follow your group leader and local regulations, and avoid crowding the Mataf.'},
-{k:'prohibitions ihram forbidden',q:'What is forbidden in ihram?',a:'Perfume, cutting hair or nails, marital relations, hunting, men wearing stitched clothing or covering the head, women wearing niqab or gloves.'},
+{k:'prohibitions ihram forbidden',q:'What is forbidden in ihram?',a:'Perfume, cutting hair or nails, marital relations, hunting, men wearing stitched clothing or covering the head, women wearing niqab or gloves. If broken, a penalty (fidyah or dam) applies; see the Ihram tab on Home.'},
 {k:'bring pack list luggage',q:'What should I pack?',a:'Passport and visa, permits, hotel details in Arabic, medications with prescription, unscented toiletries, ihram sets, comfortable sandals, power bank, small bag, water bottle, copy of documents.'},
 {k:'sick medication health heat',q:'I feel unwell or too hot.',a:'Stop, find shade and drink water. If you feel faint, have chest pain or confusion, press SOS and call 997 (ambulance) or 911 (emergency).'}
 ];
@@ -198,8 +198,8 @@ r2:{l:'rukun',t:{en:'Tawaf: 7 rounds, Kaaba on your left, start and end at the B
 r3:{l:'rukun',t:{en:'Sa\u2019i: 7 legs from Safa to Marwah, after a valid Tawaf',ms:'Sa\u2019i: 7 kali perjalanan dari Safa ke Marwah, selepas tawaf yang sah'}},
 r4:{l:'rukun',t:{en:'Halq or Taqsir: shave or trim the hair (at least 3 hairs; women trim)',ms:'Bercukur atau bergunting rambut (sekurang-kurangnya 3 helai; wanita bergunting)'}},
 r5:{l:'rukun',t:{en:'Tertib: keep the order: Ihram, Tawaf, Sa\u2019i, Tahallul',ms:'Tertib: ikut turutan: Ihram, Tawaf, Sa\u2019i, Tahallul'}},
-w1:{l:'wajib',t:{en:'Enter ihram from the miqat (not after passing it)',ms:'Berihram dari miqat (bukan selepas melepasinya)'}},
-w2:{l:'wajib',t:{en:'Avoid the ihram prohibitions',ms:'Menjauhi larangan ihram'}},
+w1:{l:'wajib',t:{en:'Enter ihram from the miqat, not after passing it (dam applies if missed)',ms:'Berihram dari miqat, bukan selepas melepasinya (dikenakan dam jika ditinggalkan)'}},
+w2:{l:'wajib',t:{en:'Avoid the ihram prohibitions (a penalty, dam or fidyah, applies if broken)',ms:'Menjauhi larangan ihram (dikenakan dam atau fidyah jika dilanggar)'}},
 s1:{l:'sunnah',t:{en:'Say the Talbiyah often until Tawaf begins',ms:'Banyakkan talbiah sehingga memulakan tawaf'}},
 s3:{l:'sunnah',t:{en:'Istilam of the Black Stone; men: idtiba\u2019 and ramal in the first 3 rounds',ms:'Istilam Hajar Aswad; lelaki: idtiba\u2019 dan ramal 3 pusingan pertama'}},
 s4:{l:'sunnah',t:{en:'Dua during Tawaf, e.g. between the Yemeni Corner and the Black Stone',ms:'Berdoa ketika tawaf, contohnya antara Rukun Yamani dan Hajar Aswad'}},
@@ -209,6 +209,15 @@ s6:{l:'sunnah',t:{en:'Drink Zamzam',ms:'Minum air Zamzam'}}
 var OB_STEP={ihram:['r1','w1','w2'],niyyah:['r1','s1'],tawaf:['r2','s3','s4'],maqam:['s5','s6'],sai:['r3'],tahallul:['r4','r5']};
 var OB_LV={rukun:{en:'Rukun',ms:'Rukun'},wajib:{en:'Wajib',ms:'Wajib'},sunnah:{en:'Sunnah',ms:'Sunat'}};
 var OB_NOTE={en:'Classification follows the Shafi\u2019i school (common in Malaysia). Other schools classify some acts differently (for example, Hanafi treats only Ihram and most of Tawaf as pillars). Confirm with your mutawwif or a qualified scholar.',ms:'Pengelasan mengikut mazhab Syafie (lazim di Malaysia). Mazhab lain mengelaskan sebahagian amalan secara berbeza (contohnya Hanafi hanya menjadikan Ihram dan kebanyakan Tawaf sebagai rukun). Sahkan dengan mutawif atau ulama yang berkelayakan.'};
+
+/* ===== Penalties: dam & fidyah (general guidance, Shafi'i leaning; cases vary) ===== */
+var PEN=[
+{h:{en:'Leaving a wajib act (e.g. passing the miqat without ihram)',ms:'Meninggalkan perkara wajib (contoh: melepasi miqat tanpa ihram)'},b:{en:'Dam: slaughter a sheep or goat in the Haram area and give the meat to the poor there. If unable, scholars give a fasting alternative; ask your mutawwif.',ms:'Dam: sembelih seekor kambing atau biri-biri di kawasan Haram dan agihkan dagingnya kepada fakir miskin di sana. Jika tidak mampu, ulama menyebut ganti dengan puasa; tanya mutawif anda.'}},
+{h:{en:'Breaking a prohibition: cutting hair or nails, using perfume, men wearing stitched clothes or covering the head, women wearing niqab or gloves',ms:'Melanggar larangan: memotong rambut atau kuku, memakai wangian, lelaki berpakaian berjahit atau menutup kepala, wanita memakai purdah atau sarung tangan'},b:{en:'Fidyah, your choice of one: fast 3 days, or feed 6 poor people, or slaughter a sheep or goat. Deliberate or accidental cases are treated differently; ask a scholar.',ms:'Fidyah, pilih salah satu: puasa 3 hari, atau beri makan 6 orang miskin, atau sembelih seekor kambing atau biri-biri. Kes sengaja dan tidak sengaja berbeza hukumnya; tanya ulama.'}},
+{h:{en:'Marital relations before Tahallul',ms:'Hubungan suami isteri sebelum tahallul'},b:{en:'Serious: Umrah is invalidated. Complete the rites, offer a sacrificial animal and repeat the Umrah. Speak to a scholar immediately.',ms:'Serius: umrah menjadi batal. Teruskan sehingga selesai, sembelih haiwan korban dan ulangi umrah. Dapatkan nasihat ulama segera.'}},
+{h:{en:'Hunting, or cutting plants in the Haram',ms:'Memburu, atau memotong tumbuhan di Tanah Haram'},b:{en:'Compensation is required (an equivalent animal or its value). Ask a scholar for the exact case.',ms:'Wajib membayar ganti rugi (haiwan setara atau nilainya). Tanya ulama untuk kes tepat.'}}
+];
+var PEN_NOTE={en:'General guidance only. Amounts, options and conditions differ by school and by case. Confirm with your mutawwif or a qualified scholar. If in doubt, ask before you act.',ms:'Panduan am sahaja. Kadar, pilihan dan syarat berbeza mengikut mazhab dan kes. Sahkan dengan mutawif atau ulama yang berkelayakan. Jika ragu, tanya sebelum bertindak.'};
 
 /* ===== helpers ===== */
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -287,7 +296,7 @@ function obRow(k,showCk){var o=OB[k];return '<div class="ob">'+(showCk?'<span cl
 function obList(){var ms=S.lang==='ms',h='<div class="card gold"><b>'+(ms?'Rukun & Wajib Umrah':'Obligations of Umrah')+'</b>';
  h+='<div class="sm">'+(ms?'5 Rukun (semuanya wajib ada, tanpa salah satu umrah tidak sah)':'5 Pillars (all required, Umrah is not valid without them)')+'</div>';
  ['r1','r2','r3','r4','r5'].forEach(function(k){h+=obRow(k,true)});
- h+='<div class="sm" style="margin-top:8px">'+(ms?'Wajib':'Wajib')+'</div>';
+ h+='<div class="sm" style="margin-top:8px">'+(ms?'Wajib (jika ditinggalkan dikenakan dam)':'Wajib (a penalty applies if missed)')+'</div>';
  ['w1','w2'].forEach(function(k){h+=obRow(k,false)});
  h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p></div>';return h}
 function obCard(id){var L=OB_STEP[id];if(!L)return '';return '<div class="card"><b>'+(S.lang==='ms'?'Dalam langkah ini':'In this step')+'</b>'+L.map(function(k){return obRow(k,false)}).join('')+'</div>'}
@@ -305,10 +314,14 @@ function startTabs(){var cur=window._ht;if(!cur){cur='tahallul';for(var i=0;i<HT
  h+='<div class="sm">'+(ms?'Rukun, wajib dan sunat dalam peringkat ini':'Obligations in this stage')+'</div>';
  h+=T0.ob.map(function(k){return obRow(k,OB[k].l==='rukun'&&k!=='r5')}).join('');
  h+=T0.steps.map(function(sid){var s=STEPS.filter(function(x){return x.id===sid})[0];return '<a class="btn" href="#guide/'+sid+'">'+esc(gc(s.t).replace(/^\d+\.\s*/,''))+' \u203A</a>'}).join('');
- h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';return h}
+ h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';if(T0.id==='ihram')h+=penCard();return h}
 
 var LBL={en:'EN',ar:'\u0639\u0631\u0628\u064A',ur:'\u0627\u0631\u062F\u0648',ms:'BM',id:'ID',tr:'TR'};
 function langBar(){return '<div class="lb" dir="ltr" role="group" aria-label="Language">'+Object.keys(LANGS).map(function(k){return '<button data-act="setlang" data-l="'+k+'" title="'+esc(LANGS[k])+'" class="'+(S.lang===k?'on':'')+'">'+LBL[k]+'</button>'}).join('')+'</div>'}
+
+function penCard(){var ms=S.lang==='ms',h='<div class="card warn"><b>'+(ms?'Penalti: Dam & Fidyah':'Penalties: Dam & Fidyah')+'</b>';
+ PEN.forEach(function(x){h+='<div class="ob" style="display:block"><b>'+esc(gc(x.h))+'</b><div>'+esc(gc(x.b))+'</div></div>'});
+ h+='<p class="sm">'+esc(gc(PEN_NOTE))+'</p></div>';return h}
 function svgKaaba(){return '<svg viewBox="0 0 240 240" class="dia" role="img" aria-label="Tawaf diagram"><circle cx="120" cy="120" r="100" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 6"/><rect x="92" y="92" width="56" height="56" rx="4" fill="#0a0a0a"/><rect x="92" y="108" width="56" height="5" fill="var(--gold)"/><path d="M120 24 a96 96 0 0 0 -96 96" fill="none" stroke="var(--gt)" stroke-width="5"/><polygon points="22,128 14,110 34,112" fill="var(--gt)" transform="rotate(-8 22 120)"/><circle cx="148" cy="148" r="9" fill="var(--gold)" stroke="#000"/><text x="162" y="168" font-size="11" fill="currentColor">Black Stone</text><text x="120" y="14" text-anchor="middle" font-size="11" fill="currentColor">Counter-clockwise</text><text x="120" y="226" text-anchor="middle" font-size="11" fill="currentColor">Kaaba on your left</text></svg>'}
 function svgSai(leg){var toM=leg%2===0;var x1=30,x2=210;return '<svg viewBox="0 0 240 90" class="dia" role="img" aria-label="Safa Marwah"><line x1="'+x1+'" y1="45" x2="'+x2+'" y2="45" stroke="var(--gt)" stroke-width="6"/><rect x="95" y="38" width="50" height="14" fill="#2ecc71" opacity=".6"/><circle cx="'+x1+'" cy="45" r="14" fill="var(--gold)"/><circle cx="'+x2+'" cy="45" r="14" fill="var(--gold)"/><text x="'+x1+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Safa</text><text x="'+x2+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Marwah</text><text x="120" y="24" text-anchor="middle" font-size="11" fill="currentColor">green lights (men jog)</text><polygon points="'+(toM?'150,45 135,36 135,54':'90,45 105,36 105,54')+'" fill="var(--gt)"/></svg>'}
 function duaCard(d,opt){opt=opt||{};var m=d.t[S.lang]||d.t.en,bk=S.bm.indexOf(d.id)>=0;
@@ -328,7 +341,7 @@ function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)re
  if(s.k==='text'){h+='<button class="btn big2" data-act="flag" data-k="niyyah">'+(p.niyyah?'✓ '+tt('done'):tt('markDone'))+'</button>'}
  if(s.k==='tawaf'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+p.tawaf+' / 7</div></div><button class="btn huge" data-act="lap" data-k="tawaf">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="tawaf">'+tt('undo')+'</button></div>'+(p.tawaf>=7?'<div class="card gold">✓ 7/7 – next: Maqam Ibrahim</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
  if(s.k==='sai'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('leg')+' ('+(p.sai%2===0?'Safa → Marwah':'Marwah → Safa')+')</div><div class="num">'+p.sai+' / 7</div></div><button class="btn huge" data-act="lap" data-k="sai">'+tt('add')+' '+tt('leg')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="sai">'+tt('undo')+'</button></div>'+(p.sai>=7?'<div class="card gold">✓ 7/7 – next: Tahallul</div>':'')+svgSai(p.sai)+'<p>'+esc(gc(s.b))+'</p>'}
- h+=obCard(id);
+ h+=obCard(id);if(id==='ihram')h+=penCard();
  if(s.dua){h+=s.dua.map(function(did){return duaCard(DUAS.filter(function(d){return d.id===did})[0])}).join('')}
  var txt=gc(s.b);h+='<button class="btn ghost" data-act="sayStep" data-id="'+id+'">\u{1F50A} '+tt('voice')+'</button>';
  var idx=STEPS.indexOf(s),nx=STEPS[idx+1];if(nx)h+='<a class="btn" href="#guide/'+nx.id+'">'+esc(gc(nx.t))+' ›</a>';return h}
