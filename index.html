@@ -76,6 +76,9 @@ html[data-theme=light] .card,html[data-theme=light] .tile{background:rgba(255,25
 .lb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .lb button{flex:1;min-width:44px;min-height:42px;padding:0 6px;border-radius:21px;border:1.5px solid rgba(47,93,69,.35);background:rgba(255,255,255,.6);color:#2f5d45;font-weight:800;font-size:.8rem;font-family:inherit;cursor:pointer}
 .lb button.on{background:#2f5d45;color:#fff;border-color:#2f5d45}
+.lv-check{background:#E3E6EE;color:#3a4358}.chips.tabs{flex-wrap:wrap}.chips.tabs .chip{flex:1 1 auto;min-width:64px}
+.chips.tabs .chip{flex:1 1 auto;min-width:0;padding:0 8px;font-size:.72rem}.chips.tabs{gap:5px}
+.chips.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible}.chips.tabs .chip{width:100%;font-size:.85rem;padding:0 4px;min-width:0}
 </style></head>
 <body>
 <main id="main"></main>
@@ -155,10 +158,13 @@ extra:{en:'Restrictions in ihram: no perfume, no cutting hair or nails, no marit
 {id:'maqam',k:'check1',dua:['maqam','zamzam'],t:{en:'4. Prayer at Maqam Ibrahim & Zamzam',ms:'4. Solat di Maqam Ibrahim & Zamzam'},b:{en:'After Tawaf pray two rak’ah behind Maqam Ibrahim if possible, otherwise anywhere in the mosque (commonly Al-Kafirun then Al-Ikhlas). Then drink Zamzam.',ms:'Selepas tawaf solat dua rakaat di belakang Maqam Ibrahim jika mampu, jika tidak di mana-mana dalam masjid (lazimnya Al-Kafirun kemudian Al-Ikhlas). Kemudian minum Zamzam.'}},
 {id:'sai',k:'sai',dua:['safa','safa2'],t:{en:'5. Sa’i',ms:'5. Sa’i'},b:{en:'Go to Safa, face the Kaaba, say takbir and the dua. Walk to Marwah (1), then back to Safa (2), and so on. 7 legs, ending at Marwah. Men jog between the green lights; women walk.',ms:'Pergi ke Safa, menghadap Kaabah, bertakbir dan baca doa. Berjalan ke Marwah (1), kembali ke Safa (2) dan seterusnya. 7 perjalanan, berakhir di Marwah. Lelaki berlari anak di antara lampu hijau; wanita berjalan.'}},
 {id:'tahallul',k:'check1',dua:['accept'],t:{en:'6. Tahallul',ms:'6. Tahallul'},b:{en:'Men: shave the whole head (halq, better) or trim evenly (taqsir). Women: trim a fingertip length from the hair ends. Your Umrah is then complete.',ms:'Lelaki: cukur seluruh kepala (halq, lebih afdal) atau gunting sekata (taqsir). Wanita: gunting sepanjang hujung jari pada hujung rambut. Umrah anda selesai.'}}
+
+,{id:'wada',k:'wada',dua:['rabbana','accept'],t:{en:'7. Tawaf Wada\u2019 (farewell)',ms:'7. Tawaf Wada\u2019 (selamat tinggal)'},b:{en:'Do this when leaving Makkah for home, after your Umrah and your other business in Makkah. Make 7 rounds around the Kaaba like the first Tawaf, but without idtiba\u2019 or ramal, and leave Makkah without lingering. Afterwards you may pray two rak\u2019ah and drink Zamzam. Women in menstruation are generally excused: ask a scholar. The status of this Tawaf for Umrah differs by school: confirm with your mutawwif.',ms:'Lakukan ketika hendak meninggalkan Makkah untuk pulang, selepas umrah dan urusan lain di Makkah. Buat 7 pusingan mengelilingi Kaabah seperti tawaf pertama, tanpa idtiba\u2019 atau ramal, dan keluar dari Makkah tanpa berlengah. Selepas itu boleh solat dua rakaat dan minum Zamzam. Wanita yang haid pada umumnya diberi keringanan: tanya ulama. Status tawaf ini bagi umrah berbeza mengikut mazhab: sahkan dengan mutawif.'}}
 ];
 
 /* ===== Offline FAQ (general guidance, not fatwa) ===== */
 var FAQ=[
+{k:'wada farewell tawaf leaving makkah',q:'Is Tawaf Wada\u2019 (farewell) required for Umrah?',a:'It is commonly required when leaving Makkah after Hajj. For Umrah, scholars differ by school. Many pilgrims perform it anyway as their last act before leaving. Confirm with your mutawwif.'},
 {k:'wudu break tawaf wudhu',q:'What if I lose wudu during Tawaf?',a:'Scholars differ. Many require wudu for Tawaf, so the safer approach is to renew wudu and continue or repeat as your guide advises. Ask your mutawwif or a qualified scholar for your school of thought.'},
 {k:'lost count laps rounds tawaf',q:'I lost count of my Tawaf rounds.',a:'Scholars generally say to build on what you are sure of (the lower number) and complete from there. Your guide can confirm for your school of thought.'},
 {k:'menstruation period haid women tawaf',q:'Can a woman perform Umrah during menstruation?',a:'Tawaf is not performed during menstruation. Please speak to a qualified female scholar or your group leader quickly, as there are guidance options depending on timing and school of thought.'},
@@ -204,10 +210,11 @@ s1:{l:'sunnah',t:{en:'Say the Talbiyah often until Tawaf begins',ms:'Banyakkan t
 s3:{l:'sunnah',t:{en:'Istilam of the Black Stone; men: idtiba\u2019 and ramal in the first 3 rounds',ms:'Istilam Hajar Aswad; lelaki: idtiba\u2019 dan ramal 3 pusingan pertama'}},
 s4:{l:'sunnah',t:{en:'Dua during Tawaf, e.g. between the Yemeni Corner and the Black Stone',ms:'Berdoa ketika tawaf, contohnya antara Rukun Yamani dan Hajar Aswad'}},
 s5:{l:'sunnah',t:{en:'Two rak\u2019ah behind Maqam Ibrahim after Tawaf',ms:'Solat sunat dua rakaat di belakang Maqam Ibrahim selepas tawaf'}},
+x1:{l:'check',t:{en:'Tawaf Wada\u2019 (farewell): 7 rounds before leaving Makkah, as your last act there. Its ruling for Umrah differs by school (commonly required after Hajj; for Umrah scholars differ). Confirm with your mutawwif.',ms:'Tawaf Wada\u2019 (selamat tinggal): 7 pusingan sebelum meninggalkan Makkah, sebagai amalan terakhir di sana. Hukumnya bagi umrah berbeza mengikut mazhab (lazimnya wajib selepas haji; bagi umrah ulama berbeza pendapat). Sahkan dengan mutawif.'}},
 s6:{l:'sunnah',t:{en:'Drink Zamzam',ms:'Minum air Zamzam'}}
 };
-var OB_STEP={ihram:['r1','w1','w2'],niyyah:['r1','s1'],tawaf:['r2','s3','s4'],maqam:['s5','s6'],sai:['r3'],tahallul:['r4','r5']};
-var OB_LV={rukun:{en:'Rukun',ms:'Rukun'},wajib:{en:'Wajib',ms:'Wajib'},sunnah:{en:'Sunnah',ms:'Sunat'}};
+var OB_STEP={ihram:['r1','w1','w2'],niyyah:['r1','s1'],tawaf:['r2','s3','s4'],maqam:['s5','s6'],sai:['r3'],tahallul:['r4','r5'],wada:['x1']};
+var OB_LV={check:{en:'Confirm',ms:'Sahkan'},rukun:{en:'Rukun',ms:'Rukun'},wajib:{en:'Wajib',ms:'Wajib'},sunnah:{en:'Sunnah',ms:'Sunat'}};
 var OB_NOTE={en:'Classification follows the Shafi\u2019i school (common in Malaysia). Other schools classify some acts differently (for example, Hanafi treats only Ihram and most of Tawaf as pillars). Confirm with your mutawwif or a qualified scholar.',ms:'Pengelasan mengikut mazhab Syafie (lazim di Malaysia). Mazhab lain mengelaskan sebahagian amalan secara berbeza (contohnya Hanafi hanya menjadikan Ihram dan kebanyakan Tawaf sebagai rukun). Sahkan dengan mutawif atau ulama yang berkelayakan.'};
 
 /* ===== Penalties: dam & fidyah (general guidance, Shafi'i leaning; cases vary) ===== */
@@ -222,7 +229,7 @@ var PEN_NOTE={en:'General guidance only. Amounts, options and conditions differ 
 /* ===== helpers ===== */
 var $=function(s,r){return (r||document).querySelector(s)};
 var DEF={lang:'en',theme:'auto',large:0,loc:PRESETS[0],method:'UQU',madhab:1,
- prog:{ihram:[],niyyah:false,tawaf:0,maqam:false,sai:0,tahallul:false},
+ prog:{ihram:[],niyyah:false,wada:0,tawaf:0,maqam:false,sai:0,tahallul:false},
  bm:[],journal:[],profile:{name:'',nat:'',blood:'',mob:'normal',notes:''},contacts:[],docs:[],
  trip:{flights:[],hotel:{name:'',addr:'',addrAr:'',phone:'',room:'',inn:'',out:''},transport:[],leader:{name:'',phone:''}},
  meds:[],water:{},walk:{},sosHist:0};
@@ -285,7 +292,7 @@ var VL={en:'en-US',ar:'ar-SA',ur:'ur-PK',ms:'ms-MY',id:'id-ID',tr:'tr-TR'};
 function pct(){var p=S.prog,ih=IHRAM_CHECK.en.length,c=0;for(var i=0;i<ih;i++)if(p.ihram[i])c++;
  var parts=[c/ih,p.niyyah?1:0,p.tawaf/7,p.maqam?1:0,p.sai/7,p.tahallul?1:0];return Math.round(parts.reduce(function(a,b){return a+b},0)/6*100)}
 function curStep(){var p=S.prog;if(!(p.ihram.filter(Boolean).length>=IHRAM_CHECK.en.length))return 'ihram';if(!p.niyyah)return 'niyyah';if(p.tawaf<7)return 'tawaf';if(!p.maqam)return 'maqam';if(p.sai<7)return 'sai';if(!p.tahallul)return 'tahallul';return null}
-function stepDone(id){var p=S.prog;return id==='ihram'?p.ihram.filter(Boolean).length>=IHRAM_CHECK.en.length:id==='niyyah'?p.niyyah:id==='tawaf'?p.tawaf>=7:id==='maqam'?p.maqam:id==='sai'?p.sai>=7:p.tahallul}
+function stepDone(id){var p=S.prog;if(id==='wada')return (p.wada||0)>=7;return id==='ihram'?p.ihram.filter(Boolean).length>=IHRAM_CHECK.en.length:id==='niyyah'?p.niyyah:id==='tawaf'?p.tawaf>=7:id==='maqam'?p.maqam:id==='sai'?p.sai>=7:id==='wada'?(p.wada||0)>=7:p.tahallul}
 
 /* ===== views ===== */
 var NAV=[['home','\u{1F3E0}'],['guide','<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="1.8" fill="#0a0a0a"/><rect x="3.5" y="9" width="17" height="2.2" fill="#EBD38F"/></svg>'],['duas','\u{1F4D6}'],['prayer','\u{1F54C}'],['more','☰']];
@@ -306,9 +313,10 @@ var HTABS=[
 {id:'ihram',n:{en:'1. Ihram',ms:'1. Ihram'},ob:['r1','w1','w2','s1'],steps:['ihram','niyyah']},
 {id:'tawaf',n:{en:'2. Tawaf',ms:'2. Tawaf'},ob:['r2','s3','s4','s5','s6'],steps:['tawaf','maqam']},
 {id:'sai',n:{en:'3. Sa\u2019i',ms:'3. Sa\u2019i'},ob:['r3'],steps:['sai']},
-{id:'tahallul',n:{en:'4. Tahallul',ms:'4. Tahallul'},ob:['r4','r5'],steps:['tahallul']}];
+{id:'tahallul',n:{en:'4. Tahallul',ms:'4. Tahallul'},ob:['r4','r5'],steps:['tahallul']},
+{id:'wada',n:{en:'5. Wada\u2019',ms:'5. Wada\u2019'},ob:['x1'],steps:['wada']}];
 function tabDone(id){var p=S.prog;return id==='ihram'?(stepDone('ihram')&&p.niyyah):id==='tawaf'?(p.tawaf>=7&&p.maqam):id==='sai'?p.sai>=7:p.tahallul}
-function startTabs(){var cur=window._ht;if(!cur){cur='tahallul';for(var i=0;i<HTABS.length;i++){if(!tabDone(HTABS[i].id)){cur=HTABS[i].id;break}}}
+function startTabs(){var cur=window._ht;if(!cur){cur='tahallul';for(var i=0;i<HTABS.length;i++){if(HTABS[i].id!=='wada'&&!tabDone(HTABS[i].id)){cur=HTABS[i].id;break}}}
  var ms=S.lang==='ms',T0=HTABS.filter(function(t){return t.id===cur})[0]||HTABS[0];
  var h='<div class="chips tabs" dir="ltr">'+HTABS.map(function(t){return '<button class="chip'+(t.id===T0.id?' on':'')+'" data-act="htab" data-t="'+t.id+'">'+esc(gc(t.n))+(tabDone(t.id)?' \u2713':'')+'</button>'}).join('')+'</div>';
  h+='<div class="sm">'+(ms?'Rukun, wajib dan sunat dalam peringkat ini':'Obligations in this stage')+'</div>';
@@ -340,6 +348,7 @@ function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)re
  if(s.k==='check1'){var key=id==='maqam'?'maqam':'tahallul';h+='<button class="btn big2" data-act="flag" data-k="'+key+'">'+(p[key]?'✓ '+tt('done'):tt('markDone'))+'</button>'}
  if(s.k==='text'){h+='<button class="btn big2" data-act="flag" data-k="niyyah">'+(p.niyyah?'✓ '+tt('done'):tt('markDone'))+'</button>'}
  if(s.k==='tawaf'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+p.tawaf+' / 7</div></div><button class="btn huge" data-act="lap" data-k="tawaf">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="tawaf">'+tt('undo')+'</button></div>'+(p.tawaf>=7?'<div class="card gold">✓ 7/7 – next: Maqam Ibrahim</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
+ if(s.k==='wada'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+(p.wada||0)+' / 7</div></div><button class="btn huge" data-act="lap" data-k="wada">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="wada">'+tt('undo')+'</button></div>'+((p.wada||0)>=7?'<div class="card gold">✓ 7/7 – complete. Safe journey</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
  if(s.k==='sai'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('leg')+' ('+(p.sai%2===0?'Safa → Marwah':'Marwah → Safa')+')</div><div class="num">'+p.sai+' / 7</div></div><button class="btn huge" data-act="lap" data-k="sai">'+tt('add')+' '+tt('leg')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="sai">'+tt('undo')+'</button></div>'+(p.sai>=7?'<div class="card gold">✓ 7/7 – next: Tahallul</div>':'')+svgSai(p.sai)+'<p>'+esc(gc(s.b))+'</p>'}
  h+=obCard(id);if(id==='ihram')h+=penCard();
  if(s.dua){h+=s.dua.map(function(did){return duaCard(DUAS.filter(function(d){return d.id===did})[0])}).join('')}
