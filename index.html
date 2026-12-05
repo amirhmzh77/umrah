@@ -228,6 +228,19 @@ var OB_STEP={ihram:['r1','w1','w2','s2'],niyyah:['r1','s1'],tawaf:['r2','s3','s4
 var OB_LV={check:{en:'Confirm',ms:'Sahkan'},rukun:{en:'Rukun',ms:'Rukun'},wajib:{en:'Wajib',ms:'Wajib'},sunnah:{en:'Sunnah',ms:'Sunat'}};
 var OB_NOTE={en:'Classification follows the Shafi\u2019i school (common in Malaysia). Other schools classify some acts differently (for example, Hanafi treats only Ihram and most of Tawaf as pillars). Confirm with your mutawwif or a qualified scholar.',ms:'Pengelasan mengikut mazhab Syafie (lazim di Malaysia). Mazhab lain mengelaskan sebahagian amalan secara berbeza (contohnya Hanafi hanya menjadikan Ihram dan kebanyakan Tawaf sebagai rukun). Sahkan dengan mutawif atau ulama yang berkelayakan.'};
 
+/* ===== 8 conditions for a valid Tawaf (syarat sah tawaf) ===== */
+var TAWCOND=[
+{h:{en:'Free from minor and major impurity (hadas)',ms:'Suci daripada hadas kecil dan besar'},b:{en:'Be in wudu and free from menstruation (haid), postnatal bleeding (nifas) and major impurity (junub).',ms:'Berwuduk dan suci daripada haid, nifas dan junub.'}},
+{h:{en:'Purity of body, clothing and tawaf area from najis',ms:'Suci badan, pakaian dan tempat tawaf daripada najis'},b:{en:'If your clothes or feet touch najis (such as bird droppings) during tawaf, that circuit is not valid until the najis is cleaned.',ms:'Jika pakaian atau kaki terkena najis (seperti tahi burung) semasa tawaf, pusingan itu tidak sah sehingga najis dibersihkan.'}},
+{h:{en:'Covering the awrah properly',ms:'Menutup aurat dengan sempurna'},b:{en:'The awrah must stay fully covered throughout all seven circuits.',ms:'Aurat mesti sentiasa tertutup sepanjang tujuh pusingan.'}},
+{h:{en:'Starting at the line of the Black Stone',ms:'Bermula di garisan Hajar Aswad'},b:{en:'The first circuit begins aligned with the corner of the Black Stone and ends at that same line.',ms:'Pusingan pertama bermula sejajar sudut Hajar Aswad dan tamat di garisan yang sama.'}},
+{h:{en:'Keeping the Kaaba on your left',ms:'Kaabah sentiasa di sebelah kiri'},b:{en:'Your left shoulder stays parallel to the Kaaba as you move forward. Do not turn your chest toward or away from it while walking.',ms:'Bahu kiri sentiasa selari dengan Kaabah semasa bergerak. Jangan memalingkan dada ke arah atau membelakangi Kaabah ketika berjalan.'}},
+{h:{en:'Intending tawaf while walking',ms:'Berniat tawaf semasa berjalan'},b:{en:'Your movement must be for tawaf. For example, suddenly rushing after someone without keeping the intention of tawaf invalidates that circuit.',ms:'Pergerakan mesti untuk tawaf. Contohnya, tiba-tiba berlari mengejar seseorang tanpa mengekalkan niat tawaf membatalkan pusingan itu.'}},
+{h:{en:'Completing 7 full circuits with certainty',ms:'Menyempurnakan 7 pusingan dengan yakin'},b:{en:'If unsure whether you are on your 5th or 6th circuit, take the lower number (5) and continue from there.',ms:'Jika ragu sama ada pusingan ke-5 atau ke-6, ambil bilangan yang lebih rendah (5) dan teruskan.'}},
+{h:{en:'Inside Masjidil Haram, completely outside the Kaaba structure',ms:'Dalam Masjidil Haram dan sepenuhnya di luar binaan Kaabah'},b:{en:'Do not touch the Kaaba while walking. Walk outside the Hijr Ismail (the semi-circular wall) and outside the Shazarwan (the sloped marble base along the bottom of the Kaaba walls).',ms:'Jangan menyentuh Kaabah semasa berjalan. Berjalan di luar Hijir Ismail (dinding separuh bulatan) dan di luar Syazarwan (tapak marmar condong di bawah dinding Kaabah).'}}
+];
+var TAWCOND_NOTE={en:'A circuit that breaks a condition does not count. If in doubt, ask your mutawwif.',ms:'Pusingan yang melanggar syarat tidak dikira. Jika ragu, tanya mutawif.'};
+
 /* ===== Miqat (where the niat for Umrah is made) ===== */
 var MIQAT=[
 {n:'Qarnul Manazil',w:{en:'Najd / Taif direction',ms:'Arah Najd / Taif'}},
@@ -363,11 +376,12 @@ function startTabs(){var cur=window._ht;if(!cur){cur='tahallul';for(var i=0;i<HT
  h+='<div class="sm">'+(ms?'Rukun, wajib dan sunat dalam peringkat ini':'Obligations in this stage')+'</div>';
  h+=T0.ob.map(function(k){return obRow(k,OB[k].l==='rukun'&&k!=='r5')}).join('');
  h+=T0.steps.map(function(sid){var s=STEPS.filter(function(x){return x.id===sid})[0];return '<a class="btn" href="#guide/'+sid+'">'+esc(gc(s.t).replace(/^\d+\.\s*/,''))+' \u203A</a>'}).join('');
- h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';if(T0.id==='ihram')h+=miqatCard()+prohibCard()+penCard();return h}
+ h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';if(T0.id==='ihram')h+=miqatCard()+prohibCard()+penCard();if(T0.id==='tawaf')h+=tawCard();return h}
 
 var LBL={en:'EN',ar:'\u0639\u0631\u0628\u064A',ur:'\u0627\u0631\u062F\u0648',ms:'BM',id:'ID',tr:'TR'};
 function langBar(){return '<div class="lb" dir="ltr" role="group" aria-label="Language">'+Object.keys(LANGS).map(function(k){return '<button data-act="setlang" data-l="'+k+'" title="'+esc(LANGS[k])+'" class="'+(S.lang===k?'on':'')+'">'+LBL[k]+'</button>'}).join('')+'</div>'}
 
+function tawCard(){var ms=S.lang==='ms',h='<div class="card"><b>'+(ms?'8 Syarat sah tawaf':'8 Conditions for a valid Tawaf')+'</b>';TAWCOND.forEach(function(x,i){h+='<div class="ob" style="display:block"><b>'+(i+1)+'. '+esc(gc(x.h))+'</b><div class="sm">'+esc(gc(x.b))+'</div></div>'});return h+'<p class="sm">'+esc(gc(TAWCOND_NOTE))+'</p></div>'}
 function miqatCard(){var ms=S.lang==='ms',h='<div class="card"><b>'+(ms?'Miqat: tempat berniat umrah':'Miqat: where the niat is made')+'</b>';MIQAT.forEach(function(x,i){h+='<div class="ob" style="display:block"><b>'+(i+1)+'. '+esc(x.n)+'</b><div class="sm">'+esc(gc(x.w))+'</div></div>'});return h+'<p class="sm">'+esc(gc(MIQAT_NOTE))+'</p></div>'}
 function rukunCard(){var ms=S.lang==='ms',L=['Ihram','Tawaf','Sa\u2019i','Tahallul',ms?'Tertib':'Tertib'];return '<div class="card"><b>'+(ms?'Rukun Umrah (5)':'Rukun Umrah (5)')+'</b>'+L.map(function(x,i){return '<div class="ob"><span>'+(i+1)+'. '+esc(x)+'</span></div>'}).join('')+'</div>'}
 function prohibCard(){var h='<div class="card warn"><b>'+(S.lang==='ms'?'13 Larangan semasa ihram':'13 Prohibitions during ihram')+'</b>';var c=0;PROHIB.forEach(function(x){h+='<div class="ob" style="display:block"><b>'+esc(gc(x.h))+'</b>'+gc(x.l).map(function(t){return '<div>'+(x.n===0?'• ':(++c)+'. ')+esc(t)+'</div>'}).join('')+'</div>'});return h+'<p class="sm">'+esc(gc(PROHIB_NOTE))+'</p></div>'}
@@ -397,7 +411,7 @@ function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)re
  if(s.k==='tawaf'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+p.tawaf+' / 7</div></div><button class="btn huge" data-act="lap" data-k="tawaf">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="tawaf">'+tt('undo')+'</button></div>'+(p.tawaf>=7?'<div class="card gold">✓ 7/7 – next: Maqam Ibrahim</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
  if(s.k==='wada'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+(p.wada||0)+' / 7</div></div><button class="btn huge" data-act="lap" data-k="wada">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="wada">'+tt('undo')+'</button></div>'+((p.wada||0)>=7?'<div class="card gold">✓ 7/7 – complete. Safe journey</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
  if(s.k==='sai'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('leg')+' ('+(p.sai%2===0?'Safa → Marwah':'Marwah → Safa')+')</div><div class="num">'+p.sai+' / 7</div></div><button class="btn huge" data-act="lap" data-k="sai">'+tt('add')+' '+tt('leg')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="sai">'+tt('undo')+'</button></div>'+(p.sai>=7?'<div class="card gold">✓ 7/7 – next: Tahallul</div>':'')+svgSai(p.sai)+'<p>'+esc(gc(s.b))+'</p>'}
- h+=obCard(id);if(id==='ihram')h+=miqatCard()+prohibCard()+penCard();
+ h+=obCard(id);if(id==='ihram')h+=miqatCard()+prohibCard()+penCard();if(id==='tawaf')h+=tawCard();
  if(s.dua){h+=s.dua.map(function(did){return duaCard(DUAS.filter(function(d){return d.id===did})[0])}).join('')}
  var txt=gc(s.b);h+='<button class="btn ghost" data-act="sayStep" data-id="'+id+'">\u{1F50A} '+tt('voice')+'</button>';
  var idx=STEPS.indexOf(s),nx=STEPS[idx+1];if(nx)h+='<a class="btn" href="#guide/'+nx.id+'">'+esc(gc(nx.t))+' ›</a>';return h}
