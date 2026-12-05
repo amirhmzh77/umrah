@@ -219,6 +219,14 @@ var OB_STEP={ihram:['r1','w1','w2','s2'],niyyah:['r1','s1'],tawaf:['r2','s3','s4
 var OB_LV={check:{en:'Confirm',ms:'Sahkan'},rukun:{en:'Rukun',ms:'Rukun'},wajib:{en:'Wajib',ms:'Wajib'},sunnah:{en:'Sunnah',ms:'Sunat'}};
 var OB_NOTE={en:'Classification follows the Shafi\u2019i school (common in Malaysia). Other schools classify some acts differently (for example, Hanafi treats only Ihram and most of Tawaf as pillars). Confirm with your mutawwif or a qualified scholar.',ms:'Pengelasan mengikut mazhab Syafie (lazim di Malaysia). Mazhab lain mengelaskan sebahagian amalan secara berbeza (contohnya Hanafi hanya menjadikan Ihram dan kebanyakan Tawaf sebagai rukun). Sahkan dengan mutawif atau ulama yang berkelayakan.'};
 
+/* ===== Prohibitions in ihram (general guidance, Shafi'i leaning) ===== */
+var PROHIB=[
+{h:{en:'Everyone',ms:'Semua jemaah'},l:{en:['No perfume or scented soap on body or clothes after the intention','No cutting or removing hair or nails','No marital relations or anything leading to it','No marriage contract, proposal or acting as a guardian in a marriage','No hunting or harming land animals','No cutting plants or trees in the Haram','No arguing, quarrelling or bad speech'],ms:['Tiada wangian atau sabun berwangi pada badan atau pakaian selepas niat','Tidak memotong atau membuang rambut dan kuku','Tiada hubungan suami isteri atau perkara yang membawa kepadanya','Tiada akad nikah, meminang atau menjadi wali nikah','Tidak memburu atau mencederakan haiwan darat','Tidak memotong tumbuhan atau pokok di Tanah Haram','Tidak bertengkar, berbantah atau berkata kotor']}},
+{h:{en:'Men only',ms:'Lelaki sahaja'},l:{en:['No stitched clothing that fits the body shape','No covering the head','Shoes that cover the ankle bone or top of the foot are not worn; use sandals'],ms:['Tiada pakaian berjahit yang mengikut bentuk badan','Tidak menutup kepala','Tidak memakai kasut yang menutup buku lali atau atas kaki; pakai selipar']}},
+{h:{en:'Women only',ms:'Wanita sahaja'},l:{en:['No face veil (niqab) that touches the face','No gloves','Cover the awrah as usual; face and hands stay uncovered'],ms:['Tidak memakai purdah yang melekat pada muka','Tidak memakai sarung tangan','Aurat tetap ditutup seperti biasa; muka dan tangan terbuka']}}
+];
+var PROHIB_NOTE={en:'Breaking these may bring a penalty (dam or fidyah), see below. Forgetfulness or ignorance is treated differently by scholars. Confirm with your mutawwif.',ms:'Melanggar larangan ini boleh dikenakan penalti (dam atau fidyah), lihat di bawah. Terlupa atau tidak tahu dihukum berbeza oleh ulama. Sahkan dengan mutawif.'};
+
 /* ===== Penalties: dam & fidyah (general guidance, Shafi'i leaning; cases vary) ===== */
 var PEN=[
 {h:{en:'Leaving a wajib act (e.g. passing the miqat without ihram)',ms:'Meninggalkan perkara wajib (contoh: melepasi miqat tanpa ihram)'},b:{en:'Dam: slaughter a sheep or goat in Makkah (the Haram area) and give the meat to the poor there. The dam must be done in Makkah. If unable: fast 10 days, 3 days in Makkah and 7 days at home.',ms:'Dam: sembelih seekor kambing atau biri-biri di Makkah (kawasan Haram) dan agihkan dagingnya kepada fakir miskin di sana. Dam wajib dilaksanakan di Makkah. Jika tidak mampu: puasa 10 hari, 3 hari di Makkah dan 7 hari di tanah air.'}},
@@ -333,11 +341,12 @@ function startTabs(){var cur=window._ht;if(!cur){cur='tahallul';for(var i=0;i<HT
  h+='<div class="sm">'+(ms?'Rukun, wajib dan sunat dalam peringkat ini':'Obligations in this stage')+'</div>';
  h+=T0.ob.map(function(k){return obRow(k,OB[k].l==='rukun'&&k!=='r5')}).join('');
  h+=T0.steps.map(function(sid){var s=STEPS.filter(function(x){return x.id===sid})[0];return '<a class="btn" href="#guide/'+sid+'">'+esc(gc(s.t).replace(/^\d+\.\s*/,''))+' \u203A</a>'}).join('');
- h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';if(T0.id==='ihram')h+=penCard();return h}
+ h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';if(T0.id==='ihram')h+=prohibCard()+penCard();return h}
 
 var LBL={en:'EN',ar:'\u0639\u0631\u0628\u064A',ur:'\u0627\u0631\u062F\u0648',ms:'BM',id:'ID',tr:'TR'};
 function langBar(){return '<div class="lb" dir="ltr" role="group" aria-label="Language">'+Object.keys(LANGS).map(function(k){return '<button data-act="setlang" data-l="'+k+'" title="'+esc(LANGS[k])+'" class="'+(S.lang===k?'on':'')+'">'+LBL[k]+'</button>'}).join('')+'</div>'}
 
+function prohibCard(){var h='<div class="card warn"><b>'+(S.lang==='ms'?'Larangan semasa ihram':'Prohibitions during ihram')+'</b>';PROHIB.forEach(function(x){h+='<div class="ob" style="display:block"><b>'+esc(gc(x.h))+'</b>'+gc(x.l).map(function(t){return '<div>• '+esc(t)+'</div>'}).join('')+'</div>'});return h+'<p class="sm">'+esc(gc(PROHIB_NOTE))+'</p></div>'}
 function penCard(){var ms=S.lang==='ms',h='<div class="card warn"><b>'+(ms?'Penalti: Dam & Fidyah':'Penalties: Dam & Fidyah')+'</b>';
  PEN.forEach(function(x){h+='<div class="ob" style="display:block"><b>'+esc(gc(x.h))+'</b><div>'+esc(gc(x.b))+'</div></div>'});
  h+='<p class="sm">'+esc(gc(PEN_NOTE))+'</p></div>';
@@ -364,7 +373,7 @@ function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)re
  if(s.k==='tawaf'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+p.tawaf+' / 7</div></div><button class="btn huge" data-act="lap" data-k="tawaf">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="tawaf">'+tt('undo')+'</button></div>'+(p.tawaf>=7?'<div class="card gold">✓ 7/7 – next: Maqam Ibrahim</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
  if(s.k==='wada'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+(p.wada||0)+' / 7</div></div><button class="btn huge" data-act="lap" data-k="wada">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="wada">'+tt('undo')+'</button></div>'+((p.wada||0)>=7?'<div class="card gold">✓ 7/7 – complete. Safe journey</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
  if(s.k==='sai'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('leg')+' ('+(p.sai%2===0?'Safa → Marwah':'Marwah → Safa')+')</div><div class="num">'+p.sai+' / 7</div></div><button class="btn huge" data-act="lap" data-k="sai">'+tt('add')+' '+tt('leg')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="sai">'+tt('undo')+'</button></div>'+(p.sai>=7?'<div class="card gold">✓ 7/7 – next: Tahallul</div>':'')+svgSai(p.sai)+'<p>'+esc(gc(s.b))+'</p>'}
- h+=obCard(id);if(id==='ihram')h+=penCard();
+ h+=obCard(id);if(id==='ihram')h+=prohibCard()+penCard();
  if(s.dua){h+=s.dua.map(function(did){return duaCard(DUAS.filter(function(d){return d.id===did})[0])}).join('')}
  var txt=gc(s.b);h+='<button class="btn ghost" data-act="sayStep" data-id="'+id+'">\u{1F50A} '+tt('voice')+'</button>';
  var idx=STEPS.indexOf(s),nx=STEPS[idx+1];if(nx)h+='<a class="btn" href="#guide/'+nx.id+'">'+esc(gc(nx.t))+' ›</a>';return h}
