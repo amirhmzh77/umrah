@@ -224,7 +224,7 @@ s5:{l:'sunnah',t:{en:'Two rak\u2019ah behind Maqam Ibrahim after Tawaf',ms:'Sola
 x1:{l:'check',t:{en:'Tawaf Wada\u2019 (farewell): 7 rounds before leaving Makkah, as your last act there. Its ruling for Umrah differs by school (commonly required after Hajj; for Umrah scholars differ). Confirm with your mutawwif.',ms:'Tawaf Wada\u2019 (selamat tinggal): 7 pusingan sebelum meninggalkan Makkah, sebagai amalan terakhir di sana. Hukumnya bagi umrah berbeza mengikut mazhab (lazimnya wajib selepas haji; bagi umrah ulama berbeza pendapat). Sahkan dengan mutawif.'}},
 s6:{l:'sunnah',t:{en:'Drink Zamzam',ms:'Minum air Zamzam'}}
 };
-var OB_STEP={ihram:['r1','w1','w2','s2'],niyyah:['r1','s1'],tawaf:['r2','s3','s4'],maqam:['s5','s6'],sai:['r3'],tahallul:['r4','r5'],wada:['x1']};
+var OB_STEP={ihram:['r1','w1','w2','s2'],niyyah:['r1','s1'],tawaf:['r2','s3','s4'],maqam:['s5','s6'],sai:['r3'],tahallul:['r4'],tertib:['r5'],wada:['x1']};
 var OB_LV={check:{en:'Confirm',ms:'Sahkan'},rukun:{en:'Rukun',ms:'Rukun'},wajib:{en:'Wajib',ms:'Wajib'},sunnah:{en:'Sunnah',ms:'Sunat'}};
 var OB_NOTE={en:'Classification follows the Shafi\u2019i school (common in Malaysia). Other schools classify some acts differently (for example, Hanafi treats only Ihram and most of Tawaf as pillars). Confirm with your mutawwif or a qualified scholar.',ms:'Pengelasan mengikut mazhab Syafie (lazim di Malaysia). Mazhab lain mengelaskan sebahagian amalan secara berbeza (contohnya Hanafi hanya menjadikan Ihram dan kebanyakan Tawaf sebagai rukun). Sahkan dengan mutawif atau ulama yang berkelayakan.'};
 
@@ -367,7 +367,8 @@ var HTABS=[
 {id:'ihram',n:{en:'1. Ihram',ms:'1. Ihram'},ob:['r1','w1','w2','s1'],steps:['ihram','niyyah']},
 {id:'tawaf',n:{en:'2. Tawaf',ms:'2. Tawaf'},ob:['r2','s3','s4','s5','s6'],steps:['tawaf','maqam']},
 {id:'sai',n:{en:'3. Sa\u2019i',ms:'3. Sa\u2019i'},ob:['r3'],steps:['sai']},
-{id:'tahallul',n:{en:'4. Tahallul',ms:'4. Tahallul'},ob:['r4','r5'],steps:['tahallul']},
+{id:'tahallul',n:{en:'4. Tahallul',ms:'4. Tahallul'},ob:['r4'],steps:['tahallul']},
+{id:'tertib',n:{en:'5. Tertib',ms:'5. Tertib'},ob:['r5'],steps:[]},
 {id:'wada',n:{en:'Wada\u2019',ms:'Wada\u2019'},ob:['x1'],steps:['wada']}];
 function tabDone(id){var p=S.prog;return id==='ihram'?(stepDone('ihram')&&p.niyyah):id==='tawaf'?(p.tawaf>=7&&p.maqam):id==='sai'?p.sai>=7:p.tahallul}
 function startTabs(){var cur=window._ht;if(!cur){cur='tahallul';for(var i=0;i<HTABS.length;i++){if(HTABS[i].id!=='wada'&&!tabDone(HTABS[i].id)){cur=HTABS[i].id;break}}}
@@ -376,11 +377,12 @@ function startTabs(){var cur=window._ht;if(!cur){cur='tahallul';for(var i=0;i<HT
  h+='<div class="sm">'+(ms?'Rukun, wajib dan sunat dalam peringkat ini':'Obligations in this stage')+'</div>';
  h+=T0.ob.map(function(k){return obRow(k,OB[k].l==='rukun'&&k!=='r5')}).join('');
  h+=T0.steps.map(function(sid){var s=STEPS.filter(function(x){return x.id===sid})[0];return '<a class="btn" href="#guide/'+sid+'">'+esc(gc(s.t).replace(/^\d+\.\s*/,''))+' \u203A</a>'}).join('');
- h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';if(T0.id==='ihram')h+=miqatCard()+prohibCard()+penCard();if(T0.id==='tawaf')h+=tawCard();return h}
+ h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';if(T0.id==='ihram')h+=miqatCard()+prohibCard()+penCard();if(T0.id==='tawaf')h+=tawCard();if(T0.id==='tertib')h+=tertCard();return h}
 
 var LBL={en:'EN',ar:'\u0639\u0631\u0628\u064A',ur:'\u0627\u0631\u062F\u0648',ms:'BM',id:'ID',tr:'TR'};
 function langBar(){return '<div class="lb" dir="ltr" role="group" aria-label="Language">'+Object.keys(LANGS).map(function(k){return '<button data-act="setlang" data-l="'+k+'" title="'+esc(LANGS[k])+'" class="'+(S.lang===k?'on':'')+'">'+LBL[k]+'</button>'}).join('')+'</div>'}
 
+function tertCard(){var ms=S.lang==='ms',L=['Ihram','Tawaf','Sa\u2019i','Tahallul'];return '<div class="card"><b>'+(ms?'Turutan umrah':'Order of Umrah')+'</b>'+L.map(function(x,i){return '<div class="ob"><span>'+(i+1)+'. '+esc(x)+'</span></div>'}).join('')+'<p class="sm">'+(ms?'Sa\u2019i mesti selepas tawaf yang sah, dan tahallul selepas sa\u2019i. Jika turutan terlanggar, amalan itu perlu diulang mengikut turutan. Sahkan dengan mutawif.':'Sa\u2019i must follow a valid Tawaf, and Tahallul follows Sa\u2019i. If the order is broken, the act must be repeated in the right order. Confirm with your mutawwif.')+'</p></div>'}
 function tawCard(){var ms=S.lang==='ms',h='<div class="card"><b>'+(ms?'8 Syarat sah tawaf':'8 Conditions for a valid Tawaf')+'</b>';TAWCOND.forEach(function(x,i){h+='<div class="ob" style="display:block"><b>'+(i+1)+'. '+esc(gc(x.h))+'</b><div class="sm">'+esc(gc(x.b))+'</div></div>'});return h+'<p class="sm">'+esc(gc(TAWCOND_NOTE))+'</p></div>'}
 function miqatCard(){var ms=S.lang==='ms',h='<div class="card"><b>'+(ms?'Miqat: tempat berniat umrah':'Miqat: where the niat is made')+'</b>';MIQAT.forEach(function(x,i){h+='<div class="ob" style="display:block"><b>'+(i+1)+'. '+esc(x.n)+'</b><div class="sm">'+esc(gc(x.w))+'</div></div>'});return h+'<p class="sm">'+esc(gc(MIQAT_NOTE))+'</p></div>'}
 function rukunCard(){var ms=S.lang==='ms',L=['Ihram','Tawaf','Sa\u2019i','Tahallul',ms?'Tertib':'Tertib'];return '<div class="card"><b>'+(ms?'Rukun Umrah (5)':'Rukun Umrah (5)')+'</b>'+L.map(function(x,i){return '<div class="ob"><span>'+(i+1)+'. '+esc(x)+'</span></div>'}).join('')+'</div>'}
