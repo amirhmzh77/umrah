@@ -399,6 +399,48 @@ function penCard(){var ms=S.lang==='ms',h='<div class="card warn"><b>'+(ms?'Pena
  h+='<div class="card warn"><b>'+(ms?'Jenis-jenis Dam':'Types of Dam')+'</b>';
  DAMT.forEach(function(x){h+='<div class="ob" style="display:block"><b>'+esc(gc(x.h))+'</b><div class="sm">'+esc(gc(x.u))+'</div><div>'+esc(gc(x.b))+'</div></div>'});
  h+='<p class="sm">'+esc(gc(DAMT_NOTE))+'</p></div>';return h}
+/*TRKMOD*/
+/* ===== GPS lap tracker (assist for Tawaf / Sa'i / Wada') ===== */
+var KAABA={lat:21.4225,lon:39.8262};
+var TRK={on:false,k:null,wid:null,acc:0,prevB:null,base:0,ref:null,side:null,msg:'',st:{}};
+function hav(a,b,c,d){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function brg(a,b,c,d){var r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return (Math.atan2(y,x)/r+360)%360}
+function trkStart(k,side){if(!navigator.geolocation){toast(S.lang==='ms'?'GPS tidak disokong':'GPS not supported');return}
+ if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);
+ TRK={on:true,k:k,wid:null,acc:0,prevB:null,base:S.prog[k]||0,ref:null,side:side||null,msg:S.lang==='ms'?'Mencari GPS...':'Finding GPS...',st:{}};
+ if(k==='sai')navigator.geolocation.getCurrentPosition(function(p){if(TRK.on&&TRK.k==='sai'&&!TRK.ref&&p.coords.accuracy<=50)TRK.ref={la:p.coords.latitude,lo:p.coords.longitude}},function(){},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+ TRK.wid=navigator.geolocation.watchPosition(trkFix,trkErr,{enableHighAccuracy:true,maximumAge:1000,timeout:30000});wake();route()}
+function trkStop(){if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);TRK.on=false;TRK.wid=null;route()}
+function trkErr(e){TRK.msg=(S.lang==='ms'?'GPS tidak tersedia: ':'GPS unavailable: ')+((e&&e.message)||'');trkUI()}
+function trkDone(){var k=TRK.k,P=S.prog;buzz(P[k]>=7?[60,60,60]:40);save();toast((S.lang==='ms'?'Auto: ':'Auto: ')+P[k]+' / 7');if(P[k]>=7){trkStop();return}route()}
+function trkFix(pos){var c=pos.coords,la=c.latitude,lo=c.longitude,ac=c.accuracy,ms=S.lang==='ms',P=S.prog,k=TRK.k;if(!TRK.on)return;TRK.st.a=Math.round(ac);
+ if(ac>50){TRK.msg=ms?'Isyarat GPS lemah, sila tunggu':'Weak GPS signal, please wait';trkUI();return}
+ if(k==='sai'){if(!TRK.ref){if(ac<=30)TRK.ref={la:la,lo:lo};else{TRK.msg=ms?'Menunggu GPS yang tepat di titik mula':'Waiting for an accurate GPS fix at the start point';trkUI();return}}
+  var d=hav(TRK.ref.la,TRK.ref.lo,la,lo);TRK.st.d=Math.round(d);
+  var away=((TRK.side==='safa')===(P.sai%2===0)),other=TRK.side==='safa'?'Marwah':'Safa',me=TRK.side==='safa'?'Safa':'Marwah';
+  TRK.msg=(ms?'Menuju ':'Heading to ')+(away?other:me);
+  if(((away&&d>=280)||(!away&&d<=90))&&P.sai<7){P.sai++;trkDone();return}
+ }else{var dk=hav(KAABA.lat,KAABA.lon,la,lo),b=brg(KAABA.lat,KAABA.lon,la,lo);TRK.st.d=Math.round(dk);
+  if(dk<8||dk>150){TRK.msg=ms?'Tidak berhampiran kawasan tawaf':'Not near the tawaf area';trkUI();return}
+  if(TRK.prevB==null){TRK.prevB=b;TRK.base=P[k];TRK.acc=0}
+  else{var dd=((TRK.prevB-b+540)%360)-180;if(Math.abs(dd)<100)TRK.acc+=dd;TRK.prevB=b}
+  TRK.st.deg=Math.round(((TRK.acc%360)+360)%360);
+  TRK.msg=TRK.acc<-60?(ms?'Arah terbalik? Tawaf berlawanan arah jam, Kaabah di kiri':'Wrong way? Tawaf is anti-clockwise, Kaaba on your left'):(ms?'Menjejak pusingan':'Tracking the lap');
+  var n=Math.floor((TRK.acc+12)/360);
+  if(TRK.base+n>P[k]&&P[k]<7){P[k]=Math.min(7,TRK.base+n);trkDone();return}
+ }
+ trkUI()}
+function trkInfo(){var ms=S.lang==='ms',s=TRK.st,h='<div class="sm">'+esc(TRK.msg||'')+'</div>';
+ var tf=TRK.k==='sai'?(ms?'Jarak dari titik mula: ':'Distance from start point: '):(ms?'Jarak dari Kaabah: ':'Distance from Kaaba: ');
+ if(s.d!=null)h+='<div>'+tf+'<b>'+s.d+' m</b>'+(s.a!=null?' · ±'+s.a+' m':'')+'</div>';
+ if(TRK.k!=='sai'&&s.d!=null){var p=Math.max(0,Math.min(100,Math.round((TRK.acc>0?TRK.acc%360:0)/3.6)));h+='<div>'+(ms?'Pusingan semasa: ':'Current lap: ')+'<b>'+(s.deg||0)+'°</b> / 360°</div><div style="height:10px;border-radius:5px;background:#e6efe9;margin-top:6px"><div style="height:10px;border-radius:5px;background:#9BCDB0;width:'+p+'%"></div></div>'}
+ return h}
+function trkUI(){var e=document.getElementById('trkinfo');if(e)e.innerHTML=trkInfo()}
+function trkCard(k){var ms=S.lang==='ms',P=S.prog,h='<div class="card"><b>📍 '+(ms?'Kira pusingan guna GPS (beta)':'Auto-count by GPS (beta)')+'</b>';
+ if(TRK.on&&TRK.k===k){h+='<div id="trkinfo">'+trkInfo()+'</div><button class="btn ghost" data-act="trkstop">'+(ms?'Henti jejak':'Stop tracking')+'</button>'}
+ else if(k==='sai'){var odd=P.sai%2===1;h+='<p class="sm">'+(ms?'Berdiri di '+(odd?'Marwah':'Safa')+', kemudian tekan Mula. Kiraan automatik apabila anda sampai ke hujung dan kembali.':'Stand at '+(odd?'Marwah':'Safa')+', then press Start. The count goes up automatically as you reach the other end and return.')+'</p><button class="btn" data-act="trkstart" data-k="sai" data-side="'+(odd?'marwah':'safa')+'">'+(ms?'Mula di ':'Start at ')+(odd?'Marwah':'Safa')+'</button>'}
+ else{h+='<p class="sm">'+(ms?'Berdiri di garisan Hajar Aswad (lampu hijau), kemudian tekan Mula. Satu pusingan dikira apabila anda mengelilingi Kaabah 360°.':'Stand at the Black Stone line (green light), then press Start. A lap is counted when you complete 360° around the Kaaba.')+'</p><button class="btn" data-act="trkstart" data-k="'+k+'">'+(ms?'Mula di Hajar Aswad':'Start at the Black Stone')+'</button>'}
+ return h+'<p class="sm">'+(ms?'Bantuan sahaja. GPS kurang tepat di dalam kawasan sesak atau bangunan. Pastikan bilangan anda sendiri dan ambil yang lebih rendah jika ragu. Lokasi kekal dalam telefon anda.':'Assist only. GPS is less accurate in crowds or indoors. Keep your own count and take the lower number if unsure. Your location stays on your phone.')+'</p></div>'}
 function svgKaaba(){return '<svg viewBox="0 0 240 240" class="dia" role="img" aria-label="Tawaf diagram"><circle cx="120" cy="120" r="100" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 6"/><rect x="92" y="92" width="56" height="56" rx="4" fill="#0a0a0a"/><rect x="92" y="108" width="56" height="5" fill="var(--gold)"/><path d="M120 24 a96 96 0 0 0 -96 96" fill="none" stroke="var(--gt)" stroke-width="5"/><polygon points="22,128 14,110 34,112" fill="var(--gt)" transform="rotate(-8 22 120)"/><circle cx="148" cy="148" r="9" fill="var(--gold)" stroke="#000"/><text x="162" y="168" font-size="11" fill="currentColor">Black Stone</text><text x="120" y="14" text-anchor="middle" font-size="11" fill="currentColor">Counter-clockwise</text><text x="120" y="226" text-anchor="middle" font-size="11" fill="currentColor">Kaaba on your left</text></svg>'}
 function svgSai(leg){var toM=leg%2===0;var x1=30,x2=210;return '<svg viewBox="0 0 240 90" class="dia" role="img" aria-label="Safa Marwah"><line x1="'+x1+'" y1="45" x2="'+x2+'" y2="45" stroke="var(--gt)" stroke-width="6"/><rect x="95" y="38" width="50" height="14" fill="#2ecc71" opacity=".6"/><circle cx="'+x1+'" cy="45" r="14" fill="var(--gold)"/><circle cx="'+x2+'" cy="45" r="14" fill="var(--gold)"/><text x="'+x1+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Safa</text><text x="'+x2+'" y="80" text-anchor="middle" font-size="12" fill="currentColor">Marwah</text><text x="120" y="24" text-anchor="middle" font-size="11" fill="currentColor">green lights (men jog)</text><polygon points="'+(toM?'150,45 135,36 135,54':'90,45 105,36 105,54')+'" fill="var(--gt)"/></svg>'}
 function duaCard(d,opt){opt=opt||{};var m=d.t[S.lang]||d.t.en,bk=S.bm.indexOf(d.id)>=0;
@@ -416,9 +458,9 @@ function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)re
  if(s.k==='check'){var L=gc(IHRAM_CHECK);h+=L.map(function(x,i){return '<label class="card cb"><input type="checkbox" data-act="ck" data-i="'+i+'" '+(p.ihram[i]?'checked':'')+'><span>'+esc(x)+'</span></label>'}).join('');h+='<div class="card warn">'+esc(gc(s.extra))+'</div>'}
  if(s.k==='check1'){var key=id==='maqam'?'maqam':'tahallul';h+='<button class="btn big2" data-act="flag" data-k="'+key+'">'+(p[key]?'✓ '+tt('done'):tt('markDone'))+'</button>'}
  if(s.k==='text'){h+='<button class="btn big2" data-act="flag" data-k="niyyah">'+(p.niyyah?'✓ '+tt('done'):tt('markDone'))+'</button>'}
- if(s.k==='tawaf'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+p.tawaf+' / 7</div></div><button class="btn huge" data-act="lap" data-k="tawaf">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="tawaf">'+tt('undo')+'</button></div>'+(p.tawaf>=7?'<div class="card gold">✓ 7/7 – next: Maqam Ibrahim</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
- if(s.k==='wada'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+(p.wada||0)+' / 7</div></div><button class="btn huge" data-act="lap" data-k="wada">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="wada">'+tt('undo')+'</button></div>'+((p.wada||0)>=7?'<div class="card gold">✓ 7/7 – complete. Safe journey</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
- if(s.k==='sai'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('leg')+' ('+(p.sai%2===0?'Safa → Marwah':'Marwah → Safa')+')</div><div class="num">'+p.sai+' / 7</div></div><button class="btn huge" data-act="lap" data-k="sai">'+tt('add')+' '+tt('leg')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="sai">'+tt('undo')+'</button></div>'+(p.sai>=7?'<div class="card gold">✓ 7/7 – next: Tahallul</div>':'')+svgSai(p.sai)+'<p>'+esc(gc(s.b))+'</p>'}
+ if(s.k==='tawaf'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+p.tawaf+' / 7</div></div><button class="btn huge" data-act="lap" data-k="tawaf">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="tawaf">'+tt('undo')+'</button></div>'+(p.tawaf>=7?'<div class="card gold">✓ 7/7 – next: Maqam Ibrahim</div>':'')+(p.tawaf<7?trkCard('tawaf'):'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
+ if(s.k==='wada'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+(p.wada||0)+' / 7</div></div><button class="btn huge" data-act="lap" data-k="wada">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="wada">'+tt('undo')+'</button></div>'+((p.wada||0)>=7?'<div class="card gold">✓ 7/7 – complete. Safe journey</div>':'')+((p.wada||0)<7?trkCard('wada'):'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
+ if(s.k==='sai'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('leg')+' ('+(p.sai%2===0?'Safa → Marwah':'Marwah → Safa')+')</div><div class="num">'+p.sai+' / 7</div></div><button class="btn huge" data-act="lap" data-k="sai">'+tt('add')+' '+tt('leg')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="sai">'+tt('undo')+'</button></div>'+(p.sai>=7?'<div class="card gold">✓ 7/7 – next: Tahallul</div>':'')+(p.sai<7?trkCard('sai'):'')+svgSai(p.sai)+'<p>'+esc(gc(s.b))+'</p>'}
  h+=obCard(id);if(id==='ihram')h+=miqatCard()+prohibCard()+penCard();if(id==='tawaf')h+=tawCard();
  if(s.dua){h+=s.dua.map(function(did){return duaCard(DUAS.filter(function(d){return d.id===did})[0])}).join('')}
  var txt=gc(s.b);h+='<button class="btn ghost" data-act="sayStep" data-id="'+id+'">\u{1F50A} '+tt('voice')+'</button>';
@@ -504,6 +546,8 @@ document.addEventListener('click',function(ev){var el=ev.target.closest('[data-a
  switch(a){
  case 'setlang':S.lang=el.dataset.l;save();applyPrefs();route();break;
  case 'htab':window._ht=el.dataset.t;route();break;
+ case 'trkstart':trkStart(el.dataset.k,el.dataset.side);break;
+ case 'trkstop':trkStop();break;
  case 'lap':if(P[el.dataset.k]<7){P[el.dataset.k]++;buzz(P[el.dataset.k]>=7?[60,60,60]:30);save();route();wake();if(P[el.dataset.k]>=7)toast('✓ 7/7')}break;
  case 'unlap':if(P[el.dataset.k]>0){P[el.dataset.k]--;save();route()}break;
  case 'flag':P[el.dataset.k]=!P[el.dataset.k];save();route();break;
