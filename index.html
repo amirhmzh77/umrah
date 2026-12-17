@@ -384,11 +384,12 @@ function startTabs(){var cur=window._ht;if(!cur){cur='tahallul';for(var i=0;i<HT
  h+='<div class="sm">'+(ms?'Rukun, wajib dan sunat dalam peringkat ini':'Obligations in this stage')+'</div>';
  h+=T0.ob.map(function(k){return obRow(k,OB[k].l==='rukun'&&k!=='r5')}).join('');
  h+=T0.steps.map(function(sid){var s=STEPS.filter(function(x){return x.id===sid})[0];return '<a class="btn" href="#guide/'+sid+'">'+esc(gc(s.t).replace(/^\d+\.\s*/,''))+' \u203A</a>'}).join('');
- h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';if(T0.id==='ihram')h+=miqatCard()+prohibCard()+penCard();if(T0.id==='tawaf')h+=tawCard();if(T0.id==='tertib')h+=tertCard();return h}
+ h+='<p class="sm">'+esc(gc(OB_NOTE))+'</p>';if(T0.id==='ihram')h+=miqatCard()+prohibCard()+penCard();if(T0.id==='tawaf')h+=tawCard();if(T0.id==='tertib')h+=tertCard();h+=resetBtn();return h}
 
 var LBL={en:'EN',ar:'\u0639\u0631\u0628\u064A',ur:'\u0627\u0631\u062F\u0648',ms:'BM',id:'ID',tr:'TR'};
 function langBar(){return '<div class="lb" dir="ltr" role="group" aria-label="Language">'+Object.keys(LANGS).map(function(k){return '<button data-act="setlang" data-l="'+k+'" title="'+esc(LANGS[k])+'" class="'+(S.lang===k?'on':'')+'">'+LBL[k]+'</button>'}).join('')+'</div>'}
 
+function resetBtn(){return '<button class="btn ghost" data-act="resetProg">\ud83d\udd04 '+(S.lang==='ms'?'Umrah baharu (set semula kemajuan)':'New Umrah (reset progress)')+'</button>'}
 function tertCard(){var ms=S.lang==='ms',L=['Ihram','Tawaf','Sa\u2019i','Tahallul'];return '<div class="card"><b>'+(ms?'Turutan umrah':'Order of Umrah')+'</b>'+L.map(function(x,i){return '<div class="ob"><span>'+(i+1)+'. '+esc(x)+'</span></div>'}).join('')+'<p class="sm">'+(ms?'Sa\u2019i mesti selepas tawaf yang sah, dan tahallul selepas sa\u2019i. Jika turutan terlanggar, amalan itu perlu diulang mengikut turutan. Sahkan dengan mutawif.':'Sa\u2019i must follow a valid Tawaf, and Tahallul follows Sa\u2019i. If the order is broken, the act must be repeated in the right order. Confirm with your mutawwif.')+'</p></div>'}
 function tawCard(){var ms=S.lang==='ms',h='<div class="card"><b>'+(ms?'8 Syarat sah tawaf':'8 Conditions for a valid Tawaf')+'</b>';TAWCOND.forEach(function(x,i){h+='<div class="ob" style="display:block"><b>'+(i+1)+'. '+esc(gc(x.h))+'</b><div class="sm">'+esc(gc(x.b))+'</div></div>'});return h+'<p class="sm">'+esc(gc(TAWCOND_NOTE))+'</p></div>'}
 function miqatCard(){var ms=S.lang==='ms',h='<div class="card"><b>'+(ms?'Miqat: tempat berniat umrah':'Miqat: where the niat is made')+'</b>';MIQAT.forEach(function(x,i){h+='<div class="ob" style="display:block"><b>'+(i+1)+'. '+esc(x.n)+'</b><div class="sm">'+esc(gc(x.w))+'</div></div>'});return h+'<p class="sm">'+esc(gc(MIQAT_NOTE))+'</p></div>'}
@@ -552,7 +553,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest('[data-a
  case 'lap':if(P[el.dataset.k]<7){P[el.dataset.k]++;buzz(P[el.dataset.k]>=7?[60,60,60]:30);save();route();wake();if(P[el.dataset.k]>=7)toast('✓ 7/7')}break;
  case 'unlap':if(P[el.dataset.k]>0){P[el.dataset.k]--;save();route()}break;
  case 'flag':P[el.dataset.k]=!P[el.dataset.k];save();route();break;
- case 'resetProg':if(confirm('Reset all Umrah progress?')){S.prog=JSON.parse(JSON.stringify(DEF.prog));save();route()}break;
+ case 'resetProg':if(confirm(S.lang==='ms'?'Mulakan umrah baharu? Kemajuan ihram, tawaf, sa\u2019i dan lain-lain akan dipadam. Jurnal, profil dan tetapan kekal.':'Start a new Umrah? Ihram, tawaf, sa\u2019i and other progress will be cleared. Journal, profile and settings stay.')){if(TRK.on)trkStop();S.prog=JSON.parse(JSON.stringify(DEF.prog));window._ht=null;save();route();toast(S.lang==='ms'?'\u2713 Umrah baharu sedia':'\u2713 New Umrah ready')}break;
  case 'bm':var i=S.bm.indexOf(el.dataset.id);if(i>=0)S.bm.splice(i,1);else S.bm.push(el.dataset.id);save();var y=window.scrollY;route();window.scrollTo(0,y);break;
  case 'say':var d=DUAS.filter(function(x){return x.id===el.dataset.id})[0];speak(d.ar,'ar-SA');break;
  case 'sayStep':var s=STEPS.filter(function(x){return x.id===el.dataset.id})[0];speak(gc(s.t)+'. '+gc(s.b),VL[S.lang==='id'||S.lang==='ms'?S.lang:'en']);break;
