@@ -443,12 +443,28 @@ var KAABA={lat:21.4225,lon:39.8262};
 var TRK={on:false,k:null,wid:null,acc:0,prevB:null,base:0,ref:null,side:null,msg:'',st:{},n:0,t:0,s0:0,iv:null};
 function hav(a,b,c,d){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
 function brg(a,b,c,d){var r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return (Math.atan2(y,x)/r+360)%360}
+var STEP={on:false,n:0,leg:0,prog:0,last:0,g:9.8,f:0,prev:0,arm:true,err:''};var LEGM=394;
+function stride(){return S.stride||0.7}
+function stepH(ev){var q=ev.accelerationIncludingGravity;if(!q||q.x==null)return;var m=Math.sqrt(q.x*q.x+q.y*q.y+q.z*q.z);STEP.g=STEP.g*.98+m*.02;STEP.f=STEP.f*.6+(m-STEP.g)*.4;var t=Date.now();
+ if(STEP.f<.25)STEP.arm=true;
+ if(STEP.arm&&STEP.prev<=1&&STEP.f>1&&t-STEP.last>320){STEP.arm=false;STEP.last=t;STEP.n++;STEP.leg++;trkStep()}
+ STEP.prev=STEP.f}
+function stepStart(){STEP.n=0;STEP.leg=0;STEP.prog=0;STEP.arm=true;STEP.f=0;STEP.prev=0;STEP.err='';STEP.on=false;
+ try{removeEventListener('devicemotion',stepH);
+  var go=function(){addEventListener('devicemotion',stepH);STEP.on=true;trkUI()};
+  if(typeof DeviceMotionEvent==='undefined'){STEP.err='na';return}
+  if(typeof DeviceMotionEvent.requestPermission==='function'){DeviceMotionEvent.requestPermission().then(function(r){if(r==='granted')go();else{STEP.err='denied';trkUI()}}).catch(function(){STEP.err='denied';trkUI()})}else go()}catch(e){STEP.err='na'}}
+function stepStop(){try{removeEventListener('devicemotion',stepH)}catch(e){}STEP.on=false}
+function trkStep(){if(!TRK.on)return;var P=S.prog,k=TRK.k,sl=stride();
+ if(k==='sai'){if(P.sai<7&&STEP.leg*sl>=LEGM*.92){P.sai++;STEP.leg=0;trkDone()}return}
+ var r=TRK.r||35;STEP.prog+=sl/(2*Math.PI*r*1.05);
+ if(STEP.prog>=1&&P[k]<7){STEP.prog-=1;P[k]++;TRK.base=P[k];TRK.acc=Math.max(TRK.acc-360,-30);trkDone()}}
 function trkStart(k,side){if(!navigator.geolocation){toast(S.lang==='ms'?'GPS tidak disokong':'GPS not supported');return}
  if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);if(TRK.iv)clearInterval(TRK.iv);
- TRK={on:true,k:k,wid:null,acc:0,prevB:null,base:S.prog[k]||0,ref:null,side:side||null,msg:S.lang==='ms'?'Mencari GPS...':'Finding GPS...',st:{},n:0,t:0,s0:Date.now(),iv:null};TRK.iv=setInterval(trkUI,1000);
+ TRK={on:true,k:k,wid:null,acc:0,prevB:null,base:S.prog[k]||0,ref:null,side:side||null,msg:S.lang==='ms'?'Mencari GPS...':'Finding GPS...',st:{},n:0,t:0,s0:Date.now(),iv:null};TRK.iv=setInterval(trkUI,1000);stepStart();
  if(k==='sai')navigator.geolocation.getCurrentPosition(function(p){if(TRK.on&&TRK.k==='sai'&&!TRK.ref&&p.coords.accuracy<=100)TRK.ref={la:p.coords.latitude,lo:p.coords.longitude,a:p.coords.accuracy,t:Date.now()}},function(){},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
  TRK.wid=navigator.geolocation.watchPosition(trkFix,trkErr,{enableHighAccuracy:true,maximumAge:1000,timeout:30000});wake();route()}
-function trkStop(){if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);if(TRK.iv){clearInterval(TRK.iv);TRK.iv=null}TRK.on=false;TRK.wid=null;route()}
+function trkStop(){if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);if(TRK.iv){clearInterval(TRK.iv);TRK.iv=null}stepStop();TRK.on=false;TRK.wid=null;route()}
 function trkErr(e){var ms=S.lang==='ms',c=e&&e.code;TRK.msg=c===1?(ms?'Lokasi ditolak. Pergi ke Tetapan iPhone > Privasi > Perkhidmatan Lokasi > Laman Web Safari, pilih Semasa Menggunakan, kemudian buka semula aplikasi dan benarkan lokasi.':'Location is blocked. Go to iPhone Settings > Privacy > Location Services > Safari Websites, choose While Using, then reopen the app and allow location.'):c===3?(ms?'GPS lambat. Pergi ke kawasan terbuka dan tunggu.':'GPS is slow. Move to an open area and wait.'):(ms?'GPS tidak tersedia: ':'GPS unavailable: ')+((e&&e.message)||'');trkUI()}
 function trkDone(){var k=TRK.k,P=S.prog;buzz(P[k]>=7?[60,60,60]:40);save();toast((S.lang==='ms'?'Auto: ':'Auto: ')+P[k]+' / 7');if(P[k]>=7){trkStop();return}route()}
 function trkFix(pos){var c=pos.coords,la=c.latitude,lo=c.longitude,ac=c.accuracy,ms=S.lang==='ms',P=S.prog,k=TRK.k;if(!TRK.on)return;TRK.n++;TRK.t=Date.now();TRK.st.a=Math.round(ac);
@@ -457,20 +473,24 @@ function trkFix(pos){var c=pos.coords,la=c.latitude,lo=c.longitude,ac=c.accuracy
   var d=hav(TRK.ref.la,TRK.ref.lo,la,lo);TRK.st.d=Math.round(d);
   var away=((TRK.side==='safa')===(P.sai%2===0)),other=TRK.side==='safa'?'Marwah':'Safa',me=TRK.side==='safa'?'Safa':'Marwah';
   TRK.msg=(ms?'Menuju ':'Heading to ')+(away?other:me);
-  if(((away&&d>=280)||(!away&&d<=(ac>40?130:90)))&&P.sai<7){P.sai++;trkDone();return}
+  if(((away&&d>=280)||(!away&&d<=(ac>40?130:90)))&&P.sai<7){P.sai++;STEP.leg=0;trkDone();return}
  }else{var dk=hav(KAABA.lat,KAABA.lon,la,lo),b=brg(KAABA.lat,KAABA.lon,la,lo);TRK.st.d=Math.round(dk);
+  if(dk>=8&&dk<=150)TRK.r=TRK.r?TRK.r*.8+dk*.2:dk;
   if(dk<8||dk>150){TRK.msg=ms?'Tidak berhampiran kawasan tawaf':'Not near the tawaf area';trkUI();return}
   if(TRK.prevB==null){TRK.prevB=b;TRK.base=P[k];TRK.acc=0}
   else{var dd=((TRK.prevB-b+540)%360)-180;if(Math.abs(dd)<100)TRK.acc+=dd;TRK.prevB=b}
   TRK.st.deg=Math.round(((TRK.acc%360)+360)%360);
   TRK.msg=TRK.acc<-60?(ms?'Arah terbalik? Tawaf berlawanan arah jam, Kaabah di kiri':'Wrong way? Tawaf is anti-clockwise, Kaaba on your left'):(ms?'Menjejak pusingan':'Tracking the lap');
   var n=Math.floor((TRK.acc+12)/360);
-  if(TRK.base+n>P[k]&&P[k]<7){P[k]=Math.min(7,TRK.base+n);trkDone();return}
+  if(TRK.base+n>P[k]&&P[k]<7){P[k]=Math.min(7,TRK.base+n);STEP.prog=0;trkDone();return}
  }
  trkUI()}
 function trkInfo(){var ms=S.lang==='ms',s=TRK.st,h='<div class="sm">'+esc(TRK.msg||'')+'</div>',el=Math.round((Date.now()-TRK.s0)/1000);
  h+='<div class="sm">'+(TRK.n?(ms?'Isyarat GPS: ':'GPS fixes: ')+TRK.n+' \u00b7 '+(ms?'terakhir ':'last ')+Math.round((Date.now()-TRK.t)/1000)+'s '+(ms?'lalu':'ago'):(el>8?(ms?'Belum ada isyarat GPS ('+el+'s). Semak kebenaran lokasi, pergi ke kawasan terbuka.':'No GPS signal yet ('+el+'s). Check the location permission and move to an open area.'):(ms?'Mencari GPS...':'Finding GPS...')))+'</div>';
  var tf=TRK.k==='sai'?(ms?'Jarak dari titik mula: ':'Distance from start point: '):(ms?'Jarak dari Kaabah: ':'Distance from Kaaba: ');
+var sl=stride();
+ if(STEP.on)h+='<div class="sm">'+(ms?'Langkah: ':'Steps: ')+STEP.n+' \u00b7 \u2248 '+Math.round(STEP.n*sl)+' m'+(TRK.k==='sai'?' \u00b7 '+(ms?'perjalanan ini ':'this leg ')+Math.min(100,Math.round(STEP.leg*sl/(LEGM*.92)*100))+'%':' \u00b7 '+(ms?'pusingan ':'lap ')+Math.min(100,Math.round(STEP.prog*100))+'%')+'</div>';
+ else if(STEP.err)h+='<div class="sm">'+(STEP.err==='denied'?(ms?'Sensor gerakan ditolak, langkah tidak dikira. Tutup dan buka semula aplikasi, kemudian benarkan Gerakan.':'Motion sensor was denied, steps are not counted. Close and reopen the app, then allow Motion.'):(ms?'Sensor langkah tiada pada peranti ini.':'No step sensor on this device.'))+'</div>';
  if(s.d!=null)h+='<div>'+tf+'<b>'+s.d+' m</b>'+(s.a!=null?' · ±'+s.a+' m':'')+'</div>';
  if(TRK.k!=='sai'&&s.d!=null){var p=Math.max(0,Math.min(100,Math.round((TRK.acc>0?TRK.acc%360:0)/3.6)));h+='<div>'+(ms?'Pusingan semasa: ':'Current lap: ')+'<b>'+(s.deg||0)+'°</b> / 360°</div><div style="height:10px;border-radius:5px;background:#e6efe9;margin-top:6px"><div style="height:10px;border-radius:5px;background:#9BCDB0;width:'+p+'%"></div></div>'}
  return h}
@@ -554,7 +574,7 @@ function vTrip(){var t=S.trip,h=t.hotel,l=t.leader;
  '<div class="card"><b>\u{1F68C} Transport</b>'+t.transport.map(function(f,i){return '<div class="row prow"><span>'+esc(f.at)+' · '+esc(f.note)+'</span><span class="grow"></span><button class="ic" data-act="tDel" data-i="'+i+'">✕</button></div>'}).join('')+fld('tat','When','','datetime-local')+fld('tnt','Details (bus, pickup point)','')+'<button class="btn" data-act="tAdd">'+tt('save')+'</button></div>'+
  '<div class="card"><b>\u{1F9D1}‍\u{1F91D}‍\u{1F9D1} Group leader</b>'+fld('ln',tt('name'),l.name)+fld('lp',tt('phone')+' (+60...)',l.phone,'tel')+'<button class="btn" data-act="lSave">'+tt('save')+'</button>'+(l.phone?'<div class="row"><a class="btn grow" href="tel:'+esc(l.phone)+'">☎ Call</a><a class="btn grow" target="_blank" rel="noopener" href="https://wa.me/'+esc(l.phone.replace(/[^0-9]/g,''))+'">WhatsApp</a></div>':'')+'</div>'}
 function vSettings(){return '<a href="#more" class="back">‹ '+tt('more')+'</a><h2>'+tt('settings')+'</h2><div class="card"><label class="lbl">'+tt('language')+'</label><select id="lang" class="in">'+Object.keys(LANGS).map(function(k){return '<option value="'+k+'"'+(S.lang===k?' selected':'')+'>'+LANGS[k]+'</option>'}).join('')+'</select>'+
- '<label class="lbl">'+(S.lang==='ms'?'Kelajuan suara doa':'Dua voice speed')+'</label><select id="vrate" class="in">'+[['0.6',S.lang==='ms'?'Perlahan':'Slow'],['0.75',S.lang==='ms'?'Biasa':'Normal'],['0.95',S.lang==='ms'?'Laju':'Fast']].map(function(o){return '<option value="'+o[0]+'"'+(String(S.vrate||0.75)===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><label class="lbl">'+tt('theme')+'</label><select id="theme" class="in">'+['auto','light','dark'].map(function(k){return '<option value="'+k+'"'+(S.theme===k?' selected':'')+'>'+tt(k)+'</option>'}).join('')+'</select>'+
+ '<label class="lbl">'+(S.lang==='ms'?'Kelajuan suara doa':'Dua voice speed')+'</label><select id="vrate" class="in">'+[['0.6',S.lang==='ms'?'Perlahan':'Slow'],['0.75',S.lang==='ms'?'Biasa':'Normal'],['0.95',S.lang==='ms'?'Laju':'Fast']].map(function(o){return '<option value="'+o[0]+'"'+(String(S.vrate||0.75)===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><label class="lbl">'+(S.lang==='ms'?'Panjang langkah (anggaran langkah)':'Step length (for step estimate)')+'</label><select id="stride" class="in">'+[0.5,0.6,0.7,0.8,0.9].map(function(v){return '<option value="'+v+'"'+(stride()===v?' selected':'')+'>'+v.toFixed(1)+' m</option>'}).join('')+'</select><label class="lbl">'+tt('theme')+'</label><select id="theme" class="in">'+['auto','light','dark'].map(function(k){return '<option value="'+k+'"'+(S.theme===k?' selected':'')+'>'+tt(k)+'</option>'}).join('')+'</select>'+
  '<label class="lbl">'+tt('large')+'</label><select id="large" class="in">'+['Normal','Large','Extra large'].map(function(k,i){return '<option value="'+i+'"'+(S.large==i?' selected':'')+'>'+k+'</option>'}).join('')+'</select></div>'+
  '<div class="card"><b>Backup</b><button class="btn" data-act="bexp">Export backup (JSON)</button><label class="lbl">Import backup</label><input type="file" id="bimp" accept="application/json" class="in"><button class="btn ghost" data-act="wipe">Erase all data on this phone</button></div>'+
  '<div class="card"><b>Not in this version</b><p class="sm">Needs a backend (planned in the full Flutter + Firebase build): accounts and cloud sync, group live tracking, meeting points and group alerts, online AI assistant, flight push alerts, admin dashboard, indoor positioning.</p></div><p class="sm c">Smart Umrah Guide PWA v1</p>'}
@@ -634,7 +654,7 @@ document.addEventListener('change',function(ev){var e=ev.target;
  if(e.dataset.act==='ck'){S.prog.ihram[+e.dataset.i]=e.checked;save();return}
  switch(e.id){case 'meth':S.method=e.value;save();route();break;case 'madh':S.madhab=+e.value;save();route();break;
  case 'preset':if(e.value!==''){S.loc=PRESETS[+e.value];save();route()}break;
- case 'lang':S.lang=e.value;save();applyPrefs();route();break;case 'vrate':S.vrate=parseFloat(e.value);save();speak('بسم الله','ar-SA');break;case 'theme':S.theme=e.value;save();applyPrefs();route();break;case 'large':S.large=+e.value;save();applyPrefs();route();break;
+ case 'lang':S.lang=e.value;save();applyPrefs();route();break;case 'stride':S.stride=parseFloat(e.value);save();break;case 'vrate':S.vrate=parseFloat(e.value);save();speak('بسم الله','ar-SA');break;case 'theme':S.theme=e.value;save();applyPrefs();route();break;case 'large':S.large=+e.value;save();applyPrefs();route();break;
  case 'jp':resizeImg(e.files[0],function(d){window._jph=d;toast('Photo attached')});break;
  case 'bimp':var f=e.files[0];if(f){var r=new FileReader();r.onload=function(){try{S=merge(JSON.parse(JSON.stringify(DEF)),JSON.parse(r.result));save();applyPrefs();route();toast('Imported')}catch(x){toast('Invalid file')}};r.readAsText(f)}break}});
 document.addEventListener('input',function(ev){var e=ev.target;if(e.id==='dq'){window._dq=e.value;var p=e.selectionStart;route();var n=$('#dq');n.focus();n.setSelectionRange(p,p)}if(e.id==='aq'){window._aq=e.value;var p2=e.selectionStart;route();var n2=$('#aq');n2.focus();n2.setSelectionRange(p2,p2)}});
