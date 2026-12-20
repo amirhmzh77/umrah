@@ -80,6 +80,8 @@ html[data-theme=light] .card,html[data-theme=light] .tile{background:rgba(255,25
 .chips.tabs .chip{flex:1 1 auto;min-width:0;padding:0 8px;font-size:.72rem}.chips.tabs{gap:5px}
 .chips.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible}.chips.tabs .chip{width:100%;font-size:.85rem;padding:0 4px;min-width:0}
 .btn.trk{background:var(--g);color:#1f4a35;min-height:72px}
+
+#trkchip{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--g);color:#1f4a35;padding:10px 14px;border-radius:24px;font-weight:700;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15);text-decoration:none;display:none}
 </style></head>
 <body>
 <main id="main"></main>
@@ -453,25 +455,34 @@ STEP.pk=Math.max(STEP.f,STEP.pk*.995);var th=Math.max(.4,STEP.pk*.5);
  if(STEP.f<th*.3)STEP.arm=true;
  if(STEP.arm&&STEP.prev<=th&&STEP.f>th&&t-STEP.last>320){STEP.arm=false;STEP.last=t;STEP.n++;STEP.leg++;trkStep()}
  STEP.prev=STEP.f}
-function stepStart(){STEP.n=0;STEP.leg=0;STEP.prog=0;STEP.arm=true;STEP.f=0;STEP.prev=0;STEP.err='';STEP.on=false;STEP.pk=0;STEP.wait=false;
+function stepStart(){STEP.n=0;STEP.leg=0;STEP.prog=0;STEP.arm=true;STEP.f=0;STEP.prev=0;STEP.err='';STEP.on=false;STEP.pk=0;STEP.wait=false;stepEnable()}
+function stepEnable(){STEP.err='';STEP.on=false;STEP.wait=false;STEP.need=false;
  try{removeEventListener('devicemotion',stepH);
   var go=function(){addEventListener('devicemotion',stepH);STEP.on=true;trkUI()};
   if(typeof DeviceMotionEvent==='undefined'){STEP.err='na';return}
   if(typeof DeviceMotionEvent.requestPermission==='function'){STEP.wait=true;DeviceMotionEvent.requestPermission().then(function(r){STEP.wait=false;if(r==='granted')go();else{STEP.err='denied';trkUI()}}).catch(function(){STEP.wait=false;STEP.err='denied';trkUI()})}else go()}catch(e){STEP.err='na'}}
 function stepStop(){try{removeEventListener('devicemotion',stepH)}catch(e){}STEP.on=false}
-function trkStep(){if(!TRK.on)return;var P=S.prog,k=TRK.k,sl=stride();
+function trkStep(){if(!TRK.on)return;trkSave();var P=S.prog,k=TRK.k,sl=stride();
  if(k==='sai'){if(P.sai<7&&STEP.leg*sl>=LEGM*.92){P.sai++;STEP.leg=0;trkDone()}return}
  var r=TRK.r||35;STEP.prog+=sl/(2*Math.PI*r*1.05);
  if(STEP.prog>=1&&P[k]<7){STEP.prog-=1;P[k]++;TRK.base=P[k];TRK.acc=Math.max(TRK.acc-360,-30);trkDone()}}
+function trkSave(force){try{if(!TRK.on){localStorage.removeItem('sug_trk');return}var n=Date.now();if(!force&&n-(TRK._sv||0)<3000)return;TRK._sv=n;localStorage.setItem('sug_trk',JSON.stringify({k:TRK.k,side:TRK.side,base:TRK.base,acc:TRK.acc,prevB:TRK.prevB,ref:TRK.ref,r:TRK.r,trail:(TRK.trail||[]).slice(-500),marks:TRK.marks||[],pf:TRK.pf,sn:STEP.n,sl:STEP.leg,sp:STEP.prog,st:n}))}catch(e){}}
+function trkGap(g){if(g<10||!TRK.on)return;var L=TRK.k==='sai'?LEGM:2*Math.PI*(TRK.r||35),lw=Math.floor(g*.7/L),hg=Math.ceil(g*1.2/L),mn=Math.round(g/60),ms=S.lang==='ms',u=TRK.k==='sai'?(ms?'perjalanan':'legs'):(ms?'pusingan':'laps');TRK.warn=(ms?'Jejak terhenti '+(mn<1?'seketika':mn+' minit')+' (skrin padam atau aplikasi ditutup). Anggaran kasar '+lw+'\u2013'+hg+' '+u+' mungkin terlepas. Semak bilangan anda dan guna +1 jika perlu.':'Tracking was paused for '+(mn<1?'a moment':mn+' min')+' (screen off or app closed). Roughly '+lw+'\u2013'+hg+' '+u+' may have been missed. Check your count and use +1 if needed.');try{buzz([80,60,80])}catch(e){}}
+function trkChip(){try{var c=document.getElementById('trkchip');if(!c){c=document.createElement('a');c.id='trkchip';document.body.appendChild(c)}var show=TRK.on&&location.hash!=='#guide/'+TRK.k,ms=S.lang==='ms';c.style.display=show?'block':'none';if(show){c.href='#guide/'+TRK.k;c.textContent='\u{1F4CD} '+(TRK.k==='sai'?'Sa\u2019i':TRK.k==='wada'?'Wada\u2019':'Tawaf')+' '+(S.prog[TRK.k]||0)+'/7 \u00b7 '+(ms?'menjejak':'tracking')}}catch(e){}}
+function trkRestore(){try{if(TRK.on)return;var j=localStorage.getItem('sug_trk');if(!j)return;var o=JSON.parse(j);if(!o||!navigator.geolocation||Date.now()-o.st>4*3600*1000||(S.prog[o.k]||0)>=7){localStorage.removeItem('sug_trk');return}
+ TRK={on:true,k:o.k,wid:null,acc:o.acc||0,prevB:o.prevB==null?null:o.prevB,base:o.base,ref:o.ref,side:o.side,msg:S.lang==='ms'?'Jejak disambung semula...':'Tracking resumed...',st:{},n:0,t:0,s0:Date.now(),iv:null,trail:o.trail||[],marks:o.marks||[],pf:o.pf,r:o.r};
+ STEP.n=o.sn||0;STEP.leg=o.sl||0;STEP.prog=o.sp||0;trkGap((Date.now()-o.st)/1000);
+ TRK.iv=setInterval(trkUI,1000);TRK.wid=navigator.geolocation.watchPosition(trkFix,trkErr,{enableHighAccuracy:true,maximumAge:1000,timeout:30000});
+ if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function')STEP.need=true;else stepEnable();wake()}catch(e){}}
 function trkStart(k,side){if(!navigator.geolocation){toast(S.lang==='ms'?'GPS tidak disokong':'GPS not supported');return}
  if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);if(TRK.iv)clearInterval(TRK.iv);
  TRK={on:true,k:k,wid:null,acc:0,prevB:null,base:S.prog[k]||0,ref:null,side:side||null,msg:S.lang==='ms'?'Mencari GPS...':'Finding GPS...',st:{},n:0,t:0,s0:Date.now(),iv:null,trail:[],marks:[],pf:null};TRK.iv=setInterval(trkUI,1000);stepStart();
  if(k==='sai')navigator.geolocation.getCurrentPosition(function(p){if(TRK.on&&TRK.k==='sai'&&!TRK.ref&&p.coords.accuracy<=100)TRK.ref={la:p.coords.latitude,lo:p.coords.longitude,a:p.coords.accuracy,t:Date.now()}},function(){},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
- TRK.wid=navigator.geolocation.watchPosition(trkFix,trkErr,{enableHighAccuracy:true,maximumAge:1000,timeout:30000});wake();route()}
-function trkStop(){if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);if(TRK.iv){clearInterval(TRK.iv);TRK.iv=null}stepStop();noSleep(false);TRK.on=false;TRK.wid=null;route()}
+ TRK.wid=navigator.geolocation.watchPosition(trkFix,trkErr,{enableHighAccuracy:true,maximumAge:1000,timeout:30000});wake();route();trkSave(true)}
+function trkStop(){if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);if(TRK.iv){clearInterval(TRK.iv);TRK.iv=null}stepStop();noSleep(false);TRK.on=false;TRK.wid=null;try{localStorage.removeItem('sug_trk')}catch(e){}route()}
 function trkErr(e){var ms=S.lang==='ms',c=e&&e.code;TRK.msg=c===1?(ms?'Lokasi ditolak. Pergi ke Tetapan iPhone > Privasi > Perkhidmatan Lokasi > Laman Web Safari, pilih Semasa Menggunakan, kemudian buka semula aplikasi dan benarkan lokasi.':'Location is blocked. Go to iPhone Settings > Privacy > Location Services > Safari Websites, choose While Using, then reopen the app and allow location.'):c===3?(ms?'GPS lambat. Pergi ke kawasan terbuka dan tunggu.':'GPS is slow. Move to an open area and wait.'):(ms?'GPS tidak tersedia: ':'GPS unavailable: ')+((e&&e.message)||'');trkUI()}
-function trkDone(){var k=TRK.k,P=S.prog;if(k!=='sai'&&TRK.trail&&TRK.trail.length){var lp=TRK.trail[TRK.trail.length-1];TRK.marks.push({x:lp.x,y:lp.y,n:P[k]})}buzz(P[k]>=7?[60,60,60]:40);save();toast((S.lang==='ms'?'Auto: ':'Auto: ')+P[k]+' / 7');if(P[k]>=7){trkStop();return}route()}
-function trkFix(pos){var c=pos.coords,la=c.latitude,lo=c.longitude,ac=c.accuracy,ms=S.lang==='ms',P=S.prog,k=TRK.k;if(!TRK.on)return;TRK.n++;TRK.t=Date.now();TRK.st.a=Math.round(ac);
+function trkDone(){var k=TRK.k,P=S.prog;if(k!=='sai'&&TRK.trail&&TRK.trail.length){var lp=TRK.trail[TRK.trail.length-1];TRK.marks.push({x:lp.x,y:lp.y,n:P[k]})}buzz(P[k]>=7?[60,60,60]:40);save();trkSave(true);toast((S.lang==='ms'?'Auto: ':'Auto: ')+P[k]+' / 7');if(P[k]>=7){trkStop();return}route()}
+function trkFix(pos){var c=pos.coords,la=c.latitude,lo=c.longitude,ac=c.accuracy,ms=S.lang==='ms',P=S.prog,k=TRK.k;if(!TRK.on)return;TRK.n++;TRK.t=Date.now();trkSave();TRK.st.a=Math.round(ac);
  if(ac>(k==='sai'?100:60)){TRK.msg=ms?'Isyarat GPS lemah, sila tunggu':'Weak GPS signal, please wait';trkUI();return}
  if(k==='sai'){if(!TRK.ref)TRK.ref={la:la,lo:lo,a:ac,t:Date.now()};else if(Date.now()-TRK.ref.t<20000&&ac<TRK.ref.a&&hav(TRK.ref.la,TRK.ref.lo,la,lo)<80)TRK.ref={la:la,lo:lo,a:ac,t:TRK.ref.t};
   var d=hav(TRK.ref.la,TRK.ref.lo,la,lo);TRK.st.d=Math.round(d);TRK.pf=Math.max(0,Math.min(1,TRK.side==='safa'?d/330:1-d/330));
@@ -495,12 +506,13 @@ function trkInfo(){var ms=S.lang==='ms',s=TRK.st,h=(TRK.warn?'<div class="card w
 var sl=stride();
  if(STEP.on)h+='<div class="sm">'+(ms?'Langkah: ':'Steps: ')+STEP.n+' \u00b7 \u2248 '+Math.round(STEP.n*sl)+' m'+(TRK.k==='sai'?' \u00b7 '+(ms?'perjalanan ini ':'this leg ')+Math.min(100,Math.round(STEP.leg*sl/(LEGM*.92)*100))+'%':' \u00b7 '+(ms?'pusingan ':'lap ')+Math.min(100,Math.round(STEP.prog*100))+'%')+'</div>'+(STEP.n===0&&el>10?'<div class="sm">'+(ms?'Belum ada langkah dikesan. Berjalan dengan telefon di tangan atau dalam poket.':'No steps detected yet. Walk with the phone in your hand or pocket.')+'</div>':'');
 
+ else if(STEP.need)h+='<button class="btn" data-act="stepresume">'+(ms?'Sambung kiraan langkah (ketik)':'Resume step counting (tap)')+'</button>';
  else if(STEP.wait)h+='<div class="sm">'+(ms?'Menunggu kebenaran sensor Gerakan. Tekan Benarkan.':'Waiting for Motion sensor permission. Tap Allow.')+'</div>';
  else if(STEP.err)h+='<div class="sm">'+(STEP.err==='denied'?(ms?'Sensor gerakan ditolak, langkah tidak dikira. Tutup dan buka semula aplikasi, kemudian benarkan Gerakan.':'Motion sensor was denied, steps are not counted. Close and reopen the app, then allow Motion.'):(ms?'Sensor langkah tiada pada peranti ini.':'No step sensor on this device.'))+'</div>';
  if(s.d!=null)h+='<div>'+tf+'<b>'+s.d+' m</b>'+(s.a!=null?' · ±'+s.a+' m':'')+'</div>';
  if(TRK.k!=='sai'&&s.d!=null){var p=Math.max(0,Math.min(100,Math.round((TRK.acc>0?TRK.acc%360:0)/3.6)));h+='<div>'+(ms?'Pusingan semasa: ':'Current lap: ')+'<b>'+(s.deg||0)+'°</b> / 360°</div><div style="height:10px;border-radius:5px;background:#e6efe9;margin-top:6px"><div style="height:10px;border-radius:5px;background:#9BCDB0;width:'+p+'%"></div></div>'}
  return h}
-function trkUI(){var e=document.getElementById('trkinfo');if(e)e.innerHTML=trkInfo();var m=document.getElementById('trkmap');if(m)m.innerHTML=trkMap()}
+function trkUI(){var e=document.getElementById('trkinfo');if(e)e.innerHTML=trkInfo();var m=document.getElementById('trkmap');if(m)m.innerHTML=trkMap();trkChip()}
 var LAPC=['#7DBE9A','#E3C26B','#EE9F9B','#9DB4E6','#BFA3E6','#EDB887','#86CBCB'];
 function trkMap(){var k=TRK.k,ms=S.lang==='ms',P=S.prog,s='';
  if(k==='sai'){var even=P.sai%2===0,fr=TRK.pf,fresh=TRK.n&&fr!=null&&Date.now()-TRK.t<6000;
@@ -614,7 +626,7 @@ function route(){var h=location.hash.replace('#','')||'home',p=h.split('/'),r=p[
  var act={home:'home',guide:'guide',duas:'duas',prayer:'prayer'}[r]||(['qibla'].indexOf(r)>=0?'prayer':'more');
  $('#nav').innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'" class="'+(n[0]===act?'on':'')+'"><span>'+n[1]+'</span>'+tt(n[0])+'</a>'}).join('');
 
- window.scrollTo(0,keep?sy:0)}
+ window.scrollTo(0,keep?sy:0);trkChip()}
 function applyPrefs(){var d=document.documentElement;d.lang=S.lang;d.dir=(S.lang==='ar'||S.lang==='ur')?'rtl':'ltr';
  var dark=S.theme==='dark'||(S.theme==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=dark?'dark':'light';d.style.fontSize=[18,22,27][S.large]+'px';
  var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#1b2a22':'#D6EBDF'}
@@ -634,7 +646,7 @@ var lastP=null;window._wid=null;
 var wl=null,NSV='AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAOwbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAtp0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAEAAAABAAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAQAAABAAAAAAJSbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAUABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAAB/W1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAb1zdGJsAAAAvXN0c2QAAAAAAAAAAQAAAK1hdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAEAAQABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAAM2F2Y0MBZAAK/+EAGGdkAAqs2UQmwEQAAAMABAAAAwAoPEiWWAEABGjvvLD9+PgAAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAADWgAAA1oAAAAGHN0dHMAAAAAAAAAAQAAAAoAAAgAAAAAFHN0c3MAAAAAAAAAAQAAAAEAAABgY3R0cwAAAAAAAAAKAAAAAQAAEAAAAAABAAAoAAAAAAEAABAAAAAAAQAAAAAAAAABAAAIAAAAAAEAACgAAAAAAQAAEAAAAAABAAAAAAAAAAEAAAgAAAAAAQAAEAAAAAAcc3RzYwAAAAAAAAABAAAAAQAAAAoAAAABAAAAPHN0c3oAAAAAAAAAAAAAAAoAAALkAAAADgAAAAwAAAAMAAAADAAAAA8AAAAOAAAADAAAAAwAAAAPAAAAFHN0Y28AAAAAAAAAAQAAA+AAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYwLjE2LjEwMAAAAAhmcmVlAAADYm1kYXQAAAK3BgX//7PcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MSByZWY9MSBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgzOjB4MyBtZT1oZXggc3VibWU9MiBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0wIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MCA4eDhkY3Q9MSBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0wIHRocmVhZHM9MiBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgc3RpdGNoYWJsZT0xIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0zIGJfcHlyYW1pZD0yIGJfYWRhcHQ9MSBiX2JpYXM9MCBkaXJlY3Q9MSB3ZWlnaHRiPTEgb3Blbl9nb3A9MCB3ZWlnaHRwPTEga2V5aW50PTI1MCBrZXlpbnRfbWluPTUgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD0xMCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAlZYiEABb/5v8F4P84lhbQL/73yf6yrpf6dG5FtTkKqbIsD5HLawAAAApBmiQYgr/+tSvvAAAACEGeQkIJ/wLHAAAACAGeYUQS/wTEAAAACAGeY0QS/wTFAAAAC0GaaDRMQT/+qlffAAAACkGehkURLBP/AscAAAAIAZ6lRBL/BMUAAAAIAZ6nRBL/BMQAAAALQZqpNExBL/6pnTQ=';
 function noSleep(on){try{if(on){if(!window._ns){var v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('muted','');v.muted=true;v.loop=true;v.style.cssText='position:fixed;left:-9px;top:-9px;width:2px;height:2px;opacity:.02;pointer-events:none';v.src='data:video/mp4;base64,'+NSV;document.body.appendChild(v);window._ns=v}var pr=window._ns.play();if(pr&&pr.catch)pr.catch(function(){})}else if(window._ns)window._ns.pause()}catch(e){}}
 function wake(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}catch(e){}noSleep(true)}
-var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){hidAt=Date.now();return}
+var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){hidAt=Date.now();if(typeof trkSave==='function')trkSave(true);return}
 if(document.visibilityState==='visible'&&typeof TRK!=='undefined'&&TRK.on){var g=hidAt?(Date.now()-hidAt)/1000:0;hidAt=0;if(g>=10){var L=TRK.k==='sai'?LEGM:2*Math.PI*(TRK.r||35),lw=Math.floor(g*.7/L),hg=Math.ceil(g*1.2/L),mn=Math.round(g/60),ms=S.lang==='ms',u=TRK.k==='sai'?(ms?'perjalanan':'legs'):(ms?'pusingan':'laps');TRK.warn=(ms?'Skrin padam '+(mn<1?'seketika':mn+' minit')+', jejak terhenti. Anggaran kasar '+lw+'\u2013'+hg+' '+u+' mungkin terlepas. Semak bilangan anda dan guna +1 jika perlu.':'Screen was off for '+(mn<1?'a moment':mn+' min')+', tracking paused. Roughly '+lw+'\u2013'+hg+' '+u+' may have been missed. Check your count and use +1 if needed.');try{buzz([80,60,80])}catch(e){}}
 try{if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);TRK.wid=navigator.geolocation.watchPosition(trkFix,trkErr,{enableHighAccuracy:true,maximumAge:1000,timeout:30000});removeEventListener('devicemotion',stepH);if(STEP.on)addEventListener('devicemotion',stepH);wake()}catch(e){}}});
 function field(id){var e=$('#'+id);return e?e.value.trim():''}
@@ -643,7 +655,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest('[data-a
  case 'setlang':S.lang=el.dataset.l;save();applyPrefs();route();break;
  case 'htab':window._ht=el.dataset.t;route();break;
  case 'trkstart':trkStart(el.dataset.k,el.dataset.side);break;
- case 'trkstop':trkStop();break;
+ case 'trkstop':trkStop();break;case 'stepresume':stepEnable();noSleep(true);wake();trkUI();break;
  case 'lap':if(P[el.dataset.k]<7){P[el.dataset.k]++;buzz(P[el.dataset.k]>=7?[60,60,60]:30);save();route();wake();if(P[el.dataset.k]>=7)toast('✓ 7/7')}break;
  case 'unlap':if(P[el.dataset.k]>0){P[el.dataset.k]--;save();route()}break;
  case 'flag':P[el.dataset.k]=!P[el.dataset.k];save();route();break;
@@ -709,7 +721,7 @@ function notify(t,b){try{if('Notification' in window&&Notification.permission===
 window.addEventListener('hashchange',route);
 load();applyPrefs();
 if(typeof document!=='undefined'&&document.getElementById('main')){
- $('#sosfab').addEventListener('click',sosOpen);route();
+ $('#sosfab').addEventListener('click',sosOpen);route();trkRestore();trkChip();window.addEventListener('pagehide',function(){trkSave(true)});
  if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(function(){});
  var cdt=setInterval(function(){if((location.hash===''||location.hash==='#home')&&!document.activeElement.matches('input,textarea'))route()},60000)}
 </script>
