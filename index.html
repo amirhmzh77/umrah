@@ -82,6 +82,7 @@ html[data-theme=light] .card,html[data-theme=light] .tile{background:rgba(255,25
 .btn.trk{background:var(--g);color:#1f4a35;min-height:72px}
 
 #trkchip{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--g);color:#1f4a35;padding:10px 14px;border-radius:24px;font-weight:700;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15);text-decoration:none;display:none}
+#updbar{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:60;background:#E3C26B;color:#3d2f05;padding:12px 14px;border-radius:14px;font-weight:700;text-align:center;text-decoration:none;display:none;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 </style></head>
 <body>
 <main id="main"></main>
@@ -616,7 +617,7 @@ function vSettings(){return '<a href="#more" class="back">‹ '+tt('more')+'</a>
  '<label class="lbl">'+(S.lang==='ms'?'Kelajuan suara doa':'Dua voice speed')+'</label><select id="vrate" class="in">'+[['0.6',S.lang==='ms'?'Perlahan':'Slow'],['0.75',S.lang==='ms'?'Biasa':'Normal'],['0.95',S.lang==='ms'?'Laju':'Fast']].map(function(o){return '<option value="'+o[0]+'"'+(String(S.vrate||0.75)===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><label class="lbl">'+(S.lang==='ms'?'Panjang langkah (anggaran langkah)':'Step length (for step estimate)')+'</label><select id="stride" class="in">'+[0.5,0.6,0.7,0.8,0.9].map(function(v){return '<option value="'+v+'"'+(stride()===v?' selected':'')+'>'+v.toFixed(1)+' m</option>'}).join('')+'</select><label class="lbl">'+tt('theme')+'</label><select id="theme" class="in">'+['auto','light','dark'].map(function(k){return '<option value="'+k+'"'+(S.theme===k?' selected':'')+'>'+tt(k)+'</option>'}).join('')+'</select>'+
  '<label class="lbl">'+tt('large')+'</label><select id="large" class="in">'+['Normal','Large','Extra large'].map(function(k,i){return '<option value="'+i+'"'+(S.large==i?' selected':'')+'>'+k+'</option>'}).join('')+'</select></div>'+
  '<div class="card"><b>Backup</b><button class="btn" data-act="bexp">Export backup (JSON)</button><label class="lbl">Import backup</label><input type="file" id="bimp" accept="application/json" class="in"><button class="btn ghost" data-act="wipe">Erase all data on this phone</button></div>'+
- '<div class="card"><b>Not in this version</b><p class="sm">Needs a backend (planned in the full Flutter + Firebase build): accounts and cloud sync, group live tracking, meeting points and group alerts, online AI assistant, flight push alerts, admin dashboard, indoor positioning.</p></div><p class="sm c">Smart Umrah Guide PWA v1</p>'}
+ '<div class="card"><b>Not in this version</b><p class="sm">Needs a backend (planned in the full Flutter + Firebase build): accounts and cloud sync, group live tracking, meeting points and group alerts, online AI assistant, flight push alerts, admin dashboard, indoor positioning.</p></div><div class="card"><b>'+(S.lang==='ms'?'Versi aplikasi':'App version')+': '+APPV+'</b><button class="btn" data-act="upd">'+(S.lang==='ms'?'Semak dan kemas kini':'Check for update')+'</button></div><p class="sm c">Smart Umrah Guide PWA '+APPV+'</p>'}
 
 /* ===== router & render ===== */
 var lastH=null;
@@ -655,7 +656,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest('[data-a
  case 'setlang':S.lang=el.dataset.l;save();applyPrefs();route();break;
  case 'htab':window._ht=el.dataset.t;route();break;
  case 'trkstart':trkStart(el.dataset.k,el.dataset.side);break;
- case 'trkstop':trkStop();break;case 'stepresume':stepEnable();noSleep(true);wake();trkUI();break;
+ case 'trkstop':trkStop();break;case 'upd':chkUpdate(true);break;case 'stepresume':stepEnable();noSleep(true);wake();trkUI();break;
  case 'lap':if(P[el.dataset.k]<7){P[el.dataset.k]++;buzz(P[el.dataset.k]>=7?[60,60,60]:30);save();route();wake();if(P[el.dataset.k]>=7)toast('✓ 7/7')}break;
  case 'unlap':if(P[el.dataset.k]>0){P[el.dataset.k]--;save();route()}break;
  case 'flag':P[el.dataset.k]=!P[el.dataset.k];save();route();break;
@@ -717,11 +718,15 @@ setInterval(function(){var n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinute
  if(location.hash===''||location.hash==='#home'){var bg=$('.big');if(bg&&!$('#modal.on')){/* keep countdown fresh */}}},20000);
 function notify(t,b){try{if('Notification' in window&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,icon:'icon-192.png'})});else new Notification(t,{body:b})}}catch(e){}}
 
+var APPV='sug-v55';
+function showUpd(v){try{var b=document.getElementById('updbar');if(!b){b=document.createElement('a');b.id='updbar';b.href='#';document.body.appendChild(b);b.addEventListener('click',function(e){e.preventDefault();doUpdate()})}b.textContent='\u{1F504} '+(S.lang==='ms'?'Versi baharu ada ('+v+'). Ketik untuk kemas kini.':'New version available ('+v+'). Tap to update.');b.style.display='block'}catch(e){}}
+function doUpdate(){var go=function(){location.replace(location.pathname+'?u='+Date.now()+location.hash)};try{(navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}):Promise.resolve()).then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0}).then(go,go)}catch(e){go()}}
+function chkUpdate(manual){var ms=S.lang==='ms';try{fetch('sw.js?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/sug-v\d+/);if(m&&m[0]!==APPV)showUpd(m[0]);else if(manual)toast((ms?'Sudah terkini ':'Up to date ')+APPV)}).catch(function(){if(manual)toast(ms?'Tiada internet':'No internet')})}catch(e){}}
 /* ===== boot ===== */
 window.addEventListener('hashchange',route);
 load();applyPrefs();
 if(typeof document!=='undefined'&&document.getElementById('main')){
- $('#sosfab').addEventListener('click',sosOpen);route();trkRestore();trkChip();window.addEventListener('pagehide',function(){trkSave(true)});
+ $('#sosfab').addEventListener('click',sosOpen);route();trkRestore();trkChip();setTimeout(chkUpdate,1500);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chkUpdate()});window.addEventListener('pagehide',function(){trkSave(true)});
  if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(function(){});
  var cdt=setInterval(function(){if((location.hash===''||location.hash==='#home')&&!document.activeElement.matches('input,textarea'))route()},60000)}
 </script>
