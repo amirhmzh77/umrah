@@ -461,21 +461,21 @@ function trkStep(){if(!TRK.on)return;var P=S.prog,k=TRK.k,sl=stride();
  if(STEP.prog>=1&&P[k]<7){STEP.prog-=1;P[k]++;TRK.base=P[k];TRK.acc=Math.max(TRK.acc-360,-30);trkDone()}}
 function trkStart(k,side){if(!navigator.geolocation){toast(S.lang==='ms'?'GPS tidak disokong':'GPS not supported');return}
  if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);if(TRK.iv)clearInterval(TRK.iv);
- TRK={on:true,k:k,wid:null,acc:0,prevB:null,base:S.prog[k]||0,ref:null,side:side||null,msg:S.lang==='ms'?'Mencari GPS...':'Finding GPS...',st:{},n:0,t:0,s0:Date.now(),iv:null};TRK.iv=setInterval(trkUI,1000);stepStart();
+ TRK={on:true,k:k,wid:null,acc:0,prevB:null,base:S.prog[k]||0,ref:null,side:side||null,msg:S.lang==='ms'?'Mencari GPS...':'Finding GPS...',st:{},n:0,t:0,s0:Date.now(),iv:null,trail:[],marks:[],pf:null};TRK.iv=setInterval(trkUI,1000);stepStart();
  if(k==='sai')navigator.geolocation.getCurrentPosition(function(p){if(TRK.on&&TRK.k==='sai'&&!TRK.ref&&p.coords.accuracy<=100)TRK.ref={la:p.coords.latitude,lo:p.coords.longitude,a:p.coords.accuracy,t:Date.now()}},function(){},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
  TRK.wid=navigator.geolocation.watchPosition(trkFix,trkErr,{enableHighAccuracy:true,maximumAge:1000,timeout:30000});wake();route()}
 function trkStop(){if(TRK.wid!=null)navigator.geolocation.clearWatch(TRK.wid);if(TRK.iv){clearInterval(TRK.iv);TRK.iv=null}stepStop();TRK.on=false;TRK.wid=null;route()}
 function trkErr(e){var ms=S.lang==='ms',c=e&&e.code;TRK.msg=c===1?(ms?'Lokasi ditolak. Pergi ke Tetapan iPhone > Privasi > Perkhidmatan Lokasi > Laman Web Safari, pilih Semasa Menggunakan, kemudian buka semula aplikasi dan benarkan lokasi.':'Location is blocked. Go to iPhone Settings > Privacy > Location Services > Safari Websites, choose While Using, then reopen the app and allow location.'):c===3?(ms?'GPS lambat. Pergi ke kawasan terbuka dan tunggu.':'GPS is slow. Move to an open area and wait.'):(ms?'GPS tidak tersedia: ':'GPS unavailable: ')+((e&&e.message)||'');trkUI()}
-function trkDone(){var k=TRK.k,P=S.prog;buzz(P[k]>=7?[60,60,60]:40);save();toast((S.lang==='ms'?'Auto: ':'Auto: ')+P[k]+' / 7');if(P[k]>=7){trkStop();return}route()}
+function trkDone(){var k=TRK.k,P=S.prog;if(k!=='sai'&&TRK.trail&&TRK.trail.length){var lp=TRK.trail[TRK.trail.length-1];TRK.marks.push({x:lp.x,y:lp.y,n:P[k]})}buzz(P[k]>=7?[60,60,60]:40);save();toast((S.lang==='ms'?'Auto: ':'Auto: ')+P[k]+' / 7');if(P[k]>=7){trkStop();return}route()}
 function trkFix(pos){var c=pos.coords,la=c.latitude,lo=c.longitude,ac=c.accuracy,ms=S.lang==='ms',P=S.prog,k=TRK.k;if(!TRK.on)return;TRK.n++;TRK.t=Date.now();TRK.st.a=Math.round(ac);
  if(ac>(k==='sai'?100:60)){TRK.msg=ms?'Isyarat GPS lemah, sila tunggu':'Weak GPS signal, please wait';trkUI();return}
  if(k==='sai'){if(!TRK.ref)TRK.ref={la:la,lo:lo,a:ac,t:Date.now()};else if(Date.now()-TRK.ref.t<20000&&ac<TRK.ref.a&&hav(TRK.ref.la,TRK.ref.lo,la,lo)<80)TRK.ref={la:la,lo:lo,a:ac,t:TRK.ref.t};
-  var d=hav(TRK.ref.la,TRK.ref.lo,la,lo);TRK.st.d=Math.round(d);
+  var d=hav(TRK.ref.la,TRK.ref.lo,la,lo);TRK.st.d=Math.round(d);TRK.pf=Math.max(0,Math.min(1,TRK.side==='safa'?d/330:1-d/330));
   var away=((TRK.side==='safa')===(P.sai%2===0)),other=TRK.side==='safa'?'Marwah':'Safa',me=TRK.side==='safa'?'Safa':'Marwah';
   TRK.msg=(ms?'Menuju ':'Heading to ')+(away?other:me);
   if(((away&&d>=280)||(!away&&d<=(ac>40?130:90)))&&P.sai<7){P.sai++;STEP.leg=0;trkDone();return}
  }else{var dk=hav(KAABA.lat,KAABA.lon,la,lo),b=brg(KAABA.lat,KAABA.lon,la,lo);TRK.st.d=Math.round(dk);
-  if(dk>=8&&dk<=150)TRK.r=TRK.r?TRK.r*.8+dk*.2:dk;
+  if(dk>=8&&dk<=150){TRK.r=TRK.r?TRK.r*.8+dk*.2:dk;var kx=(lo-KAABA.lon)*111320*Math.cos(la*Math.PI/180),ky=(la-KAABA.lat)*110574,lq=TRK.trail[TRK.trail.length-1];if(!lq||Math.abs(lq.x-kx)+Math.abs(lq.y-ky)>2){TRK.trail.push({x:kx,y:ky,l:P[k]});if(TRK.trail.length>900)TRK.trail.splice(0,2)}}
   if(dk<8||dk>150){TRK.msg=ms?'Tidak berhampiran kawasan tawaf':'Not near the tawaf area';trkUI();return}
   if(TRK.prevB==null){TRK.prevB=b;TRK.base=P[k];TRK.acc=0}
   else{var dd=((TRK.prevB-b+540)%360)-180;if(Math.abs(dd)<100)TRK.acc+=dd;TRK.prevB=b}
@@ -494,9 +494,30 @@ var sl=stride();
  if(s.d!=null)h+='<div>'+tf+'<b>'+s.d+' m</b>'+(s.a!=null?' · ±'+s.a+' m':'')+'</div>';
  if(TRK.k!=='sai'&&s.d!=null){var p=Math.max(0,Math.min(100,Math.round((TRK.acc>0?TRK.acc%360:0)/3.6)));h+='<div>'+(ms?'Pusingan semasa: ':'Current lap: ')+'<b>'+(s.deg||0)+'°</b> / 360°</div><div style="height:10px;border-radius:5px;background:#e6efe9;margin-top:6px"><div style="height:10px;border-radius:5px;background:#9BCDB0;width:'+p+'%"></div></div>'}
  return h}
-function trkUI(){var e=document.getElementById('trkinfo');if(e)e.innerHTML=trkInfo()}
+function trkUI(){var e=document.getElementById('trkinfo');if(e)e.innerHTML=trkInfo();var m=document.getElementById('trkmap');if(m)m.innerHTML=trkMap()}
+var LAPC=['#7DBE9A','#E3C26B','#EE9F9B','#9DB4E6','#BFA3E6','#EDB887','#86CBCB'];
+function trkMap(){var k=TRK.k,ms=S.lang==='ms',P=S.prog,s='';
+ if(k==='sai'){var even=P.sai%2===0,fr=TRK.pf,fresh=TRK.n&&fr!=null&&Date.now()-TRK.t<6000;
+  if(!fresh){var f=Math.min(1,STEP.leg*stride()/LEGM);fr=even?f:1-f}
+  fr=Math.max(0,Math.min(1,fr==null?(even?0:1):fr));var x=30+fr*180,sa=[],ma=[],i;
+  for(i=1;i<=Math.min(P.sai,7);i++)(i%2?ma:sa).push(i);
+  s='<svg viewBox="0 0 240 120" class="dia" role="img" aria-label="Sa\u2019i map"><line x1="30" y1="45" x2="210" y2="45" stroke="#cfdcd3" stroke-width="7" stroke-linecap="round"/><rect x="100" y="39" width="40" height="12" fill="#2ecc71" opacity=".45"/><circle cx="30" cy="45" r="13" fill="#EAD18F"/><circle cx="210" cy="45" r="13" fill="#EAD18F"/><text x="30" y="80" text-anchor="middle" font-size="12" fill="currentColor">Safa</text><text x="210" y="80" text-anchor="middle" font-size="12" fill="currentColor">Marwah</text>'+
+  '<text x="30" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7a55">'+sa.join(' ')+'</text><text x="210" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7a55">'+ma.join(' ')+'</text><circle cx="'+x.toFixed(1)+'" cy="45" r="9" fill="#2f7a55" stroke="#fff" stroke-width="2.5"/></svg>';
+  return s+'<div class="sm c">'+(ms?'Nombor di bawah Safa dan Marwah ialah perjalanan yang telah selesai.':'Numbers under Safa and Marwah are completed legs.')+'</div>'}
+ var T=TRK.trail||[],mx=0,i;T.forEach(function(p){var d=Math.sqrt(p.x*p.x+p.y*p.y);if(d>mx)mx=d});var R=Math.max(50,mx*1.15),sc=100/R;
+ function X(v){return (120+v*sc).toFixed(1)}function Y(v){return (120-v*sc).toFixed(1)}
+ var w=Math.max(14,14*sc),h=Math.max(12,12*sc);
+ s='<svg viewBox="0 0 240 240" class="dia" role="img" aria-label="Tawaf map"><circle cx="120" cy="120" r="100" fill="none" stroke="#d9e4dc" stroke-width="1.5"/><circle cx="120" cy="120" r="50" fill="none" stroke="#d9e4dc" stroke-width="1" stroke-dasharray="3 4"/><text x="120" y="12" text-anchor="middle" font-size="10" fill="#7a8a80">N</text>';
+ if(T.length>=2){var g={};T.forEach(function(p){(g[p.l]=g[p.l]||[]).push(X(p.x)+','+Y(p.y))});
+  Object.keys(g).forEach(function(l){if(g[l].length>1)s+='<polyline points="'+g[l].join(' ')+'" fill="none" stroke="'+LAPC[l%7]+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>'});
+  (TRK.marks||[]).forEach(function(m){s+='<circle cx="'+X(m.x)+'" cy="'+Y(m.y)+'" r="9" fill="#EAD18F" stroke="#7a5d10" stroke-width="1.5"/><text x="'+X(m.x)+'" y="'+(parseFloat(Y(m.y))+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#4a3a08">'+m.n+'</text>'});
+  var L=T[T.length-1];s+='<circle cx="'+X(L.x)+'" cy="'+Y(L.y)+'" r="7" fill="#2f7a55" stroke="#fff" stroke-width="2.5"/>'}
+ else{var an=(-45+(STEP.prog%1)*360)*Math.PI/180,px=120+80*Math.cos(an),py=120-80*Math.sin(an);s+='<circle cx="120" cy="120" r="80" fill="none" stroke="#EAD18F" stroke-width="2" stroke-dasharray="5 5"/><circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="7" fill="#2f7a55" stroke="#fff" stroke-width="2.5"/>';
+  for(i=1;i<=Math.min(S.prog[k]||0,7);i++){var aa=(-45-i*12)*Math.PI/180;s+='<circle cx="'+(120+80*Math.cos(aa)).toFixed(1)+'" cy="'+(120-80*Math.sin(aa)).toFixed(1)+'" r="8" fill="#EAD18F" stroke="#7a5d10"/><text x="'+(120+80*Math.cos(aa)).toFixed(1)+'" y="'+(124-80*Math.sin(aa)).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#4a3a08">'+i+'</text>'}}
+ s+='<rect x="'+(120-w/2).toFixed(1)+'" y="'+(120-h/2).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="#0a0a0a"/><circle cx="'+(120+w/2).toFixed(1)+'" cy="'+(120+h/2).toFixed(1)+'" r="3.5" fill="#E3C26B" stroke="#000"/></svg>';
+ return s+'<div class="sm c">'+(T.length>=2?(ms?'Garis = lintasan GPS anda (utara di atas). Nombor = pusingan selesai. Titik emas = Hajar Aswad.':'Line = your GPS path (north up). Numbers = completed laps. Gold dot = Black Stone.'):(ms?'Belum ada lintasan GPS. Titik mengikut anggaran langkah.':'No GPS path yet. The dot follows the step estimate.'))+'</div>'}
 function trkCard(k){var ms=S.lang==='ms',P=S.prog,h='<div class="card"><b>📍 '+(ms?'Kira pusingan guna GPS (beta)':'Auto-count by GPS (beta)')+'</b>';
- if(TRK.on&&TRK.k===k){h+='<div id="trkinfo">'+trkInfo()+'</div><button class="btn ghost" data-act="trkstop">'+(ms?'Henti jejak':'Stop tracking')+'</button>'}
+ if(TRK.on&&TRK.k===k){h+='<div id="trkmap">'+trkMap()+'</div><div id="trkinfo">'+trkInfo()+'</div><button class="btn ghost" data-act="trkstop">'+(ms?'Henti jejak':'Stop tracking')+'</button>'}
  else if(k==='sai'){var odd=P.sai%2===1;h+='<p class="sm">'+(ms?'Berdiri di '+(odd?'Marwah':'Safa')+', kemudian tekan Mula. Kiraan automatik apabila anda sampai ke hujung dan kembali.':'Stand at '+(odd?'Marwah':'Safa')+', then press Start. The count goes up automatically as you reach the other end and return.')+'</p><button class="btn huge trk" data-act="trkstart" data-k="sai" data-side="'+(odd?'marwah':'safa')+'">'+(ms?'Mula di ':'Start at ')+(odd?'Marwah':'Safa')+'</button>'}
  else{h+='<p class="sm">'+(ms?'Berdiri di garisan Hajar Aswad (lampu hijau), kemudian tekan Mula. Satu pusingan dikira apabila anda mengelilingi Kaabah 360°.':'Stand at the Black Stone line (green light), then press Start. A lap is counted when you complete 360° around the Kaaba.')+'</p><button class="btn huge trk" data-act="trkstart" data-k="'+k+'">'+(ms?'Mula di Hajar Aswad':'Start at the Black Stone')+'</button>'}
  return h+'<p class="sm">'+(ms?'Bantuan sahaja. GPS kurang tepat di dalam kawasan sesak atau bangunan. Pastikan bilangan anda sendiri dan ambil yang lebih rendah jika ragu. Lokasi kekal dalam telefon anda.':'Assist only. GPS is less accurate in crowds or indoors. Keep your own count and take the lower number if unsure. Your location stays on your phone.')+'</p></div>'}
