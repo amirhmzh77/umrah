@@ -83,6 +83,10 @@ html[data-theme=light] .card,html[data-theme=light] .tile{background:rgba(255,25
 
 #trkchip{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--g);color:#1f4a35;padding:10px 14px;border-radius:24px;font-weight:700;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15);text-decoration:none;display:none}
 #updbar{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:60;background:#E3C26B;color:#3d2f05;padding:12px 14px;border-radius:14px;font-weight:700;text-align:center;text-decoration:none;display:none;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+
+.stk{position:sticky;top:0;z-index:20;background:rgba(250,244,228,.96);backdrop-filter:blur(8px);border-radius:16px;padding:8px 10px;margin:6px 0 8px;box-shadow:0 2px 10px rgba(0,0,0,.1)}html[data-theme=dark] .stk{background:rgba(27,42,34,.96)}.stkrow{display:flex;align-items:center;gap:8px}.stk .num{font-size:2rem;font-weight:800;line-height:1}.stk .btn{margin:0;min-width:56px}.stk .btn.big{min-height:56px;font-size:1.3rem}
+.subtabs{display:flex;gap:6px;margin:6px 0 10px;overflow-x:auto}.subtabs .chip{flex:1 0 auto;white-space:nowrap;padding:0 12px}
+.stk .num{white-space:nowrap}.stk .grow{min-width:0;flex:1 1 auto}.stk .sm{font-size:.7rem;line-height:1.2}.stk .btn,.stk .btn.big{flex:0 0 auto;width:64px;min-width:64px;padding:0;min-height:52px}
 </style></head>
 <body>
 <main id="main"></main>
@@ -558,17 +562,42 @@ function saiLegCard(){var p=S.prog,ms=S.lang==='ms',n=Math.min(p.sai||0,6),h='',
  if(p.sai<7){h+='<div class="card gold"><b>'+(ms?'Perjalanan ':'Leg ')+(n+1)+': '+fr+' \u2192 '+to+'</b><ol class="sm"><li>'+(ms?'Di '+fr+': menghadap Kaabah, angkat atau lambai tangan, bertakbir 3 kali.':'At '+fr+': face the Kaaba, raise or wave your hand, say takbir 3 times.')+'</li><li>'+(ms?'Baca zikir di atas bukit, kemudian bertakbir sekali lagi.':'Recite the hill dhikr, then say takbir once more.')+'</li><li>'+(ms?'Berjalan ke '+to+' sambil membaca doa perjalanan ini.':'Walk to '+to+' reciting this leg\u2019s dua.')+'</li><li>'+(ms?'Di lampu hijau: baca doa ramal (lelaki berlari anak).':'At the green lights: recite the jogging dua (men jog).')+'</li></ol></div>'+(n===0?duaCard(D('sai158')):'')+duaCard(D('sai'+(n+1)))+duaCard(D('ramalsai'))}
  h+='<details class="card"><summary><b>'+(ms?'Semua doa 7 perjalanan':'All 7 legs\u2019 duas')+'</b></summary>'+[1,2,3,4,5,6,7].map(function(i){return (i===1?duaCard(D('sai158')):'')+duaCard(D('sai'+i))}).join('')+'</details>'
  h+='<div class="card warn sm">'+(ms?'Doa setiap perjalanan ialah cadangan daripada panduan Malaysia (sijemaah.com), bukan kewajipan. Nabi \uFDFA tidak menetapkan doa tertentu bagi setiap pusingan; boleh baca doa lain. Sahkan dengan mutawif atau ustaz.':'The per-leg duas are suggestions from a Malaysian guide (sijemaah.com), not obligations. The Prophet \uFDFA did not fix a dua for each leg; any dua is fine. Confirm with your mutawwif or ustaz.')+'</div>';return h}
-function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)return vGuide();var p=S.prog,h='<a href="#guide" class="back">‹ '+tt('guide')+'</a><h2>'+esc(gc(s.t))+'</h2><p>'+esc(gc(s.b))+'</p>';
- if(s.k==='check'){var L=gc(IHRAM_CHECK);h+=L.map(function(x,i){return '<label class="card cb"><input type="checkbox" data-act="ck" data-i="'+i+'" '+(p.ihram[i]?'checked':'')+'><span>'+esc(x)+'</span></label>'}).join('');h+='<div class="card warn">'+esc(gc(s.extra))+'</div>'}
- if(s.k==='check1'){var key=id==='maqam'?'maqam':'tahallul';h+='<button class="btn big2" data-act="flag" data-k="'+key+'">'+(p[key]?'✓ '+tt('done'):tt('markDone'))+'</button>'}
- if(s.k==='text'){h+='<button class="btn big2" data-act="flag" data-k="niyyah">'+(p.niyyah?'✓ '+tt('done'):tt('markDone'))+'</button>'}
- if(s.k==='tawaf'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+p.tawaf+' / 7</div></div>'+(p.tawaf<7?trkCard('tawaf'):'')+'<button class="btn huge" data-act="lap" data-k="tawaf">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="tawaf">'+tt('undo')+'</button></div>'+(p.tawaf>=7?'<div class="card gold">✓ 7/7 – next: Maqam Ibrahim</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
- if(s.k==='wada'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('lap')+'</div><div class="num">'+(p.wada||0)+' / 7</div></div>'+((p.wada||0)<7?trkCard('wada'):'')+'<button class="btn huge" data-act="lap" data-k="wada">'+tt('add')+' '+tt('lap')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="wada">'+tt('undo')+'</button></div>'+((p.wada||0)>=7?'<div class="card gold">✓ 7/7 – complete. Safe journey</div>':'')+svgKaaba()+'<p>'+esc(gc(s.b))+'</p>'}
- if(s.k==='sai'){h=h.replace('<p>'+esc(gc(s.b))+'</p>','');h+='<div class="counter"><div class="sm">'+tt('leg')+' ('+(p.sai%2===0?'Safa → Marwah':'Marwah → Safa')+')</div><div class="num">'+p.sai+' / 7</div></div>'+(p.sai<7?trkCard('sai'):'')+'<button class="btn huge" data-act="lap" data-k="sai">'+tt('add')+' '+tt('leg')+'</button><div class="row"><button class="btn ghost grow" data-act="unlap" data-k="sai">'+tt('undo')+'</button></div>'+(p.sai>=7?'<div class="card gold">✓ 7/7 – next: Tahallul</div>':'')+svgSai(p.sai)+'<p>'+esc(gc(s.b))+'</p>'}
- h+=obCard(id);if(id==='ihram')h+=miqatCard()+prohibCard()+penCard();if(id==='tawaf')h+=tawCard();if(id==='sai')h+=saiLegCard();
- if(s.dua){h+=s.dua.map(function(did){return duaCard(DUAS.filter(function(d){return d.id===did})[0])}).join('')}
- var txt=gc(s.b);h+='<button class="btn ghost" data-act="sayStep" data-id="'+id+'">\u{1F50A} '+tt('voice')+'</button>';
- var idx=STEPS.indexOf(s),nx=STEPS[idx+1];if(nx)h+='<a class="btn" href="#guide/'+nx.id+'">'+esc(gc(nx.t))+' ›</a>';return h}
+function dcards(L){return (L||[]).map(function(did){var d=DUAS.filter(function(x){return x.id===did})[0];return d?duaCard(d):''}).join('')}
+function stkBar(k,label,n,undoLbl){return '<div class="stk"><div class="stkrow"><div class="grow"><div class="sm">'+esc(label)+'</div><div class="num">'+n+' / 7</div></div><button class="btn big" data-act="lap" data-k="'+k+'">+1</button><button class="btn ghost" data-act="unlap" data-k="'+k+'">\u21A9</button></div></div>'}
+var SP={
+ ihram:[['a','\u2611 Checklist','\u2611 Semak'],['b','\u{1F4CD} Miqat','\u{1F4CD} Miqat'],['c','\u26D4 13 Prohibitions','\u26D4 13 Larangan']],
+ niyyah:[['a','Niat','Niat'],['b','Talbiyah','Talbiah']],
+ tawaf:[['a','\u{1F522} Count','\u{1F522} Kira'],['b','Niat','Niat'],['c','Duas','Doa'],['d','Rules','Syarat']],
+ maqam:[['a','Duas','Doa'],['b','Done','Selesai']],
+ sai:[['a','\u{1F522} Count','\u{1F522} Kira'],['b','Legs','Pusingan'],['c','Duas','Doa'],['d','Rules','Syarat']],
+ tahallul:[['a','How','Cara'],['b','Duas','Doa']],
+ wada:[['a','\u{1F522} Count','\u{1F522} Kira'],['b','Duas','Doa']]};
+window._sp=window._sp||{};
+function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)return vGuide();var p=S.prog,ms=S.lang==='ms',pg=SP[id]||[['a','','']],cur=window._sp[id];if(!pg.some(function(x){return x[0]===cur}))cur=pg[0][0];
+ var h='<a href="#guide" class="back">\u2039 '+tt('guide')+'</a><h2>'+esc(gc(s.t))+'</h2>',k=s.k,body='';
+ var cnt=(k==='tawaf'||k==='sai'||k==='wada');
+ if(cnt){var n=k==='wada'?(p.wada||0):p[k],lbl=k==='sai'?tt('leg')+' ('+(p.sai%2===0?'Safa \u2192 Marwah':'Marwah \u2192 Safa')+')':tt('lap');h+=stkBar(k,lbl,n)}
+ if(pg.length>1)h+='<div class="subtabs" dir="ltr">'+pg.map(function(x){return '<button class="chip'+(x[0]===cur?' on':'')+'" data-act="sp" data-id="'+id+'" data-p="'+x[0]+'">'+esc(ms?x[2]:x[1])+'</button>'}).join('')+'</div>';
+ var txt='<p>'+esc(gc(s.b))+'</p>',done=function(key){return '<button class="btn big2" data-act="flag" data-k="'+key+'">'+(p[key]?'\u2713 '+tt('done'):tt('markDone'))+'</button>'},D=s.dua||[];
+ if(id==='ihram'){
+  if(cur==='a'){var L=gc(IHRAM_CHECK);body=txt+L.map(function(x,i){return '<label class="card cb"><input type="checkbox" data-act="ck" data-i="'+i+'" '+(p.ihram[i]?'checked':'')+'><span>'+esc(x)+'</span></label>'}).join('')+'<div class="card warn">'+esc(gc(s.extra))+'</div>'+obCard(id)}
+  else if(cur==='b')body=miqatCard();else body=prohibCard()+penCard()}
+ else if(id==='niyyah'){body=cur==='a'?txt+dcards(D.filter(function(x){return x!=='talbiyah'}))+done('niyyah'):dcards(['talbiyah'])+done('niyyah')}
+ else if(k==='tawaf'){
+  if(cur==='a'){body=(p.tawaf<7?trkCard('tawaf'):'')+(p.tawaf>=7?'<div class="card gold">\u2713 7/7 \u2013 next: Maqam Ibrahim</div>':'')+svgKaaba()}
+  else if(cur==='b')body=dcards(D.slice(0,2));else if(cur==='c')body=dcards(D.slice(2));else body=txt+tawCard()+obCard(id)}
+ else if(id==='maqam'){body=cur==='a'?txt+dcards(D):done('maqam')+obCard(id)}
+ else if(k==='sai'){
+  if(cur==='a'){body=(p.sai<7?trkCard('sai'):'')+(p.sai>=7?'<div class="card gold">\u2713 7/7 \u2013 next: Tahallul</div>':'')+svgSai(p.sai)}
+  else if(cur==='b')body=saiLegCard();else if(cur==='c')body=dcards(D);else body=txt+obCard(id)}
+ else if(id==='tahallul'){body=cur==='a'?txt+done('tahallul')+obCard(id):dcards(D)}
+ else if(k==='wada'){
+  if(cur==='a'){body=((p.wada||0)<7?trkCard('wada'):'')+((p.wada||0)>=7?'<div class="card gold">\u2713 7/7 \u2013 complete. Safe journey</div>':'')+svgKaaba()}
+  else body=txt+dcards(D)+obCard(id)}
+ h+=body;
+ var idx=STEPS.indexOf(s),nx=STEPS[idx+1],ix=pg.map(function(x){return x[0]}).indexOf(cur);
+ h+='<div class="row">'+(ix>0?'<button class="btn ghost grow" data-act="sp" data-id="'+id+'" data-p="'+pg[ix-1][0]+'">\u2039</button>':'')+(ix<pg.length-1?'<button class="btn grow" data-act="sp" data-id="'+id+'" data-p="'+pg[ix+1][0]+'">'+(ms?'Seterusnya':'Next')+' \u203A</button>':(nx?'<a class="btn grow" href="#guide/'+nx.id+'">'+esc(gc(nx.t))+' \u203A</a>':''))+'</div>';
+ h+='<button class="btn ghost" data-act="sayStep" data-id="'+id+'">\u{1F50A} '+tt('voice')+'</button>';return h}
 function vDuas(){var q=(window._dq||'').toLowerCase(),cat=window._dc||'all',bmOnly=window._db;
  var L=DUAS.filter(function(d){if(bmOnly&&S.bm.indexOf(d.id)<0)return false;if(cat!=='all'&&d.cat!==cat)return false;var m=d.t[S.lang]||d.t.en;return !q||(m.n+m.m+d.tr+d.ar+d.t.en.n).toLowerCase().indexOf(q)>=0});
  return '<h2>'+tt('duas')+'</h2><input id="dq" class="in" placeholder="'+tt('search')+'" value="'+esc(window._dq||'')+'"><div class="chips">'+DUA_CATS.map(function(c){return '<button class="chip'+(cat===c?' on':'')+'" data-act="dcat" data-c="'+c+'">'+(c==='all'?tt('all'):c)+'</button>'}).join('')+'<button class="chip'+(bmOnly?' on':'')+'" data-act="dbm">★ '+tt('bookmarks')+'</button></div>'+(L.length?L.map(function(d){return duaCard(d)}).join(''):'<p class="sm">'+tt('noEntries')+'</p>')+'<p class="sm">'+tt('reviewNote')+'</p>'}
@@ -654,6 +683,7 @@ function field(id){var e=$('#'+id);return e?e.value.trim():''}
 document.addEventListener('click',function(ev){var el=ev.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,P=S.prog;
  switch(a){
  case 'setlang':S.lang=el.dataset.l;save();applyPrefs();route();break;
+ case 'sp':window._sp[el.dataset.id]=el.dataset.p;route();window.scrollTo(0,0);break;
  case 'htab':window._ht=el.dataset.t;route();break;
  case 'trkstart':trkStart(el.dataset.k,el.dataset.side);break;
  case 'trkstop':trkStop();break;case 'upd':chkUpdate(true);break;case 'stepresume':stepEnable();noSleep(true);wake();trkUI();break;
@@ -718,7 +748,7 @@ setInterval(function(){var n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinute
  if(location.hash===''||location.hash==='#home'){var bg=$('.big');if(bg&&!$('#modal.on')){/* keep countdown fresh */}}},20000);
 function notify(t,b){try{if('Notification' in window&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,icon:'icon-192.png'})});else new Notification(t,{body:b})}}catch(e){}}
 
-var APPV='sug-v55';
+var APPV='sug-v56';
 function showUpd(v){try{var b=document.getElementById('updbar');if(!b){b=document.createElement('a');b.id='updbar';b.href='#';document.body.appendChild(b);b.addEventListener('click',function(e){e.preventDefault();doUpdate()})}b.textContent='\u{1F504} '+(S.lang==='ms'?'Versi baharu ada ('+v+'). Ketik untuk kemas kini.':'New version available ('+v+'). Tap to update.');b.style.display='block'}catch(e){}}
 function doUpdate(){var go=function(){location.replace(location.pathname+'?u='+Date.now()+location.hash)};try{(navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}):Promise.resolve()).then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0}).then(go,go)}catch(e){go()}}
 function chkUpdate(manual){var ms=S.lang==='ms';try{fetch('sw.js?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/sug-v\d+/);if(m&&m[0]!==APPV)showUpd(m[0]);else if(manual)toast((ms?'Sudah terkini ':'Up to date ')+APPV)}).catch(function(){if(manual)toast(ms?'Tiada internet':'No internet')})}catch(e){}}
