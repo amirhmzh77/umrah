@@ -80,14 +80,6 @@ svg{overflow:visible}
  <div class="fc"><span class="e">🌐</span><div id="f6"></div></div>
 </div>
 
-<div class="sc" id="s6">
- <svg id="k6" width="84" height="84" viewBox="0 0 120 120"><rect x="14" y="30" width="92" height="82" rx="6" fill="#141414"/><rect x="14" y="48" width="92" height="12" fill="#e8d48a"/><path d="M14 30 L60 12 L106 30Z" fill="#2a2a2a"/></svg>
- <h2 id="t6" style="margin-top:14px"></h2>
- <div class="url">amirhmzh77.github.io/umrah</div>
- <p class="sub" id="t6s" style="opacity:0"></p>
- <p class="note" id="t6n"></p>
-</div>
-
 <div id="bar"></div>
 </div></div>
 
@@ -117,7 +109,7 @@ var lang='ms';
 function $(i){return document.getElementById(i)}
 function fill(){var t=T[lang];document.documentElement.lang=lang;
  $('t1').innerHTML=t.t1.split(' ').map(function(w){return '<span style="display:inline-block;white-space:nowrap">'+w.split('').map(function(c){return '<span class="ltr">'+c+'</span>'}).join('')+'</span>'}).join(' ');
- ['t1s','t2','t2c','t2m','t3','t3c','t4','t5','t6','t6s','t6n','f1','f2','f3','f4','f5','f6'].forEach(function(k){$(k).innerHTML=t[k]});
+ ['t1s','t2','t2c','t2m','t3','t3c','t4','t5','f1','f2','f3','f4','f5','f6'].forEach(function(k){$(k).innerHTML=t[k]});
  [1,2,3,4].forEach(function(i){$('p'+i+'t').innerHTML=t['p'+i]+'<small>'+t['p'+i+'s']+'</small>'});
  $('bLang').textContent=lang==='ms'?'EN':'BM'}
 
@@ -155,14 +147,6 @@ function build(){
  var d=22000;sc('#s5',d,6500);
  tl.add({targets:'#t5',translateY:[-14,0],duration:500},d+300)
   .add({targets:'.fc',opacity:[0,1],translateY:[24,0],delay:anime.stagger(520),duration:600},d+600);
- // S6 28500-33500
- var e=28500;sc('#s6',e,5000);
- tl.add({targets:'#k6',scale:[.5,1],duration:800,easing:'easeOutElastic(1,.7)'},e+200)
-  .add({targets:'.url',opacity:[0,1],scale:[.9,1],duration:600},e+900)
-  .add({targets:'#t6s',opacity:[0,1],duration:600},e+1700)
-  .add({targets:'#t6n',opacity:[0,1],duration:600},e+2400)
-  .add({targets:'.url',borderColor:['#9ccdb1','#3fae6b','#9ccdb1'],duration:1400,easing:'linear'},e+2200);
- tl.add({targets:'#s6',opacity:[1,1],duration:1},e+5000);
  tl.update=function(a){$('bar').style.width=a.progress+'%';render(a.currentTime)};
  return tl}
 var tl=build();
