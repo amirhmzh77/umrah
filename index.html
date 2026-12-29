@@ -664,7 +664,6 @@ function vHome(){var np=nextPrayer(),ms=S.lang==='ms';
  var pray='<div class="card gold"><div class="sm">'+tt('next')+' \u00B7 '+esc(S.loc.name)+'</div><div class="big">'+tt(np.n)+' '+fmtH(((np.at/3600000+locTz())%24+24)%24)+'</div><div class="sm">'+tt('inLeft')+' '+cd(np.at-Date.now())+'</div></div>';
  return '<div class="hero"><h1>Smart Umrah Guide</h1><div class="sm">'+esc(new Date().toDateString())+(hijri()?' \u00B7 '+esc(hijri()):'')+'</div></div>'+pray+
  '<div class="card brief"><b>'+brief.h+'</b><p>'+brief.p+'</p><ul>'+brief.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="sm">'+brief.n+'</p></div>'+
- '<a class="btn big2" href="#start">'+brief.b+'</a>'+
  '<div class="grid">'+[['qibla','\u{1F9ED}','qibla'],['duas','\u{1F4D6}','duas'],['places','\u{1F4CD}','places'],['journal','\u{1F4D3}','journal'],['health','\u2764','health'],['trip','\u2708','trip'],['assistant','\u{1F4AC}','assistant'],['settings','\u2699','settings']].map(function(x){return '<a class="tile" href="#'+x[0]+'"><span>'+x[1]+'</span>'+tt(x[2])+'</a>'}).join('')+'</div>'+
  langBar()+'<p class="sm c">'+tt('offline')+'</p>'}
 function vStart(){var p=pct(),ms=S.lang==='ms';
@@ -902,7 +901,7 @@ setInterval(function(){var n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinute
  if(location.hash===''||location.hash==='#home'){var bg=$('.big');if(bg&&!$('#modal.on')){/* keep countdown fresh */}}},20000);
 function notify(t,b){try{if('Notification' in window&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,icon:'icon-192.png'})});else new Notification(t,{body:b})}}catch(e){}}
 
-var APPV='sug-v82';
+var APPV='sug-v83';
 function showUpd(v){try{var b=document.getElementById('updbar');if(!b){b=document.createElement('a');b.id='updbar';b.href='#';document.body.appendChild(b);b.addEventListener('click',function(e){e.preventDefault();doUpdate()})}b.textContent='\u{1F504} '+(S.lang==='ms'?'Versi baharu ada ('+v+'). Ketik untuk kemas kini.':'New version available ('+v+'). Tap to update.');b.style.display='block'}catch(e){}}
 function doUpdate(){var go=function(){location.replace(location.pathname+'?u='+Date.now()+location.hash)};try{(navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}):Promise.resolve()).then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0}).then(go,go)}catch(e){go()}}
 function chkUpdate(manual){var ms=S.lang==='ms';try{fetch('sw.js?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/sug-v\d+/);if(m&&m[0]!==APPV)showUpd(m[0]);else if(manual)toast((ms?'Sudah terkini ':'Up to date ')+APPV)}).catch(function(){if(manual)toast(ms?'Tiada internet':'No internet')})}catch(e){}}
