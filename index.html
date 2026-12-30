@@ -745,7 +745,7 @@ function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)re
  else if(k==='wada'){
   if(cur==='a'){body=((p.wada||0)>=7?'<div class="card gold">\u2713 7/7 \u2013 complete. Safe journey</div>':'')+(TRK.on&&TRK.k==='wada'?'':svgKaaba())+((p.wada||0)<7?trkCard('wada'):'')}
   else body=txt+dcards(D)+obCard(id)}
- h+=body;
+ h+=xPre(id,cur)+body+xPost(id,cur);
  var idx=STEPS.indexOf(s),nx=STEPS[idx+1],ix=pg.map(function(x){return x[0]}).indexOf(cur);
  if(id==='ihram')h+='<div class="row"><a class="btn grow" href="#guide/'+(cur==='a'?'ihram/r':cur==='r'?'ihram/c':'niyyah')+'">'+(ms?'Seterusnya':'Next')+' \u203A</a></div>';
  else h+='<div class="row">'+(ix>0?'<button class="btn ghost grow" data-act="sp" data-id="'+id+'" data-p="'+pg[ix-1][0]+'">\u2039</button>':'')+(ix<pg.length-1?'<button class="btn grow" data-act="sp" data-id="'+id+'" data-p="'+pg[ix+1][0]+'">'+(ms?'Seterusnya':'Next')+' \u203A</button>':(nx?'<a class="btn grow" href="#guide/'+nx.id+'">'+esc(gc(nx.t))+' \u203A</a>':''))+'</div>';
@@ -753,6 +753,62 @@ function vStep(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(!s)re
 
 function madIntro(){var ms=S.lang==='ms';return '<div class="card"><b>'+(ms?'Madinah':'Madinah visit')+'</b><p>'+(ms?'Ziarah ke Madinah bukan sebahagian daripada rukun atau wajib Umrah. Ia amalan sunat yang digalakkan: solat di Masjid Nabawi, salam kepada Nabi ﷺ dan dua sahabat, serta ziarah tempat-tempat yang sabit dalam hadis.':'A Madinah visit is not part of the pillars or obligations of Umrah. It is a recommended extra: praying in Masjid Nabawi, greeting the Prophet \uFDFA and his two Companions, and visiting places mentioned in authentic reports.')+'</p></div><a class="btn big2" href="#madinah">'+(ms?'Buka panduan Madinah \u203A':'Open Madinah guide \u203A')+'</a>'}
 var MADP=[['a','\u{1F54C} Nabawi','\u{1F54C} Nabawi'],['m','Maqam Nabi \uFDFA','Maqam Nabi \uFDFA'],['b','\u{1F33F} Raudhah','\u{1F33F} Raudhah'],['q','Masjid Quba','Masjid Quba'],['c','\u{1F4CD} Places','\u{1F4CD} Tempat'],['d','\u{1F932} Duas','\u{1F932} Doa']];
+
+function XC(t,L){return mcard(ML(t[0],t[1]),L.map(function(x){return ML(x[0],x[1])}))}
+var SRC_RISALAH=['Source: booklet "Summary of the Umrah Procedure and Rulings" (Scholarly Committee, Association for Serving Islamic Content in Multiple Languages).','Sumber: risalah "Ringkasan Tatacara Umrah dan Hukum" (Jawatankuasa Ilmiah Persatuan Khidmat Kandungan Islam dalam Pelbagai Bahasa).'];
+function xPre(id,cur){
+ if(id==='ihram'&&cur==='a')return XC(['Virtues of Umrah','Kelebihan Umrah'],[
+  ['Umrah to Umrah is an expiation for what is between them, and an accepted Hajj has no reward except Paradise. (Bukhari 1773, Muslim 1349)','Umrah kepada umrah yang lain menghapuskan dosa antara kedua-duanya, dan haji yang mabrur tiada balasan melainkan syurga. (Bukhari 1773, Muslim 1349)'],
+  ['Follow Hajj with Umrah, and Umrah with Hajj: they remove poverty and sins as the bellows remove the impurities of iron, gold and silver. (Tirmidhi 810, Nasa’i 2631)','Ikutilah haji dengan umrah dan umrah dengan haji, kerana keduanya menghilangkan kefakiran dan dosa sebagaimana relau tukang besi menghilangkan kotoran besi, emas dan perak. (Tirmizi 810, Nasa’i 2631)'],
+  ['Umrah in Ramadan equals Hajj in reward (with the Prophet ﷺ). (Bukhari, Muslim 1256)','Umrah pada bulan Ramadan menyamai pahala haji bersama Nabi ﷺ. (Bukhari, Muslim 1256)']])
+  +XC(['Two conditions for worship to be accepted','Dua syarat ibadah diterima'],[
+  ['Sincerity: intending it purely for Allah and the Hereafter (Al-Bayyinah 5; Bukhari 1, Muslim 1907: actions are by intentions).','Ikhlas: berniat semata-mata kerana Allah dan akhirat (Al-Bayyinah 5; Bukhari 1, Muslim 1907: amalan bergantung pada niat).'],
+  ['Following the Prophet ﷺ: an act without his command is rejected (Bukhari 2697, Muslim 1718). So learn the Umrah procedure first: “Take your rites from me” (Muslim 1297).','Mengikuti Nabi ﷺ: amalan yang tiada perintah baginda tertolak (Bukhari 2697, Muslim 1718). Maka pelajari tatacara umrah terlebih dahulu: “Ambillah manasik kamu daripadaku” (Muslim 1297).'],
+  [SRC_RISALAH[0],SRC_RISALAH[1]]]);
+ return ''}
+function xPost(id,cur){
+ if(id==='ihram'&&cur==='a')return XC(['More before ihram','Tambahan sebelum ihram'],[
+  ['Ghusl is a confirmed sunnah for men and women, including women in haid or nifas.','Mandi ialah sunat muakkad bagi lelaki dan wanita, termasuk wanita haid dan nifas.'],
+  ['Use the best perfume on the head and beard (such as oud). If the scent remains after entering ihram, there is no harm. Women do not use perfume that men who are not mahram can smell.','Pakai wangian terbaik pada kepala dan janggut (seperti gaharu). Jika baunya kekal selepas berihram, tidak mengapa. Wanita tidak memakai wangian yang boleh dihidu lelaki bukan mahram.'],
+  ['Women may wear any modest clothing without excessive adornment, but avoid the niqab and gloves; cover the face and hands with other cloth.','Wanita boleh memakai pakaian apa sahaja yang menutup aurat tanpa berhias berlebihan, tetapi elakkan niqab dan sarung tangan; tutup muka dan tangan dengan kain lain.'],
+  ['It is recommended to enter ihram after a prayer, obligatory or voluntary.','Disunatkan berihram selepas solat, sama ada fardu atau sunat.']])
+  +XC(['Rulings of the miqat','Hukum miqat'],[
+  ['Whoever passes a miqat intending Hajj or Umrah must enter ihram there; it is forbidden to pass it without ihram.','Sesiapa yang melalui miqat dengan niat haji atau umrah wajib berihram di situ dan haram melepasinya tanpa ihram.'],
+  ['Those living closer to Makkah than the miqat enter ihram from where they are.','Yang tinggal lebih dekat dengan Makkah daripada miqat berihram dari tempatnya.'],
+  ['Residents of Makkah going for Umrah go out to the Halal area (such as Tan’im) and enter ihram from there.','Penduduk Makkah yang mahu berumrah keluar ke tanah halal (seperti Tan’im) dan berihram dari sana.'],
+  ['On a plane: wear ihram clothing before the miqat line, make the intention as soon as you are in line with it, and do not delay until landing. You may start the talbiyah a little earlier as a precaution because planes are fast.','Dalam kapal terbang: siap memakai pakaian ihram sebelum sejajar miqat, berniat serta-merta apabila sejajar, dan jangan ditangguh hingga mendarat. Boleh bertalbiah lebih awal sebagai berjaga-jaga kerana pesawat laju.']]);
+ if(id==='ihram'&&cur==='r')return XC(['Summary of the Umrah acts','Ringkasan amalan Umrah'],[
+  ['1. Ghusl  2. Perfume  3. Ihram clothing  4. Ihram (the intention)  5. Talbiyah','1. Mandi  2. Wangian  3. Pakaian ihram  4. Ihram (berniat)  5. Talbiah'],
+  ['6. Tawaf around the Kaaba  7. Two rakaat behind Maqam Ibrahim  8. Sa’ie between Safa and Marwah  9. Shaving or trimming the hair','6. Tawaf sekeliling Kaabah  7. Solat dua rakaat di belakang Maqam Ibrahim  8. Sa’ie antara Safa dan Marwah  9. Bercukur atau bergunting'],
+  [SRC_RISALAH[0],SRC_RISALAH[1]]]);
+ if(id==='ihram'&&cur==='c')return XC(['Note for women','Nota untuk wanita'],[
+  ['In front of men who are not mahram, a woman covers her face with ordinary cloth, even if it touches her face, and covers her hands by drawing them into her garment. What is prohibited is the niqab and gloves themselves.','Di hadapan lelaki bukan mahram, wanita menutup muka dengan kain biasa walaupun menyentuh mukanya, dan menutup tangan dengan memasukkannya ke dalam jubah. Yang dilarang ialah niqab dan sarung tangan itu sendiri.'],
+  ['Schools differ on details such as cloth touching the face. Ask your mutawwif or an Umrah expert.','Mazhab berbeza dalam perincian seperti kain yang menyentuh muka. Rujuk mutawif atau pakar rujuk umrah anda.']]);
+ if(id==='niyyah'&&cur==='a')return XC(['Making the intention','Melafazkan niat'],[
+  ['The wording is “Labbayka Allahumma ‘umratan” (see the card above).','Lafaznya ialah “Labbayka Allahumma ‘umratan” (lihat kad di atas).'],
+  ['If performing Umrah on behalf of someone else, add their name: لَبَّيْكَ اللَّهُمَّ عُمْرَةً عَنْ فُلَانٍ (“…‘an fulan”).','Jika berumrah bagi pihak orang lain, tambah namanya: لَبَّيْكَ اللَّهُمَّ عُمْرَةً عَنْ فُلَانٍ (“…‘an fulan”).']]);
+ if(id==='niyyah'&&cur==='b')return XC(['How to say the Talbiyah','Cara bertalbiah'],[
+  ['Men raise their voices. Women also, as long as they are not in front of men who are not mahram.','Lelaki meninggikan suara. Wanita juga, selagi tidak berada di hadapan lelaki bukan mahram.'],
+  ['Say it often, especially when the situation changes: climbing, descending, night falling or day breaking.','Banyakkan membacanya, terutama apabila keadaan berubah: mendaki, menuruni, malam menjelang atau siang tiba.'],
+  ['For Umrah, it is said from ihram until you begin tawaf.','Bagi umrah, ia dibaca dari ihram sehingga memulakan tawaf.']]);
+ if(id==='tawaf'&&cur==='d')return XC(['How to perform tawaf (more detail)','Cara tawaf (perincian tambahan)'],[
+  ['When starting tawaf, stop the talbiyah and do idtiba’ (men): put the middle of the rida’ under the right armpit with both ends over the left shoulder. After tawaf, wear it normally again.','Apabila memulakan tawaf, hentikan talbiah dan buat idtiba’ (lelaki): letakkan tengah rida’ di bawah ketiak kanan dan kedua-dua hujungnya di atas bahu kiri. Selepas tawaf, pakai semula seperti biasa.'],
+  ['Hajar Aswad, in order of preference: touch and kiss it; or touch it with the hand and kiss the hand; or touch it with something (like a stick) and kiss that; or just face it and gesture with the hand, without kissing the hand. Do not push and hurt others. Say “Allahu Akbar”.','Hajar Aswad, mengikut keutamaan: sentuh dan cium; atau sentuh dengan tangan lalu cium tangan; atau sentuh dengan sesuatu (seperti tongkat) lalu cium benda itu; atau hadap dan beri isyarat dengan tangan tanpa mencium tangan. Jangan berebut sehingga menyakiti orang lain. Ucap “Allahu Akbar”.'],
+  ['Each time you pass the Hajar Aswad, gesture to it with your hand and say “Allahu Akbar”.','Setiap kali melalui Hajar Aswad, beri isyarat dengan tangan dan ucap “Allahu Akbar”.'],
+  ['Yemeni corner: touch it without kissing. If you cannot, do not push or gesture to it.','Rukun Yamani: sentuh tanpa mencium. Jika tidak dapat, jangan berebut atau memberi isyarat ke arahnya.'],
+  ['Ramal in the first three rounds only: walk briskly with short, close steps. Walk normally in the last four.','Ramal pada tiga pusingan pertama sahaja: berjalan laju dengan langkah pendek dan rapat. Empat pusingan lagi berjalan biasa.'],
+  ['After tawaf go to Maqam Ibrahim and recite 2:125, then pray two rakaat behind it if possible, or anywhere in Masjid al-Haram: Al-Kafirun in the first, Al-Ikhlas in the second, after Al-Fatihah.','Selepas tawaf ke Maqam Ibrahim dan baca 2:125, kemudian solat dua rakaat di belakangnya jika boleh, atau di mana-mana dalam Masjidil Haram: Al-Kafirun pada rakaat pertama, Al-Ikhlas pada rakaat kedua, selepas Al-Fatihah.'],
+  [SRC_RISALAH[0],SRC_RISALAH[1]]]);
+ if(id==='sai'&&cur==='d')return XC(['How to perform sa’ie (more detail)','Cara sa’ie (perincian tambahan)'],[
+  ['Near Safa recite 2:158 and “I begin with what Allah began with”. Climb Safa until you see the Kaaba (or its direction), face it, and say the tawhid and takbir dhikr three times, making dua in between.','Menghampiri Safa baca 2:158 dan “Aku mulakan dengan apa yang Allah mulakan”. Naik Safa sehingga nampak Kaabah (atau arahnya), hadap ke arahnya, baca zikir tauhid dan takbir tiga kali dengan berdoa di antaranya.'],
+  ['Walk down to Marwah. At the first green marker jog until the second, then walk normally. Women do not jog.','Turun berjalan ke Marwah. Di tanda hijau pertama berlari anak sehingga tanda hijau kedua, kemudian berjalan biasa. Wanita tidak berlari anak.'],
+  ['At Marwah do what you did at Safa, then return to Safa the same way. Safa to Marwah is one round, and Marwah to Safa is another, until seven.','Di Marwah lakukan seperti di Safa, kemudian kembali ke Safa dengan cara yang sama. Safa ke Marwah dikira satu, dan Marwah ke Safa dikira satu lagi, sehingga tujuh.'],
+  ['Say any dhikr, dua or Quran you like during sa’ie.','Baca apa-apa zikir, doa dan bacaan yang disukai semasa sa’ie.']]);
+ if(id==='tahallul'&&cur==='a')return XC(['More about tahallul','Tambahan tentang tahallul'],[
+  ['After tawaf and sa’ie, men shave or shorten their hair. It is recommended to cover the whole head.','Selepas tawaf dan sa’ie, lelaki bercukur atau memendekkan rambut. Disunatkan merangkumi seluruh bahagian kepala.'],
+  ['Shaving is better than trimming. Women trim the ends of their hair by about a finger joint.','Bercukur lebih afdal daripada menggunting. Wanita memendekkan hujung rambut sekadar satu ruas jari.'],
+  [SRC_RISALAH[0],SRC_RISALAH[1]]]);
+ return ''}
 function mcard(t,L,cls){return '<div class="card'+(cls?' '+cls:'')+'"><b>'+esc(t)+'</b><ul>'+L.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}
 function vMadinah(){var ms=S.lang==='ms',cur=window._mp;if(!MADP.some(function(x){return x[0]===cur}))cur='a';
  var h='<a href="#guide/madinah" class="back">\u2039 Madinah</a><h2>Madinah</h2><div class="subtabs" dir="ltr">'+MADP.map(function(x){return '<button class="chip'+(x[0]===cur?' on':'')+'" data-act="mp" data-p="'+x[0]+'">'+esc(ms?x[2]:x[1])+'</button>'}).join('')+'</div>',b='';
@@ -929,7 +985,7 @@ setInterval(function(){var n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinute
  if(location.hash===''||location.hash==='#home'){var bg=$('.big');if(bg&&!$('#modal.on')){/* keep countdown fresh */}}},20000);
 function notify(t,b){try{if('Notification' in window&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,icon:'icon-192.png'})});else new Notification(t,{body:b})}}catch(e){}}
 
-var APPV='sug-v95';
+var APPV='sug-v96';
 function showUpd(v){try{var b=document.getElementById('updbar');if(!b){b=document.createElement('a');b.id='updbar';b.href='#';document.body.appendChild(b);b.addEventListener('click',function(e){e.preventDefault();doUpdate()})}b.textContent='\u{1F504} '+(S.lang==='ms'?'Versi baharu ada ('+v+'). Ketik untuk kemas kini.':'New version available ('+v+'). Tap to update.');b.style.display='block'}catch(e){}}
 function doUpdate(){var go=function(){location.replace(location.pathname+'?u='+Date.now()+location.hash)};try{(navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}):Promise.resolve()).then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0}).then(go,go)}catch(e){go()}}
 function chkUpdate(manual){var ms=S.lang==='ms';try{fetch('sw.js?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/sug-v\d+/);if(m&&m[0]!==APPV)showUpd(m[0]);else if(manual)toast((ms?'Sudah terkini ':'Up to date ')+APPV)}).catch(function(){if(manual)toast(ms?'Tiada internet':'No internet')})}catch(e){}}
