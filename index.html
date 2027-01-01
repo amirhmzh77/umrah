@@ -517,6 +517,18 @@ function hijri(){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{
 function pickVoice(lang){try{var vs=speechSynthesis.getVoices()||[],p=(lang||'en').slice(0,2).toLowerCase(),c=vs.filter(function(v){return (v.lang||'').toLowerCase().replace('_','-').slice(0,2)===p});if(!c.length)return null;
  function sc(v){var n=(v.name||'').toLowerCase(),s=0;if(/premium/.test(n))s+=40;if(/enhanced|improved/.test(n))s+=30;if(p==='ar'){if(/majed|maged|tarik|laila|hoda|zariyah|naayf|hamed/.test(n))s+=20;if((v.lang||'').toLowerCase().indexOf('sa')>0)s+=8}if(!v.localService)s-=2;return s}
  c.sort(function(a,b){return sc(b)-sc(a)});return c[0]}catch(e){return null}}
+function ttsAr(t){
+ var H='\u064B\u064C\u064D\u064E\u064F\u0650',SK='\u0652';
+ t=t.replace(/[\u06D6-\u06ED]/g,'');
+ t=t.split(/[\u060C\u061B,;.\u061F?!\n]+/).map(function(c){c=c.replace(/\s+/g,' ').trim();if(!c)return '';
+  /* join wasla: word ending in a vowel + alif-wasla verb (rabbi-ghfir), and wa/fa + alif-wasla verb */
+  c=c.replace(/([\u064E\u064F\u0650]\u0651?|\u0651[\u064E\u064F\u0650])\s+\u0627(?=[\u0621-\u0643\u0645-\u064A]\u0652)/g,'$1');
+  c=c.replace(/(^|\s)([\u0648\u0641][\u064E\u064F\u0650])\u0627(?=[\u0621-\u0643\u0645-\u064A]\u0652)/g,'$1$2');
+  /* stop at the end of each phrase: last vowel becomes sukun, tanwin dropped (akbar, not akbaru) */
+  c=c.replace(/\u064B\u0627?$|\u064B$/,'').replace(new RegExp('['+H+']$'),SK);
+  c=c.replace(/([\u064E\u064F\u0650])\u0651?(?=\s|$)/g,function(m){return m});
+  return c}).filter(Boolean).join('\u060C ');
+ return t}
 function speak(txt,lang){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang=lang||'en-US';var v=pickVoice(u.lang);if(v){u.voice=v;u.lang=v.lang}u.rate=(S.vrate||.75);u.pitch=1;
  if(u.lang.slice(0,2)==='ar'&&!v)toast(S.lang==='ms'?'Suara Arab tiada. Pasang suara Arab di Tetapan iPhone > Kebolehcapaian > Kandungan Lisan':'No Arabic voice found. Install one in iPhone Settings > Accessibility > Spoken Content');
  speechSynthesis.speak(u)}catch(e){toast('Speech not supported')}}
@@ -940,7 +952,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest('[data-a
  case 'bm':var i=S.bm.indexOf(el.dataset.id);if(i>=0)S.bm.splice(i,1);else S.bm.push(el.dataset.id);save();var y=window.scrollY;route();window.scrollTo(0,y);break;
  case 'recite':var dq=DUAS.filter(function(x){return x.id===el.dataset.id})[0];try{speechSynthesis.cancel()}catch(e){}if(window._au){window._au.pause();window._au=null}
   var au=new Audio('https://everyayah.com/data/Alafasy_128kbps/'+dq.q+'.mp3');window._au=au;au.onerror=function(){toast(S.lang==='ms'?'Perlu internet untuk bacaan Alafasy. Guna butang suara 🔊':'Internet needed for the Alafasy recitation. Use the 🔊 voice');};au.play().catch(function(){au.onerror&&au.onerror()});toast(S.lang==='ms'?'Bacaan Mishary Alafasy':'Recitation: Mishary Alafasy');break;
- case 'say':var d=DUAS.filter(function(x){return x.id===el.dataset.id})[0];speak(d.ar,'ar-SA');break;
+ case 'say':var d=DUAS.filter(function(x){return x.id===el.dataset.id})[0];speak(ttsAr(d.ar),'ar-SA');break;
  case 'sayStep':var s=STEPS.filter(function(x){return x.id===el.dataset.id})[0];speak(gc(s.t)+'. '+gc(s.b),VL[S.lang==='id'||S.lang==='ms'?S.lang:'en']);break;
  case 'dcat':window._dc=el.dataset.c;route();break;case 'dbm':window._db=!window._db;route();break;
  case 'geo':getPos(function(p){if(!p){toast('Location unavailable');return}S.loc={name:'My location',lat:p.coords.latitude,lng:p.coords.longitude,tz:null};save();route();toast('Location set')});break;
@@ -994,7 +1006,7 @@ setInterval(function(){var n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinute
  if(location.hash===''||location.hash==='#home'){var bg=$('.big');if(bg&&!$('#modal.on')){/* keep countdown fresh */}}},20000);
 function notify(t,b){try{if('Notification' in window&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,icon:'icon-192.png'})});else new Notification(t,{body:b})}}catch(e){}}
 
-var APPV='sug-v100';
+var APPV='sug-v101';
 function showUpd(v){try{var b=document.getElementById('updbar');if(!b){b=document.createElement('a');b.id='updbar';b.href='#';document.body.appendChild(b);b.addEventListener('click',function(e){e.preventDefault();doUpdate()})}b.textContent='\u{1F504} '+(S.lang==='ms'?'Versi baharu ada ('+v+'). Ketik untuk kemas kini.':'New version available ('+v+'). Tap to update.');b.style.display='block'}catch(e){}}
 function doUpdate(){var go=function(){location.replace(location.pathname+'?u='+Date.now()+location.hash)};try{(navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}):Promise.resolve()).then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):0}).then(go,go)}catch(e){go()}}
 function chkUpdate(manual){var ms=S.lang==='ms';try{fetch('sw.js?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/sug-v\d+/);if(m&&m[0]!==APPV)showUpd(m[0]);else if(manual)toast((ms?'Sudah terkini ':'Up to date ')+APPV)}).catch(function(){if(manual)toast(ms?'Tiada internet':'No internet')})}catch(e){}}
